@@ -4,7 +4,7 @@ export type FAQItem = { question: string; answer: string };
 export type TransportOption = { name: string; time: string; price: string; steps: string[] };
 
 export type Translations = {
-  nav: { history: string; architecture: string; monuments: string; eco: string; visiting: string; transportation: string; gallery: string; reviews: string; faq: string; location: string };
+  nav: { history: string; timeline: string; architecture: string; monuments: string; eco: string; visiting: string; weather: string; services: string; transportation: string; gallery: string; reviews: string; faq: string; location: string };
   hero: { tags: string[]; tagline: string; title: string; subtitle: string; cta: string; description: { address: string; phone: string; category: string } };
   rating: { reviews: string; source: string };
   history: { title: string; intro: string };
@@ -20,9 +20,26 @@ export type Translations = {
   reviews: { title: string; subtitle: string; viewMore: string; nearbyTitle: string; nearbyIntro: string; nearbyItems: { name: string; description: string }[] };
   faq: { title: string; subtitle: string; items: FAQItem[] };
   location: { title: string; address: string; openMaps: string };
+  /** 首屏快速信息栏：开放时间 / 门票 / 位置 / 海拔，供搜索引擎提取精选摘要 */
+  quickInfo: { items: { icon: string; label: string; value: string }[] };
+  /** 页内精准锚文本导航（内链） */
+  jumpLinks: { title: string; links: { label: string; href: string }[] };
+  /** 海拔专题区（覆盖 altitud / altitude 类查询） */
+  altitude: { title: string; intro: string; essentialsTitle: string; facts: { label: string; value: string }[] };
   siteMap: { title: string; intro: string; hint: string; cta: string; zones: { key: string; name: string; desc: string }[] };
   itinerary: { title: string; intro: string; steps: { time: string; title: string; text: string }[] };
   ctaBand: { title: string; subtitle: string; buttons: string[] };
+  weather: {
+    title: string; subtitle: string; intro: string;
+    now: string; feels: string; humidity: string; wind: string; uv: string; precip: string;
+    forecast: string; today: string; tomorrow: string; updated: string;
+    tipTitle: string; tip: string; unavailable: string;
+    adviceTitle: string; adviceRisk: string; adviceOutfit: string; adviceActivity: string;
+    adviceGear: string; adviceNoRisk: string;
+  };
+  services: { title: string; intro: string; note: string; items: { icon: string; title: string; text: string }[] };
+  timeline: { title: string; intro: string; periods: { era: string; title: string; text: string }[] };
+  figures: { title: string; intro: string; people: { name: string; role: string; text: string }[] };
   footer: { callToAction: string; text: string; made: string; linksTitle: string; links: LinkItem[] };
 };
 
@@ -83,7 +100,7 @@ const LINKS_BY_LOCALE: Record<Locale, LinkItem[]> = {
 
 export const translations: Record<Locale, Translations> = {
   zh: {
-    nav: { history: "历史与考古", architecture: "遗址结构", monuments: "游览体验", eco: "遗产保护", visiting: "参观信息", transportation: "交通指南", gallery: "照片集锦", reviews: "游客评价", faq: "常见问题", location: "地图位置" },
+    nav: { history: "历史与考古", timeline: "历史时间轴", architecture: "遗址结构", monuments: "游览体验", eco: "遗产保护", visiting: "参观信息", weather: "天气与季节", services: "游客服务", transportation: "交通指南", gallery: "照片集锦", reviews: "游客评价", faq: "常见问题", location: "地图位置" },
     hero: {
       tags: ["联合国教科文组织世界遗产", "前印加时期遗址", "海拔2,465米"],
       tagline: "阿根廷 · 胡胡伊省",
@@ -98,7 +115,7 @@ export const translations: Record<Locale, Translations> = {
     },
     rating: { reviews: "条评价", source: "Google 评论" },
     history: {
-      title: "千年堡垒的历史回响",
+      title: "印加堡垒的历史：奥马瓜卡人与印加帝国",
       intro: `Pucará de Tilcara（蒂尔卡拉古堡）矗立于乌马瓦卡峡谷（Quebrada de Humahuaca）的心脏地带，海拔约 **2,465 米**，是阿根廷西北部最重要、规模最大的前印加时期考古遗址之一。\n\n**奥马瓜卡人的战略要塞**\n"Pucará"在克丘亚语中意为"堡垒"或"要塞"。这座石砌城堡由奥马瓜卡（Omaguaca）原住民于公元 **12 至 13 世纪**建造，坐落于格兰德河（Río Grande）与瓦萨马约河（Huasamayo）交汇处上方约 80 米的天然高地上，控制着峡谷南北交通的咽喉要道。\n\n**安布罗塞蒂的考古发现**\n1908 年，阿根廷考古学先驱**胡安·包蒂斯塔·安布罗塞蒂（Juan Bautista Ambrosetti）**率领布宜诺斯艾利斯大学民族学博物馆团队对该遗址进行了首次系统性发掘。在 1910 年代，安布罗塞蒂对部分石墙和住宅进行了修复重建——这在当时的南美考古界具有开创性意义。如今，遗址由布宜诺斯艾利斯大学蒂尔卡拉跨学科中心（Centro Universitario Tilcara - UBA）管理。\n\n**世界遗产的一部分**\n2003 年，Pucará de Tilcara 所在的乌马瓦卡峡谷被联合国教科文组织列为**世界文化遗产**。这条绵延 155 公里的峡谷见证了从史前狩猎采集者到印加帝国、再到西班牙殖民时代长达一万年的文化演变。
 
 **印加帝国的短暂统治**
@@ -179,10 +196,10 @@ export const translations: Record<Locale, Translations> = {
       after: "峡谷远眺"
     },
     visiting: {
-      title: "实用参观指南",
+      title: "开放时间与门票价格（{year} 年）",
       intro: "Pucará de Tilcara 全年对公众开放，建议安排半日行程深入探索。以下信息可帮助您更从容地规划此次文化之旅。",
-      hours: { title: "开放时间", content: "周二至周日：**09:00–18:30**\n周一闭馆（公共假日除外）\n旺季或夏季时间可能有所变动，建议 17:30 前入园。", note: "开放时间可能随季节和特殊活动调整，建议出发前查看官方网站确认。" },
-      price: { title: "门票信息", content: "需购买门票，具体票价以现场和官网为准。阿根廷居民、学生和老年人通常享有优惠。\n门票收入用于遗址保护与学术研究。", note: "由布宜诺斯艾利斯大学蒂尔卡拉跨学科中心管理，建议提前在官网了解最新票价。" },
+      hours: { title: "开放时间", content: "周二至周日：**09:00–18:30**\n最后入场：**17:15**\n周一闭馆（公共假日除外）\n遇雨天参观路线暂停开放。", note: "开放时间可能因季节、公共假日或校方活动调整，出行前请以 UBA 官方页面为准。" },
+      price: { title: "门票价格", content: "普通票：**12,000 比索**\n阿根廷本国居民：**6,000 比索**\n退休人员：**免费**\n学校团体（10 人以上）：私立 4,000 / 公立 2,000 比索\n免费人群：12 岁以下儿童、胡胡伊省居民、教师、非教职员工及 UBA 在校学生（需出示证件）。", note: "以上为 2026 年阿根廷比索票价，现场购票。遗址由布宜诺斯艾利斯大学蒂尔卡拉跨学科中心（UBA）管理，门票收入用于遗址保护与学术研究。" },
       duration: { title: "建议游览时长", content: "遗址核心区 + 博物馆：约 **2–3 小时**。\n深度探索 + 仙人掌园 + 摄影：可安排 **4–5 小时**。", note: "与蒂尔卡拉小镇、七色山（Purmamarca）和乌马瓦卡峡谷串联，可规划 2–3 日西北高原文化之旅。" },
       tips: { title: "游览贴士与注意事项", items: [
         "**高海拔适应**：遗址海拔约 2,465 米，初到者可能感到轻微不适。建议放慢脚步，多喝水，避免剧烈运动",
@@ -200,7 +217,7 @@ export const translations: Record<Locale, Translations> = {
       ]
     },
     transportation: {
-      title: "精准交通指南",
+      title: "如何前往 Pucará de Tilcara（地图与位置）",
       airport: { title: "✈️ 从胡胡伊省首府 / 机场出发", content: "最近的机场是胡胡伊国际机场（Gobernador Horacio Guzmán，代码 JUJ），距蒂尔卡拉约 113 公里。亦可通过萨尔塔机场（SLA）中转，距蒂尔卡拉约 210 公里。", options: [
         { name: "自驾 / 租车（最推荐）", price: "约 1.5 小时车程", time: "113 公里", steps: ["从胡胡伊机场沿 9 号国道（RN-9）向北行驶", "沿乌马瓦卡峡谷北上，途经沃尔坎（Volcán）、通巴亚（Tumbaya）等小镇", "行驶约 113 公里后到达蒂尔卡拉镇，遗址入口位于镇东南方向山坡上"] }
       ]},
@@ -228,12 +245,47 @@ export const translations: Record<Locale, Translations> = {
     },
     faq: { title: "常见问题", subtitle: "深入了解 Pucará de Tilcara", items: [
       { question: "Pucará de Tilcara 是什么意思？", answer: "「Pucará」源自克丘亚语（Quechua），意为「堡垒」或「防御要塞」。「Tilcara」是遗址所在小镇的名称。因此，Pucará de Tilcara 可译为「蒂尔卡拉的堡垒」或「蒂尔卡拉古堡」。这是一座由奥马瓜卡（Omaguaca）原住民于公元 12–13 世纪建造的山地防御城堡。" },
-      { question: "遗址的开放时间和门票情况是怎样的？", answer: "开放时间为周二至周日 09:00–18:30（周一闭馆，公共假日除外），旺季或夏季可能有所变动，建议 17:30 前入园。需购买门票，票价因居民/非居民身份而异。遗址由布宜诺斯艾利斯大学（UBA）管理，建议访问 tilcara.filo.uba.ar 查看最新信息。" },
+      { question: "遗址的开放时间和门票价格是怎样的？", answer: "开放时间为**周二至周日 09:00–18:30**，**最后入场 17:15**；周一闭馆（公共假日除外），遇雨天参观路线暂停。2026 年票价：普通票 **12,000 比索**，阿根廷本国居民 **6,000 比索**；退休人员、12 岁以下儿童、胡胡伊省居民、教师及 UBA 在校学生免费；学校团体 10 人以上私立 4,000 比索、公立 2,000 比索。遗址由布宜诺斯艾利斯大学（UBA）管理，最新信息请查看 tilcara.filo.uba.ar。" },
       { question: "参观 Pucará de Tilcara 需要注意什么？", answer: "海拔约 2,465 米，请注意高海拔适应。日照极强，需做好防晒。请勿攀爬或触摸石墙，沿指定步道行走，带走所有垃圾，尊重这处世界文化遗产。建议穿着防滑平底鞋。" },
       { question: "如何从布宜诺斯艾利斯到达蒂尔卡拉？", answer: "建议先乘飞机从布宜诺斯艾利斯飞往胡胡伊国际机场（JUJ，约 2 小时），再驾车或乘巴士沿 9 号国道向北行驶约 113 公里（1.5 小时）到达蒂尔卡拉。也可选择飞往萨尔塔（SLA），再乘车约 210 公里（3.5–4 小时）。" },
-      { question: "蒂尔卡拉古堡和乌马瓦卡峡谷是什么关系？", answer: "Pucará de Tilcara 位于乌马瓦卡峡谷（Quebrada de Humahuaca）中段。该峡谷于 2003 年被联合国教科文组织列为世界文化遗产，而 Pucará de Tilcara 是峡谷内规模最大、保存最完好的前印加考古遗址。" }
+      { question: "蒂尔卡拉古堡和乌马瓦卡峡谷是什么关系？", answer: "Pucará de Tilcara 位于乌马瓦卡峡谷（Quebrada de Humahuaca）中段。该峡谷于 2003 年被联合国教科文组织列为世界文化遗产，而 Pucará de Tilcara 是峡谷内规模最大、保存最完好的前印加考古遗址。" },
+      { question: "遗址内有洗手间和停车位吗？", answer: "入口区域与博物馆一带设有公共卫生间，遗址内部步道沿途没有厕所。入口附近及镇内街道有少量停车位，旺季建议提早到达。蒂尔卡拉镇中心更适合步行游览。" },
+      { question: "一年中什么时候最适合参观？", answer: "旱季（4 月至 11 月）天气晴朗、道路状况较好，是较舒适的参观季节。12 月至次年 3 月为雨季，午后可能出现阵雨。无论何时前往，都需注意高原强日照与昼夜温差。" },
+      { question: "蒂尔卡拉镇有哪些服务设施？", answer: "镇中心提供餐饮、住宿、杂货店、药店、手工艺品市场与自动取款机等服务，沿 9 号国道设有加油站。作为非盈利科普指南，我们不推荐具体商户，仅提示服务类型，建议根据自身需求选择。" },
+      { question: "如何预防高原反应？", answer: "抵达后先放慢节奏、充分休息并多喝水，避免剧烈运动与饮酒。可适量咀嚼古柯叶或饮用古柯茶缓解不适。若出现明显头痛、恶心或呼吸困难，应及时下撤至低海拔并就医。" },
+      { question: "Pucará de Tilcara 的海拔是多少？", answer: "遗址海拔约 **2,465 米**（m s. n. m.），坐落在格兰德河上方约 80 米的山丘上，位于乌马瓦卡峡谷中段。蒂尔卡拉镇海拔与遗址相近，建议抵达后先适应半天、缓步游览，并多补充水分。" },
+      { question: "Pucará de Tilcara 是印加堡垒吗？", answer: "部分正确。这座堡垒由**奥马瓜卡人**于公元 12–13 世纪建造，远早于印加人到来。15 世纪末印加帝国向南扩张后接管此地，将其作为印加路网（Qhapaq Ñan）上的行政与军事节点——因此常被称为「蒂尔卡拉的印加堡垒」。准确地说，它是一座前印加堡垒，后来被印加帝国占据。" }
     ]},
     location: { title: "地图位置", address: "Y4624 Tilcara\nJujuy Province\nArgentina\n阿根廷胡胡伊省蒂尔卡拉", openMaps: "在 Google Maps 查看位置" },
+    quickInfo: {
+      items: [
+        { icon: "🕘", label: "开放时间", value: "周二至周日 09:00–18:30（17:15 停止入场，周一闭馆）" },
+        { icon: "🎟️", label: "门票价格", value: "普通票 12,000 比索 · 阿根廷居民 6,000 比索" },
+        { icon: "📍", label: "地理位置", value: "蒂尔卡拉，胡胡伊省，阿根廷" },
+        { icon: "⛰️", label: "海拔高度", value: "2,465 米" },
+      ],
+    },
+    jumpLinks: {
+      title: "本页快速导航",
+      links: [
+        { label: "Pucará de Tilcara 开放时间与门票", href: "#visiting" },
+        { label: "Pucará de Tilcara 海拔高度", href: "#altitud" },
+        { label: "蒂尔卡拉印加堡垒的历史", href: "#history" },
+        { label: "如何前往 Pucará de Tilcara（地图）", href: "#transportation" },
+        { label: "Pucará de Tilcara 考古遗址导览", href: "#sitemap" },
+        { label: "Pucará de Tilcara，胡胡伊省，阿根廷", href: "#about" },
+      ],
+    },
+    altitude: {
+      title: "海拔高度与参观建议",
+      intro: "Pucará de Tilcara 坐落在海拔 **2,465 米**的高原上，属于典型的高原干燥气候。初到高海拔地区的游客可能出现轻微头痛、气短或失眠，放慢节奏、多喝水通常即可缓解。",
+      essentialsTitle: "高原参观要点",
+      facts: [
+        { label: "遗址海拔", value: "2,465 米（m s. n. m.）" },
+        { label: "山丘高出河面", value: "约 80 米" },
+        { label: "距蒂尔卡拉镇中心", value: "约 1.5 公里（步行 10–15 分钟）" },
+      ],
+    },
     footer: { callToAction: "Pucará de Tilcara 是乌马瓦卡峡谷世界遗产的重要组成部分，也是前印加文明的杰出见证。请与我们一同守护这座千年古堡，让历史在石墙间永恒回响。", text: "© 2026 蒂尔卡拉古堡指南 · 保留所有权利。\n本网站是一个独立的第三方非盈利科普指南项目，致力于准确传播 Pucará de Tilcara 的信息。我们与阿根廷政府、布宜诺斯艾利斯大学或任何官方机构均无隶属关系。", made: "本网站是一个独立的非盈利科普项目，为探索者、学习者和文化爱好者而建。", linksTitle: "友情链接", links: LINKS_BY_LOCALE.zh },
     siteMap: {
       title: "互动遗址地图",
@@ -259,6 +311,70 @@ export const translations: Record<Locale, Translations> = {
         { time: "13:00", title: "小镇午餐", text: "在镇上品尝西北高原风味午餐，为半日文化之旅画上句点。" }
       ]
     },
+    timeline: {
+      title: "历史时间轴",
+      intro: "这条峡谷浓缩了一万年的人类历史。以下时间轴梳理了从最早的安第斯狩猎者到世界文化遗产的关键节点，帮助您理解 Pucará de Tilcara 在漫长时间中的位置。",
+      periods: [
+        { era: "约公元前 8000 年", title: "峡谷最早的居民", text: "狩猎采集群体开始穿行于乌马瓦卡峡谷。他们的季节性营地与周边峡谷的岩画，是这一地区最早的人类活动印记。" },
+        { era: "约公元前 500 年–公元 500 年", title: "农业兴起与早期村落", text: "玉米、安第斯马铃薯与藜麦的种植逐步成熟，羊驼被驯化。峡谷中肥沃的河谷地带出现了最早的定居村落。" },
+        { era: "公元 12–13 世纪", title: "奥马瓜卡人筑起古堡", text: "奥马瓜卡人在天然高地上建起这座防御性城堡，俯瞰格兰德河与瓦萨马约河交汇处约 80 米。上百座干砌石屋、梯田与畜栏在此落成。" },
+        { era: "15 世纪末", title: "印加帝国南下", text: "印加帝国将乌马瓦卡峡谷纳入版图，Pucará 成为印加路网（Qhapaq Ñan）上的行政与军事节点，库斯科风格的陶器与金属器物随之传入。" },
+        { era: "1535–1595 年", title: "殖民征服与顽强抵抗", text: "西班牙人到来后，奥马瓜卡人抵抗数十年。随着该地区被并入秘鲁总督区，遗址逐渐被废弃。" },
+        { era: "1908 年", title: "安布罗塞蒂开启科学考古", text: "胡安·包蒂斯塔·安布罗塞蒂携布宜诺斯艾利斯大学民族学博物馆团队，对遗址进行首次系统性发掘，开创了阿根廷西北部的科学考古。" },
+        { era: "1935 年", title: "金字塔纪念碑落成", text: "胡胡伊省致敬委员会建成石砌金字塔纪念碑，以纪念安布罗塞蒂与德贝内德蒂两位奠基学者，从整个峡谷都可望见。" },
+        { era: "2003 年", title: "列入联合国教科文组织世界遗产", text: "乌马瓦卡峡谷被列为世界文化遗产，其一万年的文化演变获得国际认可，而 Pucará 正是其中的核心遗址。" },
+        { era: "今天", title: "研究与参观并重的遗址", text: "遗址由布宜诺斯艾利斯大学蒂尔卡拉中心管理。每年众多游客与考古团队穿行其间，石墙仍在被持续研究与保护。" }
+      ]
+    },
+    figures: {
+      title: "安第斯考古先驱",
+      intro: "每一段被修复的石墙背后，都有把一生献给唤醒奥马瓜卡记忆的研究者。以下是 Pucará de Tilcara 研究史上最关键的人物。",
+      people: [
+        { name: "胡安·包蒂斯塔·安布罗塞蒂（1865–1917）", role: "阿根廷考古学先驱", text: "博物学家与民俗学者，1908 年与布宜诺斯艾利斯大学民族学博物馆合作，主持了 Pucará de Tilcara 的首次系统发掘。他严谨的记录方法与对原住民文化的尊重，深刻影响了南美考古学。" },
+        { name: "萨尔瓦多·德贝内德蒂（1884–1930）", role: "考古学家与继承者", text: "安布罗塞蒂的学生，1910 年代继续推进遗址的发掘与修复工作，使石墙得以加固，也让人们对城堡内部布局有了更清晰的认识。" },
+        { name: "爱德华多·卡萨诺瓦（1903–1976）", role: "研究者与教授", text: "延续了对遗址及整条峡谷的研究。今天设于遗址内的考古博物馆正是以他的名字命名，以表彰他对阿根廷西北部考古学的贡献。" }
+      ]
+    },
+    services: {
+      title: "游客服务与基础设施",
+      intro: "作为独立的非盈利科普指南，我们不推荐任何具体商户。以下仅以中立、客观的方式介绍蒂尔卡拉镇及周边可提供的服务类型，方便您从容规划行程。",
+      note: "各项服务的开放情况、价格与时间可能随季节变化。本信息仅供参考，不构成对任何具体商家的推荐。",
+      items: [
+        { icon: "🚻", title: "洗手间（WC）", text: "入口区域与博物馆一带设有公共卫生间。建议在进入石径步道前先使用，遗址内部沿途没有厕所。" },
+        { icon: "🅿️", title: "停车", text: "遗址入口附近及镇内街道有少量停车位。旺季建议提早到达；蒂尔卡拉镇中心更适合步行游览。" },
+        { icon: "🍽️", title: "餐饮", text: "镇中心有各类餐厅、咖啡馆与小吃店，提供安第斯高原风味菜肴，也有素食与外带选择。午餐时段通常延续到下午。" },
+        { icon: "🛏️", title: "住宿", text: "蒂尔卡拉提供酒店、客栈、青年旅舍、家庭旅馆与露营地等多种价位的住宿；峡谷内的邻近村庄也有替代选择。" },
+        { icon: "🛒", title: "商超与补给", text: "镇上有杂货店、面包店、药店与手工艺品市场。上遗址前建议备好饮用水、防晒用品与古柯叶。" },
+        { icon: "⛽", title: "加油与充电", text: "蒂尔卡拉及邻近城镇沿 9 号国道设有加油站。峡谷内电动汽车充电点较少，建议提前规划行程。" },
+        { icon: "🏥", title: "医疗与救助", text: "蒂尔卡拉设有基层医疗点与药房，规模较大的医院位于胡胡伊省首府。若出现高原反应症状，最好休息并补充水分。" },
+        { icon: "💳", title: "取现与支付", text: "镇上有自动取款机，但可能出现现金不足的情况。购买门票、手工艺品或在小型商户消费时，建议随身携带现金。" },
+        { icon: "📶", title: "通讯与网络", text: "镇内手机信号与无线网络较好，但遗址高处的信号会减弱。建议提前下载地图与门票信息。" }
+      ]
+    },
+    weather: {
+      title: "天气与最佳游览季节",
+      subtitle: "蒂尔卡拉实时天气与未来 7 天预报",
+      intro: "蒂尔卡拉属于高原干旱气候：白天阳光充足、夜晚寒冷，昼夜温差大。了解天气有助于您选择合适的衣物与游览时段。",
+      now: "当前",
+      feels: "体感温度",
+      humidity: "湿度",
+      wind: "风速",
+      uv: "紫外线指数",
+      precip: "降水量",
+      forecast: "未来 7 天预报",
+      today: "今天",
+      tomorrow: "明天",
+      updated: "更新时间",
+      tipTitle: "高原提示",
+      tip: "海拔超过 2,400 米，日照强烈、空气干燥：请使用防晒霜、佩戴帽子并携带饮用水。即使在夏季，清晨与傍晚也较为寒冷；降雨多集中在 12 月至次年 3 月。",
+      unavailable: "当前暂无法获取天气信息。",
+      adviceTitle: "出行建议",
+      adviceRisk: "风险提醒",
+      adviceOutfit: "出行穿搭",
+      adviceActivity: "游玩安排",
+      adviceGear: "随身物品",
+      adviceNoRisk: "当前无气象预警"
+    },
     ctaBand: {
       title: "计划您的蒂尔卡拉之旅",
       subtitle: "从购票到导览，让千年古堡之行从容而深入。",
@@ -266,7 +382,7 @@ export const translations: Record<Locale, Translations> = {
     }
   },
   en: {
-    nav: { history: "History & Archaeology", architecture: "Site Structure", monuments: "Things to Do", eco: "Heritage Protection", visiting: "Visit Info", transportation: "Transportation", gallery: "Gallery", reviews: "Reviews", faq: "FAQ", location: "Location" },
+    nav: { history: "History & Archaeology", timeline: "Timeline", architecture: "Site Structure", monuments: "Things to Do", eco: "Heritage Protection", visiting: "Visit Info", weather: "Weather", services: "Visitor Services", transportation: "Transportation", gallery: "Gallery", reviews: "Reviews", faq: "FAQ", location: "Location" },
     hero: {
       tags: ["UNESCO World Heritage", "Pre-Inca Site", "Altitude 2,465m"],
       tagline: "Argentina · Jujuy Province",
@@ -281,7 +397,7 @@ export const translations: Record<Locale, Translations> = {
     },
     rating: { reviews: "reviews", source: "Google Reviews" },
     history: {
-      title: "Echoes of a Millenary Fortress",
+      title: "History of the Inca Fort in Tilcara",
       intro: `Pucará de Tilcara stands at the heart of the Quebrada de Humahuaca at an altitude of about **2,465 metres**, and is one of the most important and largest pre-Inca archaeological sites in north-western Argentina.\n\n**The Strategic Stronghold of the Omaguacas**\n"Pucará" means "fortress" or "stronghold" in Quechua. This stone citadel was built by the Omaguaca people between the **12th and 13th centuries** AD, on a natural promontory rising about 80 metres above the confluence of the Río Grande and Río Huasamayo, commanding the strategic north–south corridor through the gorge.\n\n**Ambrosetti's Pioneering Excavation**\nIn **1908**, Argentine archaeology pioneer **Juan Bautista Ambrosetti** led the first systematic excavation of the site with the Ethnographic Museum of the University of Buenos Aires. During the 1910s Ambrosetti carried out the partial restoration of some stone walls and dwellings — a groundbreaking approach in South American archaeology at the time. Today the site is managed by the Centro Universitario Tilcara of the University of Buenos Aires.\n\n**Part of a UNESCO World Heritage Site**\nIn **2003** the Quebrada de Humahuaca, where Pucará de Tilcara is located, was inscribed as a **UNESCO World Heritage Site**. This 155 km-long valley bears witness to 10,000 years of cultural evolution: from prehistoric hunter-gatherers through the Inca Empire to the Spanish colonial era.
 
 **The Brief Rule of the Inca Empire**
@@ -362,10 +478,10 @@ It is worth noting that this pyramid monument (Pirámide trunca, the truncated p
       after: "Canyon Panorama"
     },
     visiting: {
-      title: "Plan Your Visit",
+      title: "Opening Hours and Ticket Prices ({year})",
       intro: "Pucará de Tilcara is open to the public year-round. A half-day visit is recommended to explore the site in depth. The following information helps you plan with ease.",
-      hours: { title: "Opening Hours", content: "Tuesday to Sunday: **09:00–18:00**\nClosed on Mondays (except public holidays)\nLast entry recommended by 16:30 for a full visit.", note: "Hours may vary by season and special events; check the official website before visiting." },
-      price: { title: "Entrance Fee", content: "An entrance fee applies; the exact price depends on residency status and is displayed on site and online. Argentine residents, students and seniors usually receive discounts.\nTicket revenue funds conservation and academic research.", note: "Managed by the Centro Universitario Tilcara (UBA). Check tilcara.filo.uba.ar for up-to-date pricing." },
+      hours: { title: "Opening Hours", content: "Tuesday to Sunday: **09:00–18:30**\nLast entry: **17:15**\nClosed on Mondays (except public holidays)\nThe route is suspended when it rains.", note: "Hours may change with the season, public holidays or university activities. Confirm on the official UBA page before travelling." },
+      price: { title: "Ticket Prices", content: "General admission: **ARS 12,000**\nArgentine residents: **ARS 6,000**\nRetirees: **free**\nSchool groups (10+): ARS 4,000 private / ARS 2,000 state\nFree: under-12s, Jujuy residents, teachers, non-teaching staff and UBA students (ID required).", note: "2026 rates in Argentine pesos, paid at the entrance. The site is managed by the Centro Universitario Tilcara (UBA); ticket revenue funds conservation and research." },
       duration: { title: "Suggested Duration", content: "Core site + museum: about **2–3 hours**.\nIn-depth exploration + cactus garden + photography: allow **4–5 hours**.", note: "Combine with Tilcara town, the Hill of Seven Colours (Purmamarca) and the Humahuaca Gorge for a 2–3 day north-western highlands cultural journey." },
       tips: { title: "Travel Tips & Notes", items: [
         "**Altitude acclimatisation**: the site is at ~2,465m. Take it slowly, drink plenty of water, and avoid strenuous exercise on arrival",
@@ -383,7 +499,7 @@ It is worth noting that this pyramid monument (Pirámide trunca, the truncated p
       ]
     },
     transportation: {
-      title: "Precise Transportation Guide",
+      title: "How to Get to Pucará de Tilcara (Map & Location)",
       airport: { title: "✈️ From Jujuy Capital / Airport", content: "The nearest airport is Gobernador Horacio Guzmán International Airport (JUJ), about 113 km from Tilcara. Salta Airport (SLA) is an alternative, about 210 km away.", options: [
         { name: "Self-drive / Rental Car (Recommended)", price: "approx. 1.5 hrs", time: "113 km", steps: ["From Jujuy Airport, take National Route 9 (RN-9) northbound", "Drive through the Quebrada de Humahuaca, passing Volcán, Tumbaya and other villages", "After about 113 km arrive in Tilcara; the site entrance is on the hillside south-east of the town centre"] }
       ]},
@@ -411,12 +527,47 @@ It is worth noting that this pyramid monument (Pirámide trunca, the truncated p
     },
     faq: { title: "Frequently Asked Questions", subtitle: "Learn More About Pucará de Tilcara", items: [
       { question: "What does 'Pucará de Tilcara' mean?", answer: "'Pucará' comes from Quechua and means 'fortress' or 'stronghold'. 'Tilcara' is the name of the town where the site is located. Pucará de Tilcara can therefore be translated as 'the fortress of Tilcara'. It is a mountain defensive stronghold built by the Omaguaca indigenous people in the 12th–13th centuries AD." },
-      { question: "What are the opening hours and ticket prices?", answer: "The site is open Tuesday to Sunday, 09:00–18:30 (closed Mondays except public holidays); hours may shift in peak season or summer, and last entry by 17:30 is recommended. An entrance fee applies; rates vary depending on residency status. The site is managed by the University of Buenos Aires — visit tilcara.filo.uba.ar for the latest information." },
+      { question: "What are the opening hours and ticket prices?", answer: "The site is open **Tuesday to Sunday, 09:00–18:30**, with **last entry at 17:15**; it is closed on Mondays (except public holidays) and the route is suspended when it rains. 2026 tickets cost **ARS 12,000** for general admission and **ARS 6,000** for Argentine residents; retirees, under-12s, Jujuy residents, teachers and UBA students enter free. School groups of 10+ pay ARS 4,000 (private) or ARS 2,000 (state). The site is managed by the University of Buenos Aires — see tilcara.filo.uba.ar for the latest information." },
       { question: "What should I keep in mind when visiting?", answer: "The site is at ~2,465m; take time to acclimatise. Sun exposure is extreme — use sun protection. Do not climb on or touch stone walls, stay on marked trails, take all rubbish with you, and respect this UNESCO World Heritage property. Wear sturdy, non-slip shoes." },
       { question: "How do I get to Tilcara from Buenos Aires?", answer: "Fly from Buenos Aires to Jujuy International Airport (JUJ, ≈2 hrs), then drive or take a bus north along National Route 9 for about 113 km (1.5 hrs) to Tilcara. Alternatively, fly to Salta (SLA) and drive or bus about 210 km (3.5–4 hrs)." },
-      { question: "What is the relationship between Pucará de Tilcara and the Quebrada de Humahuaca?", answer: "Pucará de Tilcara lies in the middle section of the Quebrada de Humahuaca. The gorge was declared a UNESCO World Heritage Site in 2003, and Pucará de Tilcara is the largest and best-preserved pre-Inca archaeological site within the gorge." }
+      { question: "What is the relationship between Pucará de Tilcara and the Quebrada de Humahuaca?", answer: "Pucará de Tilcara lies in the middle section of the Quebrada de Humahuaca. The gorge was declared a UNESCO World Heritage Site in 2003, and Pucará de Tilcara is the largest and best-preserved pre-Inca archaeological site within the gorge." },
+      { question: "Are there restrooms and parking at the site?", answer: "Public restrooms are available in the entrance area and near the museum, but there are no facilities along the trails inside the site. Limited parking is available near the entrance and on nearby streets; arrive early in high season. Tilcara's town centre is best explored on foot." },
+      { question: "What is the best time of year to visit?", answer: "The dry season (April to November) offers clear skies and better road conditions and is generally the most comfortable time to visit. December to March is the rainy season, with possible afternoon showers. Whenever you go, allow for intense high-altitude sun and a wide day-night temperature swing." },
+      { question: "What services are available in Tilcara?", answer: "The town centre offers dining, accommodation, grocery stores, pharmacies, artisan markets and ATMs, with service stations along National Route 9. As a non-profit educational guide, we do not recommend specific businesses — we simply outline the types of services available so you can choose what suits you." },
+      { question: "How can I prevent altitude sickness?", answer: "On arrival, take it slowly, rest and drink plenty of water, and avoid strenuous exercise or alcohol. Chewing coca leaves or drinking coca tea may help relieve symptoms. If you develop a severe headache, nausea or breathing difficulty, descend to a lower altitude and seek medical help." },
+      { question: "What is the altitude of Pucará de Tilcara?", answer: "Pucará de Tilcara sits at about **2,465 m above sea level**, on a hill rising roughly 80 m above the Río Grande in the middle section of the Quebrada de Humahuaca. Tilcara town is at almost the same altitude, so allow time to acclimatise and walk without rushing." },
+      { question: "Is Pucará de Tilcara an Inca fort?", answer: "Partly. The fortress was built by the **Omaguaca** people in the 12th–13th centuries, long before the Incas arrived. When the Inca Empire expanded south in the late 15th century it took control of the site and used it as an administrative and military node on the Qhapaq Ñan (Inca road network) — which is why it is often called the **Inca fort in Tilcara**. Strictly speaking it is a pre-Inca stronghold that was later occupied by the Incas." }
     ]},
     location: { title: "Map Location", address: "Y4624 Tilcara\nJujuy Province\nArgentina", openMaps: "View on Google Maps" },
+    quickInfo: {
+      items: [
+        { icon: "🕘", label: "Opening hours", value: "Tue–Sun 09:00–18:30 (last entry 17:15, closed Mondays)" },
+        { icon: "🎟️", label: "Ticket price", value: "General ARS 12,000 · Argentine residents ARS 6,000" },
+        { icon: "📍", label: "Location", value: "Tilcara, Jujuy, Argentina" },
+        { icon: "⛰️", label: "Altitude", value: "2,465 m above sea level" },
+      ],
+    },
+    jumpLinks: {
+      title: "On this page",
+      links: [
+        { label: "Pucará de Tilcara opening hours and tickets", href: "#visiting" },
+        { label: "Pucará de Tilcara altitude", href: "#altitud" },
+        { label: "History of the Inca fort in Tilcara", href: "#history" },
+        { label: "How to get to Pucará de Tilcara (map)", href: "#transportation" },
+        { label: "Pucará de Tilcara archaeological site guide", href: "#sitemap" },
+        { label: "Pucará de Tilcara, Jujuy, Argentina", href: "#about" },
+      ],
+    },
+    altitude: {
+      title: "Altitude and Visitor Recommendations",
+      intro: "Pucará de Tilcara sits at **2,465 m above sea level** in a dry highland climate. Newly arrived visitors may feel mild headaches, breathlessness or trouble sleeping — slowing down and drinking plenty of water usually settles it.",
+      essentialsTitle: "Key points for visiting at altitude",
+      facts: [
+        { label: "Site altitude", value: "2,465 m above sea level" },
+        { label: "Hill height above the river", value: "about 80 m" },
+        { label: "Distance from Tilcara town centre", value: "about 1.5 km (10–15 min on foot)" },
+      ],
+    },
     footer: { callToAction: "Pucará de Tilcara is a jewel of the Quebrada de Humahuaca World Heritage Site and an extraordinary testimony to pre-Inca civilisation. Please join us in protecting this millenary fortress so that history may echo through its stone walls for ever.", text: "© 2026 Pucará de Tilcara Guide · All rights reserved.\nThis website is an independent third-party non-profit educational guide dedicated to sharing accurate information about Pucará de Tilcara. We are not affiliated with the Argentine government, the University of Buenos Aires, or any official authority.", made: "This is an independent non-profit educational project, made for explorers, learners and culture enthusiasts.", linksTitle: "Friendly Links", links: LINKS_BY_LOCALE.en },
     siteMap: {
       title: "Interactive Site Map",
@@ -442,6 +593,70 @@ It is worth noting that this pyramid monument (Pirámide trunca, the truncated p
         { time: "13:00", title: "Lunch in Town", text: "Enjoy a north-western highland lunch in town and round off your half-day cultural journey." }
       ]
     },
+    timeline: {
+      title: "Historical Timeline",
+      intro: "This single gorge condenses ten thousand years of human history. The timeline below traces the milestones that shaped Pucará de Tilcara, from the earliest Andean hunters to its recognition as a World Heritage Site.",
+      periods: [
+        { era: "c. 8000 BC", title: "First inhabitants of the gorge", text: "Hunter-gatherer groups begin to move through the Quebrada de Humahuaca. Their seasonal camps and the rock art of nearby ravines are the earliest human traces in the region." },
+        { era: "c. 500 BC – AD 500", title: "Rise of farming and early villages", text: "Cultivation of maize, Andean potato and quinoa matures, and llamas are domesticated. The first settled villages appear in the fertile stretches of the gorge." },
+        { era: "12th–13th centuries AD", title: "The Omaguacas build the fortress", text: "The Omaguaca people raise this defensive citadel on the natural promontory, about 80 metres above the confluence of the Río Grande and the Huasamayo. More than a hundred dry-stone dwellings, terraces and corrals take shape." },
+        { era: "Late 15th century", title: "Inca expansion southward", text: "The Inca Empire absorbs the Quebrada de Humahuaca. The Pucará becomes an administrative and military node on the Qhapaq Ñan road network, and Cusco-style ceramics and metalwork arrive." },
+        { era: "1535–1595", title: "Conquest and resistance", text: "After the Spanish arrival, the Omaguacas resist for decades. As the region is absorbed into the Viceroyalty of Peru, the site is gradually abandoned." },
+        { era: "1908", title: "Ambrosetti launches scientific archaeology", text: "Juan Bautista Ambrosetti carries out the first systematic excavation with the Ethnographic Museum of the University of Buenos Aires, founding scientific archaeology in north-western Argentina." },
+        { era: "1935", title: "The pyramid monument is erected", text: "Jujuy's Commemorative Commission builds the stone pyramid monument honouring Ambrosetti and Debenedetti, visible from across the valley." },
+        { era: "2003", title: "UNESCO World Heritage inscription", text: "The Quebrada de Humahuaca is declared a World Heritage Site, recognising 10,000 years of cultural evolution — with the Pucará as its central archaeological site." },
+        { era: "Today", title: "A site of research and visits", text: "The site is managed by the Centro Universitario Tilcara (UBA). Each year thousands of visitors and research teams walk its walls, which continue to be studied and conserved." }
+      ]
+    },
+    figures: {
+      title: "Pioneers of Andean Archaeology",
+      intro: "Behind every restored wall are researchers who devoted their lives to recovering the memory of the Omaguacas. These are the key figures in the history of Pucará de Tilcara.",
+      people: [
+        { name: "Juan Bautista Ambrosetti (1865–1917)", role: "Pioneer of Argentine archaeology", text: "A naturalist and folklorist, in 1908 he led the first systematic excavation of Pucará de Tilcara with the Ethnographic Museum of the UBA. His rigorous recording methods and respect for Indigenous cultures reshaped South American archaeology." },
+        { name: "Salvador Debenedetti (1884–1930)", role: "Archaeologist and successor", text: "A student of Ambrosetti, he continued the excavations and restoration work during the 1910s, consolidating the walls and clarifying the internal layout of the citadel." },
+        { name: "Eduardo Casanova (1903–1976)", role: "Researcher and professor", text: "He carried forward the study of the site and the gorge. The archaeological museum inside the site is named after him in recognition of his contribution to north-western Argentine archaeology." }
+      ]
+    },
+    services: {
+      title: "Visitor Services & Infrastructure",
+      intro: "As an independent non-profit educational guide, we do not promote specific businesses. Instead, we offer neutral, objective guidance on the types of services available in Tilcara and its surroundings, so you can plan with confidence.",
+      note: "Availability, prices and opening times of these services may vary by season. This information is indicative only and does not constitute a recommendation of any specific provider.",
+      items: [
+        { icon: "🚻", title: "Restrooms (WC)", text: "Public restrooms are available in the entrance area and near the museum. It is best to use them before heading onto the stone trails, where there are no facilities." },
+        { icon: "🅿️", title: "Parking", text: "Limited parking is available near the entrance and on the town's streets. In high season it is wise to arrive early; Tilcara's town centre is best explored on foot." },
+        { icon: "🍽️", title: "Dining", text: "The town centre offers a range of restaurants, cafés and eateries serving Andean regional cuisine, with vegetarian and takeaway options. Lunch service usually runs into the mid-afternoon." },
+        { icon: "🛏️", title: "Accommodation", text: "Tilcara offers hotels, inns, hostels, guesthouses and campsites across a range of budgets; nearby villages in the gorge provide alternative options." },
+        { icon: "🛒", title: "Shops & supplies", text: "The town has grocery stores, bakeries, pharmacies and artisan markets. It is advisable to stock up on water, sun protection and coca leaves before heading up to the site." },
+        { icon: "⛽", title: "Fuel & EV charging", text: "Service stations are located along National Route 9 in Tilcara and nearby towns. Electric-vehicle charging points are scarce in the gorge, so plan ahead." },
+        { icon: "🏥", title: "Health & assistance", text: "Tilcara has a local health centre and pharmacies; larger hospitals are in San Salvador de Jujuy. If you feel symptoms of altitude sickness, resting and hydrating is the best response." },
+        { icon: "💳", title: "Cash & payments", text: "There are ATMs in town, but they can run out of cash. Carrying some cash is recommended for tickets, crafts and small businesses." },
+        { icon: "📶", title: "Connectivity", text: "Mobile coverage and wifi are good in town but weaken on the higher parts of the site. Download maps and tickets in advance." }
+      ]
+    },
+    weather: {
+      title: "Weather & Best Time to Visit",
+      subtitle: "Current conditions and 7-day forecast for Tilcara, Jujuy",
+      intro: "Tilcara has an arid high-altitude climate: sunny days, cold nights and a wide temperature swing. Knowing the weather helps you choose the right clothing and the ideal time to explore the fortress.",
+      now: "Now",
+      feels: "Feels like",
+      humidity: "Humidity",
+      wind: "Wind",
+      uv: "UV Index",
+      precip: "Precipitation",
+      forecast: "7-Day Forecast",
+      today: "Today",
+      tomorrow: "Tomorrow",
+      updated: "Updated",
+      tipTitle: "High-altitude tip",
+      tip: "Above 2,400 metres the sun is intense and the air dry: use sunscreen, wear a hat and carry water. Mornings and evenings are cold even in summer; rainfall is concentrated between December and March.",
+      unavailable: "Weather information is currently unavailable.",
+      adviceTitle: "Travel advice",
+      adviceRisk: "Risk alerts",
+      adviceOutfit: "What to wear",
+      adviceActivity: "What to do",
+      adviceGear: "What to bring",
+      adviceNoRisk: "No weather alerts at present"
+    },
     ctaBand: {
       title: "Plan Your Trip to Tilcara",
       subtitle: "From tickets to guided tours, make your visit to the millenary fortress relaxed and in depth.",
@@ -449,7 +664,7 @@ It is worth noting that this pyramid monument (Pirámide trunca, the truncated p
     }
   },
   es: {
-    nav: { history: "Historia y Arqueología", architecture: "Estructura del Sitio", monuments: "Qué Hacer", eco: "Protección Patrimonial", visiting: "Info de Visita", transportation: "Transporte", gallery: "Galería", reviews: "Reseñas", faq: "FAQ", location: "Ubicación" },
+    nav: { history: "Historia y Arqueología", timeline: "Línea de Tiempo", architecture: "Estructura del Sitio", monuments: "Qué Hacer", eco: "Protección Patrimonial", visiting: "Info de Visita", weather: "Clima", services: "Servicios", transportation: "Transporte", gallery: "Galería", reviews: "Reseñas", faq: "FAQ", location: "Ubicación" },
     hero: {
       tags: ["Patrimonio Mundial UNESCO", "Sitio Preincaico", "Altitud 2.465m"],
       tagline: "Argentina · Provincia de Jujuy",
@@ -464,7 +679,7 @@ It is worth noting that this pyramid monument (Pirámide trunca, the truncated p
     },
     rating: { reviews: "reseñas", source: "Google Reseñas" },
     history: {
-      title: "Ecos de una Fortaleza Milenaria",
+      title: "Historia del Fuerte Inca en Tilcara",
       intro: `El Pucará de Tilcara se alza en el corazón de la Quebrada de Humahuaca a unos **2.465 metros** de altitud, y es uno de los sitios arqueológicos preincaicos más importantes y extensos del noroeste argentino.\n\n**El Bastión Estratégico de los Omaguacas**\n"Pucará" significa "fortaleza" o "bastión" en quechua. Esta ciudadela de piedra fue construida por el pueblo omaguaca entre los siglos **XII y XIII** d.C., sobre un promontorio natural que se eleva unos 80 metros sobre la confluencia del Río Grande y el Río Huasamayo, dominando el corredor estratégico norte–sur de la quebrada.\n\n**La Excavación Pionera de Ambrosetti**\nEn **1908**, el pionero de la arqueología argentina **Juan Bautista Ambrosetti** lideró la primera excavación sistemática del sitio junto al Museo Etnográfico de la Universidad de Buenos Aires. Durante la década de 1910, Ambrosetti realizó la restauración parcial de algunos muros y viviendas — un enfoque revolucionario para la arqueología sudamericana de la época. Hoy el sitio es administrado por el Centro Universitario Tilcara de la UBA.\n\n**Parte de un Patrimonio Mundial UNESCO**\nEn **2003**, la Quebrada de Humahuaca, donde se encuentra el Pucará de Tilcara, fue declarada **Patrimonio de la Humanidad por la UNESCO**. Este valle de 155 km de largo da testimonio de 10.000 años de evolución cultural: desde los cazadores-recolectores prehistóricos, pasando por el Imperio Inca, hasta la época colonial española.
 
 **El Breve Dominio del Imperio Inca**
@@ -545,10 +760,10 @@ Cabe señalar que esta pirámide (Pirámide trunca, la pirámide truncada) muest
       after: "Panorama de la Quebrada"
     },
     visiting: {
-      title: "Planificá Tu Visita",
+      title: "Horarios de Atención y Precios de Entrada ({year})",
       intro: "El Pucará de Tilcara está abierto al público todo el año. Se recomienda una visita de medio día para recorrerlo en profundidad. La siguiente información te ayuda a planificar con tranquilidad.",
-      hours: { title: "Horarios", content: "Martes a domingo: **09:00–18:00**\nCerrado los lunes (excepto feriados)\nSe recomienda ingresar antes de las 16:30 para una visita completa.", note: "Los horarios pueden variar según la temporada y eventos especiales; consultar el sitio web oficial antes de la visita." },
-      price: { title: "Entrada", content: "Se cobra entrada; el valor exacto depende de la residencia y se exhibe en el lugar y en la web. Residentes argentinos, estudiantes y jubilados suelen contar con descuentos.\nLo recaudado financia la conservación y la investigación.", note: "Administrado por el Centro Universitario Tilcara (UBA). Consultar tilcara.filo.uba.ar para precios actualizados." },
+      hours: { title: "Horarios", content: "Martes a domingo: **09:00–18:30**\nÚltimo ingreso: **17:15**\nCerrado los lunes (excepto feriados)\nEn caso de lluvia se suspende el recorrido.", note: "Los horarios pueden variar por temporada, feriados o actividades universitarias. Confirmá en la página oficial de la UBA antes de viajar." },
+      price: { title: "Precio de la Entrada", content: "Entrada general: **$12.000**\nResidentes argentinos: **$6.000**\nJubilados/as: **sin cargo**\nGrupos escolares (10+): $4.000 privados / $2.000 públicos\nSin cargo: menores de 12 años, residentes de Jujuy, docentes, nodocentes y estudiantes UBA (con acreditación).", note: "Tarifas 2026 en pesos argentinos, se abonan en el ingreso. El sitio es administrado por el Centro Universitario Tilcara (UBA); lo recaudado financia conservación e investigación." },
       duration: { title: "Duración Sugerida", content: "Sitio principal + museo: unas **2–3 horas**.\nExploración profunda + jardín botánico + fotografía: **4–5 horas**.", note: "Combinar con el pueblo de Tilcara, el Cerro de los Siete Colores (Purmamarca) y la Quebrada de Humahuaca para un viaje cultural de 2–3 días por el noroeste." },
       tips: { title: "Consejos y Recomendaciones", items: [
         "**Aclimatación a la altura**: el sitio está a ~2.465m. Tomalo con calma, bebé abundante agua y evitá esfuerzos intensos al llegar",
@@ -566,7 +781,7 @@ Cabe señalar que esta pirámide (Pirámide trunca, la pirámide truncada) muest
       ]
     },
     transportation: {
-      title: "Guía de Transporte Precisa",
+      title: "Cómo Llegar al Pucará de Tilcara (Mapa y Ubicación)",
       airport: { title: "✈️ Desde la Capital / Aeropuerto de Jujuy", content: "El aeropuerto más cercano es el Aeropuerto Internacional Gobernador Horacio Guzmán (JUJ), a unos 113 km de Tilcara. El Aeropuerto de Salta (SLA) es una alternativa, a unos 210 km.", options: [
         { name: "Auto propio / alquilado (Recomendado)", price: "aprox. 1,5 hs", time: "113 km", steps: ["Desde el aeropuerto de Jujuy tomar la Ruta Nacional 9 (RN-9) hacia el norte", "Recorrer la Quebrada de Humahuaca pasando por Volcán, Tumbaya y otros pueblos", "Tras unos 113 km llegar a Tilcara; la entrada al sitio está en la ladera al sudeste del centro"] }
       ]},
@@ -594,12 +809,47 @@ Cabe señalar que esta pirámide (Pirámide trunca, la pirámide truncada) muest
     },
     faq: { title: "Preguntas Frecuentes", subtitle: "Conocé Más Sobre el Pucará de Tilcara", items: [
       { question: "¿Qué significa 'Pucará de Tilcara'?", answer: "'Pucará' proviene del quechua y significa 'fortaleza' o 'bastión'. 'Tilcara' es el nombre del pueblo donde se encuentra el sitio. Por lo tanto, Pucará de Tilcara puede traducirse como 'la fortaleza de Tilcara'. Es una fortaleza defensiva de montaña construida por el pueblo omaguaca en los siglos XII–XIII d.C." },
-      { question: "¿Cuáles son los horarios y el precio de la entrada?", answer: "Está abierto de martes a domingo, 09:00–18:30 (cerrado los lunes excepto feriados); en temporada alta o verano el horario puede variar y se recomienda ingresar antes de las 17:30. Se cobra entrada; las tarifas varían según residencia. El sitio es administrado por la Universidad de Buenos Aires — consultá tilcara.filo.uba.ar para información actualizada." },
+      { question: "¿Cuáles son los horarios y el precio de la entrada?", answer: "Abre de **martes a domingo, 09:00–18:30**, con **último ingreso a las 17:15**; los lunes permanece cerrado (excepto feriados) y el recorrido se suspende si llueve. Las tarifas 2026 son **$12.000** de entrada general y **$6.000** para residentes argentinos; jubilados/as, menores de 12 años, residentes de Jujuy, docentes y estudiantes UBA ingresan sin cargo. Los grupos escolares de 10 o más abonan $4.000 (privados) o $2.000 (públicos). El sitio es administrado por la Universidad de Buenos Aires — consultá tilcara.filo.uba.ar para información actualizada." },
       { question: "¿Qué debo tener en cuenta al visitar?", answer: "El sitio está a ~2.465m; tomate tiempo para aclimatarte. El sol es extremo — usá protección solar. No trepes ni toques los muros, andá por senderos señalizados, llevate toda la basura y respetá este Patrimonio Mundial. Usá calzado firme y antideslizante." },
       { question: "¿Cómo llego a Tilcara desde Buenos Aires?", answer: "Volá de Buenos Aires al Aeropuerto Internacional de Jujuy (JUJ, ≈2 hs), luego manejá o tomá un micro por la Ruta Nacional 9 hacia el norte unos 113 km (1,5 hs) hasta Tilcara. Alternativamente, volá a Salta (SLA) y viajá unos 210 km (3,5–4 hs)." },
-      { question: "¿Cuál es la relación entre el Pucará y la Quebrada de Humahuaca?", answer: "El Pucará de Tilcara está ubicado en el tramo medio de la Quebrada de Humahuaca. La quebrada fue declarada Patrimonio de la Humanidad por la UNESCO en 2003, y el Pucará es el sitio arqueológico preincaico más grande y mejor conservado dentro de la quebrada." }
+      { question: "¿Cuál es la relación entre el Pucará y la Quebrada de Humahuaca?", answer: "El Pucará de Tilcara está ubicado en el tramo medio de la Quebrada de Humahuaca. La quebrada fue declarada Patrimonio de la Humanidad por la UNESCO en 2003, y el Pucará es el sitio arqueológico preincaico más grande y mejor conservado dentro de la quebrada." },
+      { question: "¿Hay baños y estacionamiento en el sitio?", answer: "Hay sanitarios públicos en el sector de acceso y cerca del museo, pero no hay instalaciones a lo largo de los senderos internos. Existen espacios de estacionamiento limitados cerca del ingreso y en calles cercanas; en temporada alta conviene llegar temprano. El centro de Tilcara se recorre mejor a pie." },
+      { question: "¿Cuál es la mejor época del año para visitar?", answer: "La estación seca (abril a noviembre) ofrece cielos despejados y mejores condiciones de ruta, y suele ser la época más cómoda para visitar. De diciembre a marzo es la temporada de lluvias, con posibles chaparrones por la tarde. En cualquier época, tené en cuenta el sol intenso de altura y la gran amplitud térmica entre el día y la noche." },
+      { question: "¿Qué servicios hay en Tilcara?", answer: "El centro del pueblo ofrece gastronomía, alojamiento, almacenes, farmacias, ferias de artesanías y cajeros automáticos, con estaciones de servicio sobre la Ruta Nacional 9. Como guía educativa sin fines de lucro, no recomendamos comercios concretos: solo describimos los tipos de servicios disponibles para que elijas lo que mejor se adapte a vos." },
+      { question: "¿Cómo prevenir el mal de altura?", answer: "Al llegar, andá con calma, descansá y tomá mucha agua, y evitá el esfuerzo intenso y el alcohol. Masticar hojas de coca o tomar mate de coca puede aliviar los síntomas. Si aparecen dolor de cabeza intenso, náuseas o dificultad para respirar, descendé a menor altitud y buscá atención médica." },
+      { question: "¿A qué altitud está el Pucará de Tilcara?", answer: "El Pucará de Tilcara se encuentra a unos **2.465 m s. n. m.**, sobre un cerro que se eleva unos 80 m por encima del río Grande, en el tramo medio de la Quebrada de Humahuaca. El pueblo de Tilcara está prácticamente a la misma altura, por lo que conviene aclimatarse y caminar sin apuro." },
+      { question: "¿El Pucará de Tilcara es un fuerte inca?", answer: "En parte. La fortaleza fue construida por el pueblo **omaguaca** entre los siglos XII y XIII, mucho antes de la llegada de los incas. Cuando el Imperio Inca se expandió hacia el sur a fines del siglo XV, tomó el control del sitio y lo usó como nodo administrativo y militar del Qhapaq Ñan (red vial inca) — de ahí que se lo conozca como el **fuerte inca de Tilcara**. En rigor, es un bastión preincaico ocupado luego por los incas." }
     ]},
     location: { title: "Ubicación", address: "Y4624 Tilcara\nProvincia de Jujuy\nArgentina", openMaps: "Ver en Google Maps" },
+    quickInfo: {
+      items: [
+        { icon: "🕘", label: "Horarios", value: "Mar–Dom 09:00–18:30 (último ingreso 17:15, lunes cerrado)" },
+        { icon: "🎟️", label: "Precio de la entrada", value: "General $12.000 · residentes argentinos $6.000" },
+        { icon: "📍", label: "Ubicación", value: "Tilcara, Jujuy, Argentina" },
+        { icon: "⛰️", label: "Altitud", value: "2.465 m s. n. m." },
+      ],
+    },
+    jumpLinks: {
+      title: "En esta guía",
+      links: [
+        { label: "Pucará de Tilcara: horarios y precios", href: "#visiting" },
+        { label: "Altitud del Pucará de Tilcara", href: "#altitud" },
+        { label: "Historia del Fuerte Inca en Tilcara", href: "#history" },
+        { label: "Cómo llegar al Pucará de Tilcara (mapa)", href: "#transportation" },
+        { label: "Sitio arqueológico Pucará de Tilcara: qué ver", href: "#sitemap" },
+        { label: "Pucará de Tilcara, Jujuy, Argentina", href: "#about" },
+      ],
+    },
+    altitude: {
+      title: "Altitud y Recomendaciones para la Visita",
+      intro: "El Pucará de Tilcara se encuentra a **2.465 m s. n. m.**, en un clima árido de altura. Quien llega por primera vez puede sentir dolor de cabeza leve, falta de aire o dificultad para dormir: bajar el ritmo y tomar abundante agua suele ser suficiente.",
+      essentialsTitle: "Puntos clave para visitar en altura",
+      facts: [
+        { label: "Altitud del sitio", value: "2.465 m s. n. m." },
+        { label: "Altura del cerro sobre el río", value: "unos 80 m" },
+        { label: "Distancia desde el centro de Tilcara", value: "unos 1,5 km (10–15 min a pie)" },
+      ],
+    },
     footer: { callToAction: "El Pucará de Tilcara es una joya de la Quebrada de Humahuaca, Patrimonio de la Humanidad, y un testimonio extraordinario de la civilización preincaica. Sumate a nosotros para proteger esta fortaleza milenaria y que la historia siga resonando entre sus muros de piedra.", text: "© 2026 Guía de Pucará de Tilcara · Todos los derechos reservados.\nEste sitio web es una guía educativa independiente sin fines de lucro dedicada a difundir información precisa sobre el Pucará de Tilcara. No estamos afiliados con el gobierno argentino, la Universidad de Buenos Aires ni ninguna autoridad oficial.", made: "Este es un proyecto educativo independiente sin fines de lucro, creado para exploradores, aprendices y amantes de la cultura.", linksTitle: "Enlaces Amigos", links: LINKS_BY_LOCALE.es },
     siteMap: {
       title: "Mapa Interactivo del Sitio",
@@ -625,6 +875,70 @@ Cabe señalar que esta pirámide (Pirámide trunca, la pirámide truncada) muest
         { time: "13:00", title: "Almuerzo en el pueblo", text: "Disfrutá un almuerzo norteño en el pueblo y cerrá tu media jornada cultural." }
       ]
     },
+    timeline: {
+      title: "Línea de Tiempo Histórica",
+      intro: "Esta única quebrada condensa diez mil años de historia humana. La siguiente cronología recorre los hitos que dieron forma al Pucará de Tilcara, desde los primeros cazadores andinos hasta su reconocimiento como Patrimonio de la Humanidad.",
+      periods: [
+        { era: "c. 8000 a.C.", title: "Primeros pobladores de la quebrada", text: "Grupos de cazadores-recolectores comienzan a recorrer la Quebrada de Humahuaca. Sus campamentos estacionales y el arte rupestre de las quebradas cercanas son las huellas humanas más antiguas de la región." },
+        { era: "c. 500 a.C. – 500 d.C.", title: "Auge agrícola y primeras aldeas", text: "Madura el cultivo de maíz, papa andina y quinoa, y se domestica la llama. Aparecen las primeras aldeas sedentarias en los tramos fértiles de la quebrada." },
+        { era: "Siglos XII–XIII d.C.", title: "Los omaguacas construyen la fortaleza", text: "El pueblo omaguaca levanta esta ciudadela defensiva sobre el promontorio natural, unos 80 metros sobre la confluencia del Río Grande y el Huasamayo. Se alzan más de cien recintos de piedra en seco, terrazas y corrales." },
+        { era: "Fines del siglo XV", title: "Expansión inca hacia el sur", text: "El Imperio Inca incorpora la Quebrada de Humahuaca. El Pucará pasa a ser un nodo administrativo y militar del Qhapaq Ñan, la red de caminos incaica, y llegan cerámicas y metalurgia de estilo cuzqueño." },
+        { era: "1535–1595", title: "Conquista y resistencia", text: "Tras la llegada de los españoles, los omaguacas resisten durante décadas. Al integrarse la región al Virreinato del Perú, el sitio es abandonado progresivamente." },
+        { era: "1908", title: "Ambrosetti inicia la arqueología científica", text: "Juan Bautista Ambrosetti realiza la primera excavación sistemática con el Museo Etnográfico de la UBA, fundando la arqueología científica del noroeste argentino." },
+        { era: "1935", title: "Se erige el monumento-pirámide", text: "La Comisión de Homenaje de Jujuy construye la pirámide de piedra que honra a Ambrosetti y a Debenedetti, visible desde todo el valle." },
+        { era: "2003", title: "Declaratoria de Patrimonio Mundial", text: "La Quebrada de Humahuaca es declarada Patrimonio de la Humanidad, reconociendo 10.000 años de evolución cultural, con el Pucará como su sitio arqueológico central." },
+        { era: "Hoy", title: "Un sitio de investigación y visita", text: "El sitio es administrado por el Centro Universitario Tilcara (UBA). Cada año miles de visitantes y equipos de investigación recorren sus muros, que siguen siendo estudiados y conservados." }
+      ]
+    },
+    figures: {
+      title: "Pioneros de la Arqueología Andina",
+      intro: "Detrás de cada muro restaurado hay investigadores que dedicaron su vida a recuperar la memoria de los omaguacas. Estas son las figuras clave en la historia del Pucará de Tilcara.",
+      people: [
+        { name: "Juan Bautista Ambrosetti (1865–1917)", role: "Pionero de la arqueología argentina", text: "Naturalista y folclorólogo, en 1908 dirigió la primera excavación sistemática del Pucará de Tilcara junto al Museo Etnográfico de la UBA. Sus rigurosos métodos de registro y su respeto por las culturas originarias transformaron la arqueología sudamericana." },
+        { name: "Salvador Debenedetti (1884–1930)", role: "Arqueólogo y continuador", text: "Discípulo de Ambrosetti, continuó las excavaciones y los trabajos de restauración durante la década de 1910, consolidando los muros y clarificando la organización interna de la ciudadela." },
+        { name: "Eduardo Casanova (1903–1976)", role: "Investigador y docente", text: "Continuó el estudio del sitio y de la quebrada. El museo arqueológico que funciona hoy en el sitio lleva su nombre en reconocimiento a su aporte a la arqueología del noroeste argentino." }
+      ]
+    },
+    services: {
+      title: "Servicios e Infraestructura para el Visitante",
+      intro: "Como guía educativa independiente y sin fines de lucro, no promocionamos comercios concretos. Ofrecemos una orientación neutral y objetiva sobre los tipos de servicios disponibles en Tilcara y sus alrededores, para que puedas planificar con tranquilidad.",
+      note: "La disponibilidad, los precios y los horarios de estos servicios pueden variar según la temporada. Esta información es orientativa y no constituye una recomendación de proveedores específicos.",
+      items: [
+        { icon: "🚻", title: "Baños (WC)", text: "Hay sanitarios públicos en el sector de acceso y cerca del museo. Conviene usarlos antes de internarse en los senderos de piedra, donde no hay instalaciones." },
+        { icon: "🅿️", title: "Estacionamiento", text: "Existen espacios limitados cerca del ingreso y en las calles del pueblo. En temporada alta conviene llegar temprano; el centro de Tilcara se recorre mejor a pie." },
+        { icon: "🍽️", title: "Gastronomía", text: "El centro ofrece restaurantes, cafés y comedores con cocina regional andina, además de opciones vegetarianas y para llevar. El servicio de almuerzo suele extenderse hasta media tarde." },
+        { icon: "🛏️", title: "Alojamiento", text: "Tilcara cuenta con hoteles, hosterías, hostales, casas de huéspedes y campings para distintos presupuestos; los pueblos vecinos de la quebrada ofrecen alternativas." },
+        { icon: "🛒", title: "Comercios y suministros", text: "El pueblo tiene almacenes, panaderías, farmacias y ferias de artesanías. Conviene aprovisionarse de agua, protector solar y hojas de coca antes de subir al sitio." },
+        { icon: "⛽", title: "Combustible y carga eléctrica", text: "Hay estaciones de servicio sobre la Ruta Nacional 9 en Tilcara y localidades cercanas. Los puntos de carga para vehículos eléctricos son escasos en la quebrada: conviene planificar con antelación." },
+        { icon: "🏥", title: "Salud y asistencia", text: "Tilcara dispone de un centro de salud y farmacias; los hospitales de mayor complejidad están en San Salvador de Jujuy. Ante síntomas de mal de altura, conviene descansar e hidratarse." },
+        { icon: "💳", title: "Efectivo y pagos", text: "Hay cajeros automáticos en el pueblo, pero pueden quedarse sin efectivo. Se recomienda llevar algo de dinero en efectivo para entradas, artesanías y pequeños comercios." },
+        { icon: "📶", title: "Conectividad", text: "La cobertura móvil y el wifi son buenos en el pueblo, pero se debilitan en las zonas altas del sitio. Descargá mapas y entradas con antelación." }
+      ]
+    },
+    weather: {
+      title: "Clima y Mejor Época para Visitar",
+      subtitle: "Condiciones actuales y pronóstico de 7 días en Tilcara, Jujuy",
+      intro: "Tilcara tiene un clima árido de altura: días soleados, noches frías y una gran amplitud térmica. Conocer el tiempo ayuda a elegir la ropa adecuada y el mejor momento para recorrer la fortaleza.",
+      now: "Ahora",
+      feels: "Sensación térmica",
+      humidity: "Humedad",
+      wind: "Viento",
+      uv: "Índice UV",
+      precip: "Precipitación",
+      forecast: "Pronóstico de 7 días",
+      today: "Hoy",
+      tomorrow: "Mañana",
+      updated: "Actualizado",
+      tipTitle: "Consejo de altura",
+      tip: "A más de 2.400 metros el sol es intenso y el aire seco: usá protector solar, gorro y llevá agua. Las mañanas y los atardeceres son fríos incluso en verano; las lluvias se concentran entre diciembre y marzo.",
+      unavailable: "La información meteorológica no está disponible en este momento.",
+      adviceTitle: "Recomendaciones",
+      adviceRisk: "Alertas",
+      adviceOutfit: "Qué ponerse",
+      adviceActivity: "Qué hacer",
+      adviceGear: "Qué llevar",
+      adviceNoRisk: "Sin alertas meteorológicas por el momento"
+    },
     ctaBand: {
       title: "Planificá tu Viaje a Tilcara",
       subtitle: "Desde las entradas hasta el guía, hacé tu visita a la fortaleza milenaria relajada y en profundidad.",
@@ -632,7 +946,7 @@ Cabe señalar que esta pirámide (Pirámide trunca, la pirámide truncada) muest
     }
   },
   it: {
-    nav: { history: "Storia e Archeologia", architecture: "Struttura del Sito", monuments: "Cosa Fare", eco: "Tutela Patrimoniale", visiting: "Info Visita", transportation: "Trasporti", gallery: "Galleria", reviews: "Recensioni", faq: "FAQ", location: "Posizione" },
+    nav: { history: "Storia e Archeologia", timeline: "Linea del Tempo", architecture: "Struttura del Sito", monuments: "Cosa Fare", eco: "Tutela Patrimoniale", visiting: "Info Visita", weather: "Meteo", services: "Servizi", transportation: "Trasporti", gallery: "Galleria", reviews: "Recensioni", faq: "FAQ", location: "Posizione" },
     hero: {
       tags: ["Patrimonio UNESCO", "Sito Preincaico", "Altitudine 2.465m"],
       tagline: "Argentina · Provincia di Jujuy",
@@ -647,7 +961,7 @@ Cabe señalar que esta pirámide (Pirámide trunca, la pirámide truncada) muest
     },
     rating: { reviews: "recensioni", source: "Recensioni Google" },
     history: {
-      title: "Echi di una Fortezza Millenaria",
+      title: "Storia del Forte Inca a Tilcara",
       intro: `Il Pucará de Tilcara sorge nel cuore della Quebrada de Humahuaca a circa **2.465 metri** di altitudine, ed è uno dei siti archeologici preincaici più importanti ed estesi del nord-ovest argentino.\n\n**Il Bastione Strategico degli Omaguacas**\n"Pucará" significa "fortezza" o "bastione" in quechua. Questa cittadella di pietra fu costruita dal popolo omaguaca tra il **XII e il XIII secolo** d.C., su un promontorio naturale che si eleva circa 80 metri sopra la confluenza del Río Grande e del Río Huasamayo, dominando il corridoio strategico nord–sud della gola.\n\n**Lo Scavo Pionieristico di Ambrosetti**\nNel **1908**, il pioniere dell'archeologia argentina **Juan Bautista Ambrosetti** guidò il primo scavo sistematico del sito con il Museo Etnografico dell'Università di Buenos Aires. Negli anni '10 del Novecento, Ambrosetti realizzò il restauro parziale di alcuni muri e abitazioni — un approccio rivoluzionario per l'archeologia sudamericana dell'epoca. Oggi il sito è gestito dal Centro Universitario Tilcara dell'UBA.\n\n**Parte di un Patrimonio Mondiale UNESCO**\nNel **2003**, la Quebrada de Humahuaca, dove si trova il Pucará de Tilcara, è stata dichiarata **Patrimonio dell'Umanità dall'UNESCO**. Questa valle lunga 155 km testimonia 10.000 anni di evoluzione culturale: dai cacciatori-raccoglitori preistorici, attraverso l'Impero Inca, fino all'epoca coloniale spagnola.
 
 **Il Breve Dominio dell'Impero Inca**
@@ -728,10 +1042,10 @@ Va notato che questa piramide (Piramide trunca, la piramide troncata) presenta u
       after: "Panorama della Quebrada"
     },
     visiting: {
-      title: "Pianifica la Tua Visita",
+      title: "Orari di Apertura e Prezzi dei Biglietti ({year})",
       intro: "Il Pucará de Tilcara è aperto al pubblico tutto l'anno. Si consiglia una visita di mezza giornata per esplorarlo in profondità. Le seguenti informazioni ti aiutano a pianificare con serenità.",
-      hours: { title: "Orari", content: "Da martedì a domenica: **09:00–18:30**\nChiuso il lunedì (eccetto festivi)\nNella stagione alta o estiva l'orario può variare; si consiglia l'ingresso entro le 17:30.", note: "Gli orari possono variare in base alla stagione e agli eventi speciali; consultare il sito web ufficiale prima della visita." },
-      price: { title: "Biglietto", content: "L'ingresso è a pagamento; il prezzo esatto dipende dalla residenza ed è esposto in loco e sul sito web. I residenti argentini, gli studenti e gli over 65 hanno solitamente tariffe ridotte.\nIl ricavato finanzia conservazione e ricerca accademica.", note: "Gestito dal Centro Universitario Tilcara (UBA). Consultare tilcara.filo.uba.ar per i prezzi aggiornati." },
+      hours: { title: "Orari", content: "Da martedì a domenica: **09:00–18:30**\nUltimo ingresso: **17:15**\nChiuso il lunedì (eccetto festivi)\nIn caso di pioggia il percorso viene sospeso.", note: "Gli orari possono variare per stagione, festività o attività universitarie. Verifica sulla pagina ufficiale UBA prima di partire." },
+      price: { title: "Prezzo del Biglietto", content: "Biglietto intero: **12.000 ARS**\nResidenti argentini: **6.000 ARS**\nPensionati: **gratuito**\nGruppi scolastici (10+): 4.000 ARS privati / 2.000 ARS pubblici\nGratuito: under 12, residenti di Jujuy, docenti, personale non docente e studenti UBA (con documento).", note: "Tariffe 2026 in pesos argentini, pagate all'ingresso. Il sito è gestito dal Centro Universitario Tilcara (UBA); il ricavato finanzia conservazione e ricerca." },
       duration: { title: "Durata Consigliata", content: "Sito principale + museo: circa **2–3 ore**.\nEsplorazione approfondita + giardino botanico + fotografia: **4–5 ore**.", note: "Combinare con il paese di Tilcara, il Cerro de los Siete Colores (Purmamarca) e la Quebrada de Humahuaca per un viaggio culturale di 2–3 giorni nel nord-ovest." },
       tips: { title: "Consigli e Raccomandazioni", items: [
         "**Acclimatamento all'altitudine**: il sito è a ~2.465m. Prendila con calma, bevi molta acqua ed evita sforzi intensi all'arrivo",
@@ -749,7 +1063,7 @@ Va notato che questa piramide (Piramide trunca, la piramide troncata) presenta u
       ]
     },
     transportation: {
-      title: "Guida Precisa ai Trasporti",
+      title: "Come Arrivare al Pucará de Tilcara (Mappa e Posizione)",
       airport: { title: "✈️ Dalla Capitale / Aeroporto di Jujuy", content: "L'aeroporto più vicino è l'Aeroporto Internazionale Gobernador Horacio Guzmán (JUJ), a circa 113 km da Tilcara. L'Aeroporto di Salta (SLA) è un'alternativa, a circa 210 km.", options: [
         { name: "Auto propria / a noleggio (Consigliato)", price: "ca. 1,5 ore", time: "113 km", steps: ["Dall'aeroporto di Jujuy prendere la Ruta Nacional 9 (RN-9) verso nord", "Percorrere la Quebrada de Humahuaca passando per Volcán, Tumbaya e altri villaggi", "Dopo circa 113 km arrivare a Tilcara; l'ingresso del sito è sul pendio a sud-est del centro"] }
       ]},
@@ -777,12 +1091,47 @@ Va notato che questa piramide (Piramide trunca, la piramide troncata) presenta u
     },
     faq: { title: "Domande Frequenti", subtitle: "Scopri di Più sul Pucará de Tilcara", items: [
       { question: "Cosa significa 'Pucará de Tilcara'?", answer: "'Pucará' deriva dal quechua e significa 'fortezza' o 'bastione'. 'Tilcara' è il nome del paese dove si trova il sito. Quindi Pucará de Tilcara può essere tradotto come 'la fortezza di Tilcara'. È una fortezza difensiva di montagna costruita dal popolo omaguaca nei secoli XII–XIII d.C." },
-      { question: "Quali sono gli orari e il prezzo del biglietto?", answer: "È aperto da martedì a domenica, 09:00–18:30 (chiuso il lunedì eccetto festivi); nella stagione alta o estiva l'orario può variare e si consiglia l'ingresso entro le 17:30. L'ingresso è a pagamento; le tariffe variano in base alla residenza. Il sito è gestito dall'Università di Buenos Aires — consulta tilcara.filo.uba.ar per informazioni aggiornate." },
+      { question: "Quali sono gli orari e il prezzo del biglietto?", answer: "È aperto **da martedì a domenica, 09:00–18:30**, con **ultimo ingresso alle 17:15**; il lunedì è chiuso (eccetto festivi) e il percorso viene sospeso in caso di pioggia. Le tariffe 2026 sono **12.000 ARS** per il biglietto intero e **6.000 ARS** per i residenti argentini; pensionati, under 12, residenti di Jujuy, docenti e studenti UBA entrano gratuitamente. I gruppi scolastici di 10 o più pagano 4.000 ARS (privati) o 2.000 ARS (pubblici). Il sito è gestito dall'Università di Buenos Aires — consulta tilcara.filo.uba.ar per informazioni aggiornate." },
       { question: "Cosa devo tenere presente durante la visita?", answer: "Il sito è a ~2.465m; prenditi tempo per acclimatarti. Il sole è estremo — usa protezione solare. Non arrampicarti né toccare i muri, cammina sui sentieri segnalati, porta via tutti i rifiuti e rispetta questo Patrimonio Mondiale. Usa scarpe robuste e antiscivolo." },
       { question: "Come arrivo a Tilcara da Buenos Aires?", answer: "Vola da Buenos Aires all'Aeroporto Internazionale di Jujuy (JUJ, ≈2 ore), poi guida o prendi un autobus sulla Ruta Nacional 9 verso nord per circa 113 km (1,5 ore) fino a Tilcara. In alternativa, vola a Salta (SLA) e viaggia per circa 210 km (3,5–4 ore)." },
-      { question: "Qual è la relazione tra il Pucará e la Quebrada de Humahuaca?", answer: "Il Pucará de Tilcara si trova nel tratto medio della Quebrada de Humahuaca. La quebrada è stata dichiarata Patrimonio dell'Umanità dall'UNESCO nel 2003, e il Pucará è il sito archeologico preincaico più grande e meglio conservato all'interno della quebrada." }
+      { question: "Qual è la relazione tra il Pucará e la Quebrada de Humahuaca?", answer: "Il Pucará de Tilcara si trova nel tratto medio della Quebrada de Humahuaca. La quebrada è stata dichiarata Patrimonio dell'Umanità dall'UNESCO nel 2003, e il Pucará è il sito archeologico preincaico più grande e meglio conservato all'interno della quebrada." },
+      { question: "Ci sono servizi igienici e parcheggio nel sito?", answer: "Ci sono servizi igienici pubblici nella zona d'ingresso e vicino al museo, ma non ci sono strutture lungo i sentieri interni. I posti auto sono limitati vicino all'ingresso e nelle strade vicine; in alta stagione conviene arrivare presto. Il centro di Tilcara si visita meglio a piedi." },
+      { question: "Qual è il periodo migliore dell'anno per visitare?", answer: "La stagione secca (da aprile a novembre) offre cieli sereni e condizioni stradali migliori ed è generalmente il periodo più confortevole per la visita. Da dicembre a marzo è la stagione delle piogge, con possibili rovesci pomeridiani. In qualsiasi periodo, tieni conto del sole intenso d'altura e della forte escursione termica tra giorno e notte." },
+      { question: "Quali servizi ci sono a Tilcara?", answer: "Il centro del paese offre ristorazione, alloggio, alimentari, farmacie, mercati di artigianato e bancomat, con stazioni di servizio lungo la Ruta Nacional 9. Come guida educativa senza scopo di lucro, non raccomandiamo attività specifiche: descriviamo solo i tipi di servizi disponibili, così potrai scegliere ciò che fa per te." },
+      { question: "Come prevenire il mal di montagna?", answer: "All'arrivo, procedi con calma, riposa e bevi molta acqua, ed evita sforzi intensi e alcol. Masticare foglie di coca o bere tè di coca può alleviare i sintomi. In caso di forte mal di testa, nausea o difficoltà respiratorie, scendi a un'altitudine inferiore e cerca assistenza medica." },
+      { question: "Qual è l'altitudine del Pucará de Tilcara?", answer: "Il Pucará de Tilcara si trova a circa **2.465 m s.l.m.**, su una collina che si eleva circa 80 m sopra il Río Grande, nel tratto medio della Quebrada de Humahuaca. Il paese di Tilcara è quasi alla stessa quota: prenditi tempo per acclimatarti e cammina senza fretta." },
+      { question: "Il Pucará de Tilcara è un forte inca?", answer: "In parte. La fortezza fu costruita dal popolo **omaguaca** tra il XII e il XIII secolo, molto prima dell'arrivo degli Inca. Quando l'Impero Inca si espanse verso sud alla fine del XV secolo, prese il controllo del sito e lo usò come nodo amministrativo e militare del Qhapaq Ñan (rete stradale inca) — per questo è noto come il **forte inca di Tilcara**. In senso stretto è un bastione preincaico occupato poi dagli Inca." }
     ]},
     location: { title: "Posizione", address: "Y4624 Tilcara\nProvincia di Jujuy\nArgentina", openMaps: "Vedi su Google Maps" },
+    quickInfo: {
+      items: [
+        { icon: "🕘", label: "Orari", value: "Mar–Dom 09:00–18:30 (ultimo ingresso 17:15, lunedì chiuso)" },
+        { icon: "🎟️", label: "Prezzo del biglietto", value: "Intero 12.000 ARS · residenti argentini 6.000 ARS" },
+        { icon: "📍", label: "Posizione", value: "Tilcara, Jujuy, Argentina" },
+        { icon: "⛰️", label: "Altitudine", value: "2.465 m s.l.m." },
+      ],
+    },
+    jumpLinks: {
+      title: "In questa guida",
+      links: [
+        { label: "Pucará de Tilcara: orari e prezzi", href: "#visiting" },
+        { label: "Altitudine del Pucará de Tilcara", href: "#altitud" },
+        { label: "Storia del forte inca a Tilcara", href: "#history" },
+        { label: "Come arrivare al Pucará de Tilcara (mappa)", href: "#transportation" },
+        { label: "Sito archeologico Pucará de Tilcara: cosa vedere", href: "#sitemap" },
+        { label: "Pucará de Tilcara, Jujuy, Argentina", href: "#about" },
+      ],
+    },
+    altitude: {
+      title: "Altitudine e Consigli per la Visita",
+      intro: "Il Pucará de Tilcara si trova a **2.465 m s.l.m.**, in un clima arido d'alta quota. Chi arriva per la prima volta può avvertire lievi mal di testa, mancanza di fiato o insonnia: rallentare e bere molta acqua di solito basta.",
+      essentialsTitle: "Punti chiave per la visita in quota",
+      facts: [
+        { label: "Altitudine del sito", value: "2.465 m s.l.m." },
+        { label: "Altezza della collina sul fiume", value: "circa 80 m" },
+        { label: "Distanza dal centro di Tilcara", value: "circa 1,5 km (10–15 min a piedi)" },
+      ],
+    },
     footer: { callToAction: "Il Pucará de Tilcara è un gioiello della Quebrada de Humahuaca, Patrimonio dell'Umanità, e una straordinaria testimonianza della civiltà preincaica. Unisciti a noi per proteggere questa fortezza millenaria affinché la storia continui a risuonare tra le sue mura di pietra.", text: "© 2026 Guida di Pucará de Tilcara · Tutti i diritti riservati.\nQuesto sito è una guida educativa indipendente senza scopo di lucro dedicata a diffondere informazioni accurate sul Pucará de Tilcara. Non siamo affiliati con il governo argentino, l'Università di Buenos Aires né alcuna autorità ufficiale.", made: "Questo è un progetto educativo indipendente non profit, creato per esploratori, apprendisti e amanti della cultura.", linksTitle: "Link Amici", links: LINKS_BY_LOCALE.it },
     siteMap: {
       title: "Mappa Interattiva del Sito",
@@ -807,6 +1156,70 @@ Va notato che questa piramide (Piramide trunca, la piramide troncata) presenta u
         { time: "11:30", title: "Discesa al paese", text: "Scendi al paese di Tilcara e visita il Museo Archeologico Dr. Eduardo Casanova." },
         { time: "13:00", title: "Pranzo al paese", text: "Gustati un pranzo andino nel paese e concludi la tua mezza giornata culturale." }
       ]
+    },
+    timeline: {
+      title: "Linea del Tempo Storica",
+      intro: "Questa sola gola condensa diecimila anni di storia umana. La cronologia seguente ripercorre le tappe che hanno dato forma al Pucará de Tilcara, dai primi cacciatori andini al riconoscimento come Patrimonio dell'Umanità.",
+      periods: [
+        { era: "c. 8000 a.C.", title: "Primi abitanti della gola", text: "Gruppi di cacciatori-raccoglitori iniziano a percorrere la Quebrada de Humahuaca. I loro accampamenti stagionali e l'arte rupestre delle gole vicine sono le tracce umane più antiche della regione." },
+        { era: "c. 500 a.C. – 500 d.C.", title: "Nascita dell'agricoltura e primi villaggi", text: "Matura la coltivazione di mais, patata andina e quinoa, e viene addomesticato il lama. Compaiono i primi villaggi stanziali nei tratti fertili della gola." },
+        { era: "Secoli XII–XIII d.C.", title: "Gli omaguaca costruiscono la fortezza", text: "Il popolo omaguaca erige questa cittadella difensiva sul promontorio naturale, circa 80 metri sopra la confluenza del Río Grande e dell'Huasamayo. Sorgono oltre cento recinti in pietra a secco, terrazze e recinti per gli animali." },
+        { era: "Fine del XV secolo", title: "Espansione inca verso sud", text: "L'Impero Inca incorpora la Quebrada de Humahuaca. Il Pucará diventa un nodo amministrativo e militare del Qhapaq Ñan, la rete stradale incaica, e arrivano ceramiche e metalli di stile cusqueño." },
+        { era: "1535–1595", title: "Conquista e resistenza", text: "Dopo l'arrivo degli spagnoli, gli omaguaca resistono per decenni. Con l'integrazione della regione nel Vicereame del Perù, il sito viene progressivamente abbandonato." },
+        { era: "1908", title: "Ambrosetti avvia l'archeologia scientifica", text: "Juan Bautista Ambrosetti conduce il primo scavo sistematico con il Museo Etnografico dell'Università di Buenos Aires, fondando l'archeologia scientifica del nord-ovest argentino." },
+        { era: "1935", title: "Viene eretto il monumento-piramide", text: "La Commissione di Omaggio di Jujuy costruisce la piramide in pietra che onora Ambrosetti e Debenedetti, visibile da tutta la valle." },
+        { era: "2003", title: "Iscrizione nel Patrimonio dell'Umanità UNESCO", text: "La Quebrada de Humahuaca è dichiarata Patrimonio dell'Umanità, riconoscendo 10.000 anni di evoluzione culturale, con il Pucará come sito archeologico centrale." },
+        { era: "Oggi", title: "Un sito di ricerca e visita", text: "Il sito è gestito dal Centro Universitario Tilcara (UBA). Ogni anno migliaia di visitatori e squadre di ricerca ne percorrono le mura, che continuano a essere studiate e conservate." }
+      ]
+    },
+    figures: {
+      title: "Pionieri dell'Archeologia Andina",
+      intro: "Dietro ogni muro restaurato ci sono ricercatori che hanno dedicato la vita a recuperare la memoria degli omaguaca. Queste sono le figure chiave nella storia del Pucará de Tilcara.",
+      people: [
+        { name: "Juan Bautista Ambrosetti (1865–1917)", role: "Pioniere dell'archeologia argentina", text: "Naturalista e folklorista, nel 1908 diresse il primo scavo sistematico del Pucará de Tilcara con il Museo Etnografico dell'UBA. I suoi rigorosi metodi di documentazione e il rispetto per le culture indigene hanno trasformato l'archeologia sudamericana." },
+        { name: "Salvador Debenedetti (1884–1930)", role: "Archeologo e continuatore", text: "Allievo di Ambrosetti, proseguì gli scavi e i lavori di restauro negli anni 1910, consolidando le mura e chiarendo l'organizzazione interna della cittadella." },
+        { name: "Eduardo Casanova (1903–1976)", role: "Ricercatore e docente", text: "Portò avanti lo studio del sito e della gola. Il museo archeologico che oggi si trova nel sito porta il suo nome, in riconoscimento del suo contributo all'archeologia del nord-ovest argentino." }
+      ]
+    },
+    services: {
+      title: "Servizi e Infrastrutture per il Visitatore",
+      intro: "Come guida educativa indipendente e senza scopo di lucro, non promuoviamo attività specifiche. Offriamo invece un orientamento neutrale e obiettivo sui tipi di servizi disponibili a Tilcara e nei dintorni, così da poter pianificare con serenità.",
+      note: "Disponibilità, prezzi e orari di questi servizi possono variare in base alla stagione. Queste informazioni sono indicative e non costituiscono una raccomandazione di fornitori specifici.",
+      items: [
+        { icon: "🚻", title: "Servizi igienici (WC)", text: "Ci sono servizi igienici pubblici nella zona d'ingresso e vicino al museo. È consigliabile usarli prima di addentrarsi nei sentieri in pietra, dove non ci sono strutture." },
+        { icon: "🅿️", title: "Parcheggio", text: "Ci sono posti limitati vicino all'ingresso e nelle strade del paese. In alta stagione conviene arrivare presto; il centro di Tilcara si visita meglio a piedi." },
+        { icon: "🍽️", title: "Ristorazione", text: "Il centro offre ristoranti, caffè e trattorie con cucina regionale andina, oltre a opzioni vegetariane e da asporto. Il servizio del pranzo di solito si protrae fino al pomeriggio." },
+        { icon: "🛏️", title: "Alloggio", text: "Tilcara dispone di hotel, locande, ostelli, case per ospiti e campeggi per diverse fasce di prezzo; i villaggi vicini della gola offrono alternative." },
+        { icon: "🛒", title: "Negozi e provviste", text: "Il paese ha alimentari, panetterie, farmacie e mercati di artigianato. È consigliabile rifornirsi di acqua, protezione solare e foglie di coca prima di salire al sito." },
+        { icon: "⛽", title: "Carburante e ricarica elettrica", text: "Ci sono stazioni di servizio lungo la Ruta Nacional 9 a Tilcara e nei paesi vicini. I punti di ricarica per veicoli elettrici sono scarsi nella gola: conviene pianificare in anticipo." },
+        { icon: "🏥", title: "Salute e assistenza", text: "Tilcara ha un centro sanitario e farmacie; gli ospedali maggiori sono a San Salvador de Jujuy. In caso di sintomi del mal di montagna, riposare e idratarsi è la risposta migliore." },
+        { icon: "💳", title: "Contanti e pagamenti", text: "Ci sono bancomat in paese, ma possono restare senza contanti. Si consiglia di portare un po' di contanti per biglietti, artigianato e piccoli esercizi." },
+        { icon: "📶", title: "Connettività", text: "La copertura mobile e il wifi sono buoni in paese, ma si indeboliscono nelle parti alte del sito. Scarica mappe e biglietti in anticipo." }
+      ]
+    },
+    weather: {
+      title: "Meteo e Periodo Migliore per Visitare",
+      subtitle: "Condizioni attuali e previsioni a 7 giorni per Tilcara, Jujuy",
+      intro: "Tilcara ha un clima arido d'altura: giornate soleggiate, notti fredde e forti escursioni termiche. Conoscere il meteo aiuta a scegliere l'abbigliamento giusto e il momento ideale per esplorare la fortezza.",
+      now: "Adesso",
+      feels: "Percepita",
+      humidity: "Umidità",
+      wind: "Vento",
+      uv: "Indice UV",
+      precip: "Precipitazioni",
+      forecast: "Previsioni a 7 giorni",
+      today: "Oggi",
+      tomorrow: "Domani",
+      updated: "Aggiornato",
+      tipTitle: "Consiglio per l'altura",
+      tip: "Oltre i 2.400 metri il sole è intenso e l'aria secca: usa la protezione solare, indossa un cappello e porta con te dell'acqua. Mattine e sere sono fredde anche d'estate; le piogge si concentrano tra dicembre e marzo.",
+      unavailable: "Le informazioni meteo non sono al momento disponibili.",
+      adviceTitle: "Consigli di viaggio",
+      adviceRisk: "Avvisi",
+      adviceOutfit: "Cosa indossare",
+      adviceActivity: "Cosa fare",
+      adviceGear: "Cosa portare",
+      adviceNoRisk: "Nessun avviso meteo al momento"
     },
     ctaBand: {
       title: "Pianifica il Tuo Viaggio a Tilcara",

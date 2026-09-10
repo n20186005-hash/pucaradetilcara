@@ -120,8 +120,15 @@ body {
 
 .nav-links {
   display: flex;
-  gap: 2rem;
+  gap: 1.5rem;
   align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.nav-links::-webkit-scrollbar {
+  display: none;
 }
 
 .nav-links a {
@@ -134,6 +141,7 @@ body {
   text-decoration: none;
   transition: color 0.3s;
   position: relative;
+  white-space: nowrap;
 }
 
 .nav-links a::after {

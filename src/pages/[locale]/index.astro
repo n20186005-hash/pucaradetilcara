@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { translations, type Locale } from '../../i18n/translations';
+import { getLangConfig } from '../../i18n/config';
 import { getSeo } from '../../lib/seo';
+import { ENTITY, getEntityContent, attractionAlt } from '../../lib/entity';
+import { getWeather, wxIcon, wxLabel, wxLabelsFor, WX_ICONS, WX_LOCALE_TAG } from '../../lib/weather';
+import { buildAdvice, renderAdviceHtml, type AdviceLabels } from '../../lib/weather-advice';
 import galleryImagesData from '../../gallery-data.json';
 
 export function getStaticPaths() {
@@ -11,7 +15,19 @@ export function getStaticPaths() {
 const { locale } = Astro.params as { locale: Locale };
 const t = translations[locale];
 const seo = getSeo(locale);
-const MAPS_URL = 'https://maps.app.goo.gl/Lph5S4oK351NebtFA';
+const entity = getEntityContent(locale);
+/** 构建时求值的年份，用于「开放时间与门票价格（{year}）」标题，避免重新部署后过期 */
+const YEAR = new Date().getFullYear();
+/** Google Maps 嵌入界面语言，避免各语种都显示中文地图 */
+const MAP_LANG = getLangConfig(locale).htmlLang;
+const MAPS_URL = ENTITY.mapsShareUrl;
+const CITY = ENTITY.city;
+const CATEGORY_ALT: Record<string, string> = {
+  fortress: 'fortress stone walls',
+  artifacts: 'archaeological artifacts',
+  cactus: 'high-altitude cactus garden',
+  canyon: 'Quebrada de Humahuaca panorama',
+};
 const GALLERY_PLAN = [
   { key: 'fortress', from: 0, to: 5 },
   { key: 'artifacts', from: 6, to: 10 },
@@ -70,6 +86,73 @@ const transportSections = [
     steps: t.transportation.city.steps,
   },
 ];
+
+// 天气：服务器端获取并缓存（构建期渲染进 HTML，客户端再做一次实时刷新）
+const weather = await getWeather();
+const WX_TAG = WX_LOCALE_TAG[locale] || 'es-AR';
+function dayName(dateISO: string): string {
+  try {
+    return new Intl.DateTimeFormat(WX_TAG, { weekday: 'short' }).format(new Date(`${dateISO}T12:00:00`));
+  } catch {
+    return dateISO;
+  }
+}
+const wxConfig = {
+  lat: ENTITY.latitude,
+  lon: ENTITY.longitude,
+  tz: ENTITY.timezone,
+  locale,
+  icons: WX_ICONS,
+  labels: wxLabelsFor(locale),
+  ui: {
+    feels: t.weather.feels,
+    humidity: t.weather.humidity,
+    wind: t.weather.wind,
+    uv: t.weather.uv,
+    precip: t.weather.precip,
+    forecast: t.weather.forecast,
+    today: t.weather.today,
+    tomorrow: t.weather.tomorrow,
+    updated: t.weather.updated,
+    unavailable: t.weather.unavailable,
+    adviceTitle: t.weather.adviceTitle,
+    adviceRisk: t.weather.adviceRisk,
+    adviceOutfit: t.weather.adviceOutfit,
+    adviceActivity: t.weather.adviceActivity,
+    adviceGear: t.weather.adviceGear,
+    adviceNoRisk: t.weather.adviceNoRisk,
+  },
+};
+
+const adviceLabels: AdviceLabels = {
+  title: t.weather.adviceTitle,
+  risk: t.weather.adviceRisk,
+  outfit: t.weather.adviceOutfit,
+  activity: t.weather.adviceActivity,
+  gear: t.weather.adviceGear,
+  noRisk: t.weather.adviceNoRisk,
+};
+
+// 智能建议：把天气数据翻译成「穿什么 / 去哪玩 / 带什么」的可执行动作
+const wxToday = weather?.daily?.[0];
+const advice = weather
+  ? buildAdvice(
+      {
+        temp: weather.current.temp,
+        feels: weather.current.feels,
+        humidity: weather.current.humidity,
+        wind: weather.current.wind,
+        gust: weather.current.gust,
+        uv: weather.current.uv,
+        code: weather.current.code,
+        tmax: wxToday?.tmax ?? weather.current.temp,
+        tmin: wxToday?.tmin ?? weather.current.temp,
+        pop: wxToday?.pop ?? 0,
+        precipSum: wxToday?.precipSum ?? 0,
+      },
+      locale
+    )
+  : null;
 ---
 
 <BaseLayout locale={locale} title={seo.title} description={seo.description}>
@@ -81,10 +164,13 @@ const transportSections = [
     <div style="display:flex;align-items:center;gap:2rem;">
       <div class="nav-links">
         <a href="#history">{t.nav.history}</a>
+        <a href="#timeline">{t.nav.timeline}</a>
         <a href="#architecture">{t.nav.architecture}</a>
         <a href="#monuments">{t.nav.monuments}</a>
         <a href="#eco">{t.nav.eco}</a>
         <a href="#visiting">{t.nav.visiting}</a>
+        <a href="#weather">{t.nav.weather}</a>
+        <a href="#services">{t.nav.services}</a>
         <a href="#transportation">{t.nav.transportation}</a>
         <a href="#gallery">{t.nav.gallery}</a>
         <a href="#reviews">{t.nav.reviews}</a>
@@ -115,7 +201,7 @@ const transportSections = [
       </button>
       <div class="lang-switcher">
         {
-          (['zh', 'en', 'es', 'it'] as Locale[]).map((l) => (
+          (['es', 'en', 'zh', 'it'] as Locale[]).map((l) => (
             <button class={l === locale ? 'lang-btn active' : 'lang-btn'} data-locale={l} type="button">
               {LANG_LABELS[l]}
             </button>
@@ -132,7 +218,7 @@ const transportSections = [
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <p class="hero-tagline">{t.hero.tagline}</p>
-      <h1 class="hero-title">{t.hero.title}</h1>
+      <h1 class="hero-title">{entity.h1}</h1>
       <p class="hero-subtitle">{t.hero.subtitle}</p>
       <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:1rem;">
         {
@@ -155,7 +241,7 @@ const transportSections = [
         </svg>
       </a>
       <div class="hero-cta-group">
-        <a href="#visiting" class="hero-cta-secondary">{t.visiting.title}</a>
+        <a href="#visiting" class="hero-cta-secondary">{t.visiting.hours.title}</a>
         <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" class="hero-cta-secondary">{t.location.openMaps}</a>
       </div>
     </div>
@@ -166,6 +252,62 @@ const transportSections = [
         <div class="hero-reviews">17,015 {t.rating.reviews} · {t.rating.source}</div>
       </div>
     </a>
+  </section>
+
+  <!-- Quick Info：开放时间 / 门票 / 位置 / 海拔，使用 dl 便于搜索引擎提取精选摘要 -->
+  <section class="quick-info">
+    <dl class="quick-info-grid">
+      {
+        t.quickInfo.items.map((item) => (
+          <div class="quick-info-card">
+            <dt class="quick-info-label">
+              <span class="quick-info-icon" aria-hidden="true">{item.icon}</span>
+              {item.label}
+            </dt>
+            <dd class="quick-info-value">{item.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <nav class="jump-links" aria-label={t.jumpLinks.title}>
+      <span class="jump-links-title">{t.jumpLinks.title}</span>
+      <ul class="jump-links-list">
+        {
+          t.jumpLinks.links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </section>
+
+  <!-- About / Entity Semantic Intro（实体语义绑定：全称 ↔ 域名含义） -->
+  <section id="about" class="section">
+    <div class="reveal">
+      <p class="section-label">00</p>
+      <h2 class="section-title">{entity.aboutTitle}</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="reveal">
+      <p
+        class="about-text"
+        style="white-space:pre-line;margin-bottom:1.5rem;"
+        set:html={renderText(entity.aboutIntro)}
+      ></p>
+      <nav class="entity-breadcrumb" aria-label="Breadcrumb">
+        {
+          entity.breadcrumb.map((crumb, i) => (
+            <>
+              {i > 0 && <span class="entity-breadcrumb-sep" aria-hidden="true">→</span>}
+              <span class="entity-breadcrumb-item">{crumb}</span>
+            </>
+          ))
+        }
+      </nav>
+      <p class="about-text" style="white-space:pre-line;" set:html={renderText(entity.nearbySentence)}></p>
+    </div>
   </section>
 
   <!-- History -->
@@ -218,10 +360,63 @@ const transportSections = [
     </div>
   </section>
 
+  <!-- Historical Timeline -->
+  <section id="timeline" class="section">
+    <div class="reveal">
+      <p class="section-label">02</p>
+      <h2 class="section-title">{t.timeline.title}</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="reveal">
+      <p class="about-text" style="white-space:pre-line;margin-bottom:2.5rem;">{t.timeline.intro}</p>
+    </div>
+    <div class="reveal">
+      <div class="hist-timeline">
+        {
+          t.timeline.periods.map((p) => (
+            <div class="hist-item">
+              <div class="hist-era">{p.era}</div>
+              <div class="hist-body">
+                <h3 class="hist-title">{p.title}</h3>
+                <p class="hist-text">{p.text}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Figures -->
+  <section id="figures" class="section" style="background:var(--color-cream);">
+    <div class="reveal">
+      <p class="section-label">03</p>
+      <h2 class="section-title">{t.figures.title}</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="reveal">
+      <p class="about-text" style="white-space:pre-line;margin-bottom:2rem;">{t.figures.intro}</p>
+    </div>
+    <div class="reveal">
+      <div class="figures-grid">
+        {
+          t.figures.people.map((p) => (
+            <div class="figure-card">
+              <div class="figure-avatar" aria-hidden="true">{p.name.charAt(0)}</div>
+              <h3 class="figure-name">{p.name}</h3>
+              <div class="figure-role">{p.role}</div>
+              <p class="figure-text">{p.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <!-- Architecture -->
   <section id="architecture" class="section" style="background:rgba(0,0,0,0.02);">
     <div class="reveal">
-      <p class="section-label">02</p>
+      <p class="section-label">04</p>
       <h2 class="section-title">{t.architecture.title}</h2>
       <div class="section-divider"></div>
     </div>
@@ -262,7 +457,7 @@ const transportSections = [
   <!-- Monuments / Activities -->
   <section id="monuments" class="section">
     <div class="reveal">
-      <p class="section-label">03</p>
+      <p class="section-label">05</p>
       <h2 class="section-title">{t.monuments.title}</h2>
       <div class="section-divider"></div>
     </div>
@@ -289,7 +484,7 @@ const transportSections = [
   <!-- Heritage Protection -->
   <section id="eco" class="section" style="background:var(--color-cream);">
     <div class="reveal">
-      <p class="section-label">04</p>
+      <p class="section-label">06</p>
       <h2 class="section-title">{t.eco.title}</h2>
       <div class="section-divider"></div>
     </div>
@@ -312,7 +507,7 @@ const transportSections = [
   <!-- Time/Space contrast -->
   <section class="section" style="background:var(--color-cream);">
     <div class="reveal">
-      <p class="section-label">05</p>
+      <p class="section-label">07</p>
       <h2 class="section-title">{t.contrast.title}</h2>
       <div class="section-divider"></div>
     </div>
@@ -323,13 +518,13 @@ const transportSections = [
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;">
         <div>
           <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(0,0,0,0.1);margin-bottom:1rem;">
-            <img src="https://pucaradetilcara.com/gallery/pucara-de-tilcara-01.jpg" alt="Pucará de Tilcara stone walls" style="width:100%;height:auto;display:block;" />
+            <img src="https://pucaradetilcara.com/gallery/pucara-de-tilcara-01.jpg" alt={attractionAlt('fortress stone walls, main view')} loading="lazy" style="width:100%;height:auto;display:block;" />
           </div>
           <p style="text-align:center;font-size:0.95rem;color:var(--color-earth-soft);font-weight:600;">{t.contrast.before}</p>
         </div>
         <div>
           <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(0,0,0,0.1);margin-bottom:1rem;">
-            <img src="https://pucaradetilcara.com/gallery/pucara-de-tilcara-15.jpg" alt="Quebrada de Humahuaca panorama" style="width:100%;height:auto;display:block;" />
+            <img src="https://pucaradetilcara.com/gallery/pucara-de-tilcara-15.jpg" alt={attractionAlt('Quebrada de Humahuaca panorama')} loading="lazy" style="width:100%;height:auto;display:block;" />
           </div>
           <p style="text-align:center;font-size:0.95rem;color:var(--color-earth-soft);font-weight:600;">{t.contrast.after}</p>
         </div>
@@ -341,8 +536,8 @@ const transportSections = [
   <section id="visiting" style="background:linear-gradient(180deg,var(--color-cream) 0%,#eee8dd 100%);">
     <div class="section">
       <div class="reveal">
-        <p class="section-label">06</p>
-        <h2 class="section-title">{t.visiting.title}</h2>
+        <p class="section-label">08</p>
+        <h2 class="section-title">{t.visiting.title.replace('{year}', String(YEAR))}</h2>
         <div class="section-divider"></div>
       </div>
       <div class="reveal">
@@ -366,21 +561,6 @@ const transportSections = [
         </div>
       </div>
       <div class="reveal">
-        <div class="essentials-grid">
-          {
-            t.visiting.essentials.map((e) => (
-              <div class="essentials-card">
-                <div class="essentials-icon">{e.icon}</div>
-                <div>
-                  <div class="essentials-title">{e.title}</div>
-                  <div class="essentials-text">{e.text}</div>
-                </div>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-      <div class="reveal">
         <div class="bring-section" style="margin-top:3rem;">
           <div class="bring-title">{t.visiting.tips.title}</div>
           <ul class="bring-list">
@@ -392,16 +572,155 @@ const transportSections = [
           </ul>
         </div>
       </div>
-      <div class="reveal">
-        <div id="weather-widget"></div>
+    </div>
+  </section>
+
+  <!-- Altitud：独立 H2，覆盖 altitud / altitude 类查询 -->
+  <section id="altitud" class="section">
+    <div class="reveal">
+      <p class="section-label">08b</p>
+      <h2 class="section-title">{t.altitude.title}</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="reveal">
+      <p class="about-text" style="white-space:pre-line;margin-bottom:2rem;" set:html={renderText(t.altitude.intro)}></p>
+      <dl class="altitude-facts">
+        {
+          t.altitude.facts.map((fact) => (
+            <div class="altitude-fact">
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <div class="reveal">
+      <div class="bring-title" style="margin-top:2.5rem;">{t.altitude.essentialsTitle}</div>
+      <div class="essentials-grid">
+        {
+          t.visiting.essentials.map((e) => (
+            <div class="essentials-card">
+              <div class="essentials-icon">{e.icon}</div>
+              <div>
+                <div class="essentials-title">{e.title}</div>
+                <div class="essentials-text">{e.text}</div>
+              </div>
+            </div>
+          ))
+        }
       </div>
+    </div>
+  </section>
+
+  <!-- Weather -->
+  <section id="weather" class="section">
+    <div class="reveal">
+      <p class="section-label">09</p>
+      <h2 class="section-title">{t.weather.title}</h2>
+      <p class="section-kicker">{t.weather.subtitle}</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="reveal">
+      <p class="about-text" style="white-space:pre-line;margin-bottom:2rem;">{t.weather.intro}</p>
+
+      <div class="weather-widget" id="weather-widget">
+        {
+          weather ? (
+            <>
+              <div class="weather-now">
+                <div class="weather-now-icon" aria-hidden="true">{wxIcon(weather.current.code)}</div>
+                <div class="weather-now-main">
+                  <div class="weather-temp">
+                    {weather.current.temp}
+                    <span class="weather-unit">°C</span>
+                  </div>
+                  <div class="weather-desc">{wxLabel(weather.current.code, locale)}</div>
+                </div>
+                <div class="weather-meta">
+                  <span>
+                    {t.weather.feels}: <b>{weather.current.feels}°C</b>
+                  </span>
+                  <span>
+                    {t.weather.humidity}: <b>{weather.current.humidity}%</b>
+                  </span>
+                  <span>
+                    {t.weather.wind}: <b>{weather.current.wind} km/h</b>
+                  </span>
+                  <span>
+                    {t.weather.uv}: <b>{weather.current.uv}</b>
+                  </span>
+                </div>
+              </div>
+              <div class="weather-updated">
+                {t.weather.updated}: {weather.updated.replace('T', ' ')}
+              </div>
+              <div class="weather-forecast">
+                <div class="weather-forecast-title">{t.weather.forecast}</div>
+                <div class="weather-days">
+                  {weather.daily.map((d, i) => (
+                    <div class="weather-day">
+                      <div class="weather-day-name">
+                        {i === 0 ? t.weather.today : i === 1 ? t.weather.tomorrow : dayName(d.date)}
+                      </div>
+                      <div class="weather-day-icon" aria-hidden="true">{wxIcon(d.code)}</div>
+                      <div class="weather-day-temps">
+                        <span class="wx-max">{d.tmax}°</span>
+                        <span class="wx-min">{d.tmin}°</span>
+                      </div>
+                      <div class="weather-day-pop" title={t.weather.precip}>💧 {d.pop}%</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {advice && <Fragment set:html={renderAdviceHtml(advice, adviceLabels)} />}
+            </>
+          ) : (
+            <div class="weather-pending">{t.weather.unavailable}</div>
+          )
+        }
+      </div>
+
+      <div class="weather-tip">
+        <div class="weather-tip-title">💡 {t.weather.tipTitle}</div>
+        <p class="weather-tip-text">{t.weather.tip}</p>
+      </div>
+
+      <script type="application/json" id="wx-config" set:html={JSON.stringify(wxConfig)}></script>
+    </div>
+  </section>
+
+  <!-- Visitor Services -->
+  <section id="services" class="section" style="background:rgba(0,0,0,0.02);">
+    <div class="reveal">
+      <p class="section-label">10</p>
+      <h2 class="section-title">{t.services.title}</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="reveal">
+      <p class="about-text" style="white-space:pre-line;margin-bottom:2rem;">{t.services.intro}</p>
+    </div>
+    <div class="reveal">
+      <div class="services-grid">
+        {
+          t.services.items.map((s) => (
+            <div class="service-card">
+              <div class="service-icon" aria-hidden="true">{s.icon}</div>
+              <h3 class="service-title">{s.title}</h3>
+              <p class="service-text">{s.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="services-note">{t.services.note}</p>
     </div>
   </section>
 
   <!-- Transportation -->
   <section id="transportation" class="section">
     <div class="reveal">
-      <p class="section-label">07</p>
+      <p class="section-label">11</p>
       <h2 class="section-title">{t.transportation.title}</h2>
       <div class="section-divider"></div>
     </div>
@@ -478,7 +797,7 @@ const transportSections = [
   <!-- Gallery -->
   <section id="gallery" class="section">
     <div class="reveal">
-      <p class="section-label">08</p>
+      <p class="section-label">12</p>
       <h2 class="section-title">{t.gallery.title}</h2>
       <div class="section-divider"></div>
     </div>
@@ -500,7 +819,11 @@ const transportSections = [
               {
                 galleryImages.map((item, i) => (
                   <div class="gallery-item" data-index={i} data-category={item.category}>
-                    <img src={item.src} alt={`Pucará de Tilcara gallery image ${i + 1}`} loading="lazy" />
+                    <img
+                      src={item.src}
+                      alt={`${attractionAlt(CATEGORY_ALT[item.category] || 'view')} (${i + 1})`}
+                      loading="lazy"
+                    />
                   </div>
                 ))
               }
@@ -524,7 +847,7 @@ const transportSections = [
   <!-- Reviews -->
   <section id="reviews" class="section" style="background:linear-gradient(180deg,var(--color-cream) 0%,#e8e2d6 100%);">
     <div class="reveal">
-      <p class="section-label">09</p>
+      <p class="section-label">13</p>
       <h2 class="section-title">{t.reviews.title}</h2>
       <p class="section-subtitle">{t.reviews.subtitle}</p>
       <div class="section-divider"></div>
@@ -586,7 +909,7 @@ const transportSections = [
   <section id="faq" class="section">
     <div class="section">
       <div class="reveal">
-        <p class="section-label">10</p>
+        <p class="section-label">14</p>
         <h2 class="section-title">{t.faq.title}</h2>
         <p class="section-subtitle">{t.faq.subtitle}</p>
         <div class="section-divider"></div>
@@ -615,30 +938,80 @@ const transportSections = [
     </div>
   </section>
 
+  <!-- Landmarks & Attractions Around -->
+  <section id="landmarks" class="section" style="background:rgba(0,0,0,0.02);">
+    <div class="reveal">
+      <p class="section-label">15</p>
+      <h2 class="section-title">{entity.landmarksTitle}</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="reveal">
+      <p
+        class="about-text"
+        style="white-space:pre-line;margin-bottom:2rem;"
+        set:html={renderText(entity.landmarksIntro)}
+      ></p>
+    </div>
+    <div class="reveal">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;">
+        {
+          entity.landmarks.map((lm) => (
+            <div>
+              <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(0,0,0,0.1);margin-bottom:1rem;">
+                <img
+                  src={lm.image}
+                  alt={`${lm.name} near ${ENTITY.shortName} de Tilcara, ${ENTITY.city}, ${ENTITY.country}`}
+                  loading="lazy"
+                  style="width:100%;height:220px;object-fit:cover;display:block;"
+                />
+              </div>
+              <h3 style="font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:var(--color-deep);margin-bottom:0.5rem;">
+                {lm.name}
+              </h3>
+              <p style="font-size:0.95rem;color:var(--color-earth-soft);line-height:1.6;margin:0;">
+                {lm.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <!-- Location -->
   <section id="location" class="section">
     <div class="reveal">
-      <p class="section-label">11</p>
-      <h2 class="section-title">{t.location.title}</h2>
+      <p class="section-label">16</p>
+      <h2 class="section-title">{entity.locationTitle}</h2>
       <div class="section-divider"></div>
+    </div>
+    <div class="reveal">
+      <p
+        class="about-text"
+        style="white-space:pre-line;margin-bottom:2rem;"
+        set:html={renderText(entity.locationIntro)}
+      ></p>
     </div>
     <div class="reveal">
       <div class="location-section">
         <div class="location-map-container">
           <iframe
-            src="https://www.google.com/maps?q=Pucará%20de%20Tilcara%20Tilcara%20Jujuy%20Argentina&output=embed"
+            src={ENTITY.mapsEmbedSrc(MAP_LANG)}
             width="800"
             height="600"
             style="border:0;"
             allowfullscreen
             loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            title="Pucará de Tilcara Location Map"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title={`${ENTITY.fullName} — ${entity.locationTitle}`}
           >
           </iframe>
         </div>
         <div class="location-info">
           <p class="location-address" style="white-space:pre-line;">{t.location.address}</p>
+          <p class="location-address" style="margin-top:-0.5rem;">
+            📞 {ENTITY.telephoneDisplay}
+          </p>
           <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" class="maps-link">
             {t.location.openMaps}
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -646,6 +1019,27 @@ const transportSections = [
             </svg>
           </a>
         </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div style="margin-top:2.5rem;padding:1.5rem 1.75rem;background:rgba(0,0,0,0.02);border-radius:8px;border-left:3px solid var(--color-gold);">
+        <h3 style="font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:var(--color-deep);margin:0 0 0.5rem;">
+          {entity.officialTitle}
+        </h3>
+        <p style="font-size:0.95rem;color:var(--color-earth-soft);line-height:1.6;margin:0 0 0.75rem;">
+          {entity.officialText}
+        </p>
+        <p style="font-size:0.95rem;color:var(--color-earth-soft);line-height:1.6;margin:0;">
+          For official updates and regional tourism information, visit{' '}
+          <a
+            href={ENTITY.govtTourismUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            style="color:var(--color-mountain);font-weight:600;"
+          >
+            {entity.officialLinkLabel}
+          </a>.
+        </p>
       </div>
     </div>
   </section>
@@ -666,7 +1060,7 @@ const transportSections = [
   <!-- Interactive Site Map -->
   <section id="sitemap" class="section">
     <div class="reveal">
-      <p class="section-label">12</p>
+      <p class="section-label">17</p>
       <h2 class="section-title">{t.siteMap.title}</h2>
       <p class="about-text" style="white-space:pre-line;margin-bottom:1rem;" set:html={renderText(t.siteMap.intro)}></p>
       <div class="sitemap-hint">{t.siteMap.hint}</div>
@@ -708,7 +1102,7 @@ const transportSections = [
   <!-- Itinerary -->
   <section id="itinerary" class="section" style="background:rgba(0,0,0,0.02);">
     <div class="reveal">
-      <p class="section-label">13</p>
+      <p class="section-label">18</p>
       <h2 class="section-title">{t.itinerary.title}</h2>
       <p class="about-text" style="white-space:pre-line;margin-bottom:3rem;" set:html={renderText(t.itinerary.intro)}></p>
     </div>
@@ -730,8 +1124,42 @@ const transportSections = [
     </div>
   </section>
 
+  <!-- Sources & References (E-E-A-T) -->
+  <section id="sources" class="section" style="background:var(--color-cream);">
+    <div class="reveal">
+      <p class="section-label">19</p>
+      <h2 class="section-title">{entity.sourcesTitle}</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="reveal">
+      <p class="about-text" style="white-space:pre-line;margin-bottom:1.5rem;">{entity.sourcesIntro}</p>
+      <ul class="sources-list">
+        {
+          t.footer.links.map((link: any) => (
+            <li>
+              <a href={link.url} target="_blank" rel="noopener noreferrer">{link.name}</a>
+            </li>
+          ))
+        }
+        <li>
+          <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">
+            Google Maps — Pucará de Tilcara listing
+          </a>
+        </li>
+      </ul>
+      <p class="image-copyright">{entity.imageCopyright}</p>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer class="site-footer">
+    <div class="footer-nap">
+      <p class="footer-nap-name">{ENTITY.fullName}</p>
+      <p class="footer-nap-line">
+        📍 {ENTITY.city}, {ENTITY.province}, {ENTITY.country} ({ENTITY.postalCode})
+      </p>
+      <p class="footer-nap-line">📞 {ENTITY.telephoneDisplay}</p>
+    </div>
     <div class="footer-links">
       <p class="footer-links-title">{t.footer.linksTitle}</p>
       <div class="footer-links-grid">
@@ -754,6 +1182,7 @@ const transportSections = [
     </div>
     <p class="footer-text" style="margin-top:2rem;font-size:0.9rem;font-weight:600;color:var(--color-gold);">{t.footer.callToAction}</p>
     <p class="footer-text" style="margin-top:1rem;white-space:pre-line;">{t.footer.text}</p>
+    <p class="footer-text" style="margin-top:1rem;font-size:0.8rem;opacity:0.75;">{entity.imageCopyright}</p>
   </footer>
 
   <!-- Lightbox -->

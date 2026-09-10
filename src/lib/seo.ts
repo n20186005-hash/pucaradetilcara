@@ -3,91 +3,129 @@ export interface Seo {
   description: string;
   ogTitle: string;
   ogDescription: string;
+  ogImageAlt: string;
   siteName: string;
   keywords: string[];
 }
 
+/**
+ * TDK 策略：抢占「horarios / precios / cómo llegar / altitud」等高意图长尾词。
+ *
+ * 标题结构统一为 `实体词 + 核心意图词`，并在标题与描述中前置年份以强化时效信号；
+ * 年份在构建时动态求值，避免站点重新部署后标题过期。
+ */
 export function getSeo(locale: string): Seo {
+  const YEAR = new Date().getFullYear();
+
   const map: Record<string, Seo> = {
     es: {
-      title: 'Pucará de Tilcara — Sitio Arqueológico en Jujuy, Argentina',
+      title: `Pucará de Tilcara: Horarios, Precios y Cómo Llegar (${YEAR})`,
       description:
-        'Guía de viaje al Pucará de Tilcara en la Quebrada de Humahuaca, Jujuy, Argentina. Fortaleza preincaica, Patrimonio de la Humanidad UNESCO.',
-      ogTitle: 'Pucará de Tilcara — Sitio Arqueológico en Jujuy, Argentina',
+        'Horarios, precio de la entrada, mapa y altitud (2.465 m) del sitio arqueológico Pucará de Tilcara, en Tilcara, Jujuy, Argentina. Planificá tu visita.',
+      ogTitle: 'Pucará de Tilcara: horarios, precios y cómo llegar',
       ogDescription:
-        'Guía de viaje al Pucará de Tilcara. Fortaleza preincaica en la Quebrada de Humahuaca, Patrimonio de la Humanidad UNESCO.',
+        'Guía del visitante al Pucará de Tilcara en Tilcara, Jujuy: horarios, precios de entrada, altitud, mapa y consejos. Fortaleza preincaica, Patrimonio de la Humanidad UNESCO.',
+      ogImageAlt: 'Pucará de Tilcara en Tilcara, Argentina',
       siteName: 'Guía de Pucará de Tilcara',
       keywords: [
         'Pucará de Tilcara',
+        'Pucará de Tilcara horarios',
+        'Pucará de Tilcara precios',
+        'Pucará de Tilcara entrada',
+        'Pucará de Tilcara altitud',
+        'cómo llegar al Pucará de Tilcara',
+        'fuerte inca en Tilcara',
+        'Pucará de Tilcara Tilcara',
+        'Tilcara altitud',
         'Tilcara',
-        'Jujuy tourism',
-        'Argentina tourism',
+        'Jujuy turismo',
         'Quebrada de Humahuaca',
-        'UNESCO World Heritage',
+        'Patrimonio de la Humanidad UNESCO',
+        'sitio arqueológico',
+        'preincaico',
         '蒂尔卡拉古堡',
         '胡胡伊旅游',
-        'preincaico',
-        'sitio arqueológico',
       ],
     },
     en: {
-      title: 'Pucará de Tilcara — Archaeological Site in Jujuy, Argentina',
+      title: 'Pucará de Tilcara: Opening Hours, Tickets & How to Get There',
       description:
-        'A travel guide to Pucará de Tilcara in the Quebrada de Humahuaca, Jujuy, Argentina. A pre-Inca fortress and UNESCO World Heritage Site.',
-      ogTitle: 'Pucará de Tilcara — Archaeological Site in Jujuy, Argentina',
-      ogDescription: 'A travel guide to Pucará de Tilcara. A pre-Inca fortress in the Quebrada de Humahuaca, UNESCO World Heritage.',
+        'Opening hours, ticket prices, map and altitude (2,465 m) of the Pucará de Tilcara archaeological site in Tilcara, Jujuy, Argentina. Plan your visit.',
+      ogTitle: 'Pucará de Tilcara: opening hours, tickets and how to get there',
+      ogDescription:
+        'Visitor guide to Pucará de Tilcara in Tilcara, Jujuy: opening hours, ticket prices, altitude, map and tips. A pre-Inca fortress and UNESCO World Heritage site.',
+      ogImageAlt: 'Pucará de Tilcara in Tilcara, Argentina',
       siteName: 'Pucará de Tilcara Travel Guide',
       keywords: [
         'Pucará de Tilcara',
+        'Pucará de Tilcara opening hours',
+        'Pucará de Tilcara tickets',
+        'Pucará de Tilcara altitude',
+        'inca fort in Tilcara',
+        'how to get to Pucará de Tilcara',
+        'Pucará de Tilcara Tilcara',
         'Tilcara',
         'Jujuy tourism',
-        'Argentina tourism',
         'Quebrada de Humahuaca',
         'UNESCO World Heritage',
+        'archaeological site',
+        'pre-Inca',
         '蒂尔卡拉古堡',
         '胡胡伊旅游',
-        'pre-Inca',
-        'archaeological site',
       ],
     },
     zh: {
-      title: '蒂尔卡拉古堡（Pucará de Tilcara）— 阿根廷胡胡伊省考古遗址',
+      title: `Pucará de Tilcara 蒂尔卡拉古堡：开放时间、门票与交通指南（${YEAR}）`,
       description:
-        '蒂尔卡拉古堡（Pucará de Tilcara）旅行指南——探索阿根廷胡胡伊省乌马瓦卡峡谷中的前印加时期堡垒，联合国教科文组织世界遗产。',
-      ogTitle: '蒂尔卡拉古堡（Pucará de Tilcara）— 阿根廷胡胡伊省考古遗址',
-      ogDescription: '蒂尔卡拉古堡旅行指南——探索阿根廷乌马瓦卡峡谷中的前印加时期堡垒，联合国教科文组织世界遗产。',
+        '蒂尔卡拉古堡（Pucará de Tilcara）开放时间、门票价格、海拔 2,465 米与交通指南，助你规划阿根廷胡胡伊省的印加遗址之旅。',
+      ogTitle: 'Pucará de Tilcara 蒂尔卡拉古堡：开放时间、门票与交通',
+      ogDescription:
+        '蒂尔卡拉古堡参观指南：开放时间、门票价格、海拔高度、地图位置与游览建议。前印加堡垒，联合国教科文组织世界文化遗产。',
+      ogImageAlt: '位于阿根廷蒂尔卡拉的 Pucará de Tilcara 古堡',
       siteName: '蒂尔卡拉古堡旅行指南',
       keywords: [
         'Pucará de Tilcara',
+        'Pucará de Tilcara 开放时间',
+        'Pucará de Tilcara 门票',
+        'Pucará de Tilcara 海拔',
+        '蒂尔卡拉古堡门票',
+        '蒂尔卡拉印加堡垒',
+        'Pucará de Tilcara Tilcara',
         'Tilcara',
         'Jujuy tourism',
-        'Argentina tourism',
         'Quebrada de Humahuaca',
         'UNESCO World Heritage',
         '蒂尔卡拉古堡',
         '胡胡伊旅游',
-        '前印加',
         '考古遗址',
+        '前印加',
       ],
     },
     it: {
-      title: 'Pucará de Tilcara — Sito Archeologico a Jujuy, Argentina',
+      title: `Pucará de Tilcara: Orari, Biglietti e Come Arrivare (${YEAR})`,
       description:
-        'Guida al Pucará de Tilcara nella Quebrada de Humahuaca, Jujuy, Argentina. Fortezza preincaica, Patrimonio dell\'Umanità UNESCO.',
-      ogTitle: 'Pucará de Tilcara — Sito Archeologico a Jujuy, Argentina',
-      ogDescription: 'Guida al Pucará de Tilcara. Fortezza preincaica nella Quebrada de Humahuaca, Patrimonio UNESCO.',
+        'Orari, prezzi dei biglietti, mappa e altitudine (2.465 m) del sito archeologico Pucará de Tilcara a Tilcara, Jujuy, Argentina. Pianifica la visita.',
+      ogTitle: 'Pucará de Tilcara: orari, biglietti e come arrivare',
+      ogDescription:
+        'Guida per il visitatore al Pucará de Tilcara a Tilcara, Jujuy: orari, prezzi dei biglietti, altitudine, mappa e consigli. Fortezza preincaica, Patrimonio dell\u2019Umanità UNESCO.',
+      ogImageAlt: 'Pucará de Tilcara a Tilcara, Argentina',
       siteName: 'Guida di Pucará de Tilcara',
       keywords: [
         'Pucará de Tilcara',
+        'Pucará de Tilcara orari',
+        'Pucará de Tilcara biglietti',
+        'Pucará de Tilcara altitudine',
+        'forte inca a Tilcara',
+        'come arrivare al Pucará de Tilcara',
+        'Pucará de Tilcara Tilcara',
         'Tilcara',
         'Jujuy tourism',
-        'Argentina tourism',
         'Quebrada de Humahuaca',
         'UNESCO World Heritage',
+        'sito archeologico',
+        'preincaico',
         '蒂尔卡拉古堡',
         '胡胡伊旅游',
-        'preincaico',
-        'sito archeologico',
       ],
     },
   };

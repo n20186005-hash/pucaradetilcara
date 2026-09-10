@@ -1,7 +1,18 @@
 // Pucará de Tilcara — 客户端交互（原生 JS，无框架）
 
+import { buildAdvice, renderAdviceHtml, type AdviceLabels } from '../lib/weather-advice';
+
 type AppLocale = 'es' | 'en' | 'zh' | 'it';
 const LOCALES: AppLocale[] = ['es', 'en', 'zh', 'it'];
+
+// PWA：注册 Service Worker（离线缓存）
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      /* ignore */
+    });
+  });
+}
 
 // 主题切换
 const themeToggle = document.getElementById('theme-toggle');
@@ -173,57 +184,163 @@ if (sitemapMarkers.length && detailName && detailDesc) {
   showZone(sitemapMarkers[0]);
 }
 
-// 天气小组件
+// 天气小组件：读取服务端配置，客户端再获取一次最新数据并刷新
 const weatherEl = document.getElementById('weather-widget');
-if (weatherEl) {
-  const locale = (document.documentElement.lang || 'es').split('-')[0] as AppLocale;
-  const labels: Record<AppLocale, string[]> = {
-    zh: ['低', '中等', '高', '极高', '危险'],
-    en: ['Low', 'Moderate', 'High', 'Very High', 'Extreme'],
-    es: ['Bajo', 'Moderado', 'Alto', 'Muy Alto', 'Extremo'],
-    it: ['Basso', 'Moderato', 'Alto', 'Molto Alto', 'Estremo'],
-  };
-  const titles: Record<AppLocale, string> = {
-    zh: '蒂尔卡拉实时天气',
-    en: 'Live Weather in Tilcara',
-    es: 'Clima en Tilcara',
-    it: 'Meteo a Tilcara',
-  };
-  const msgs: Record<AppLocale, (uv: string) => string> = {
-    zh: (uv) => `当前紫外线指数：${uv}。蒂尔卡拉位于海拔约2,465米的高原，日照极强，请务必做好防晒！`,
-    en: (uv) => `Current UV Index: ${uv}. Tilcara sits at ~2,465m altitude with intense sun — sunscreen is essential!`,
-    es: (uv) => `Índice UV actual: ${uv}. ¡Tilcara está a ~2.465m de altura, use protector solar!`,
-    it: (uv) => `Indice UV attuale: ${uv}. Tilcara è a ~2.465m di altitudine, il sole è forte — usa la crema solare!`,
-  };
-  const colors = ['#28a745', '#ffc107', '#fd7e14', '#dc3545', '#6f42c1'];
-  fetch(
-    'https://api.open-meteo.com/v1/forecast?latitude=-23.58&longitude=-65.40&current=temperature_2m,precipitation,uv_index'
-  )
-    .then((r) => r.json())
-    .then((data) => {
-      if (!data || !data.current) return;
-      const temp = data.current.temperature_2m;
-      const precip = data.current.precipitation;
-      const uv = data.current.uv_index;
-      let idx = 0;
-      if (uv >= 3 && uv < 6) idx = 1;
-      else if (uv >= 6 && uv < 8) idx = 2;
-      else if (uv >= 8 && uv < 11) idx = 3;
-      else if (uv >= 11) idx = 4;
-      const uvLevel = labels[locale][idx];
-      const uvColor = colors[idx];
-      const uvText = `${uv} (${uvLevel})`;
+const wxConfigEl = document.getElementById('wx-config');
+
+interface WxUi {
+  feels: string;
+  humidity: string;
+  wind: string;
+  uv: string;
+  precip: string;
+  forecast: string;
+  today: string;
+  tomorrow: string;
+  updated: string;
+  unavailable: string;
+  adviceTitle: string;
+  adviceRisk: string;
+  adviceOutfit: string;
+  adviceActivity: string;
+  adviceGear: string;
+  adviceNoRisk: string;
+}
+interface WxConfig {
+  lat: number;
+  lon: number;
+  tz: string;
+  locale: string;
+  icons: Record<string, string>;
+  labels: Record<string, string>;
+  ui: WxUi;
+}
+
+if (weatherEl && wxConfigEl) {
+  let cfg: WxConfig | null = null;
+  try {
+    cfg = JSON.parse(wxConfigEl.textContent || 'null');
+  } catch {
+    cfg = null;
+  }
+
+  if (cfg) {
+    const kindOf = (code: number): string => {
+      if (code === 0) return 'clear';
+      if (code === 1) return 'mostlyClear';
+      if (code === 2) return 'partly';
+      if (code === 3) return 'overcast';
+      if (code === 45 || code === 48) return 'fog';
+      if (code >= 51 && code <= 57) return 'drizzle';
+      if ((code >= 61 && code <= 67) || code === 80 || code === 81 || code === 82) return 'rain';
+      if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow';
+      if (code >= 95) return 'storm';
+      return 'partly';
+    };
+    const iconOf = (code: number): string => cfg!.icons?.[kindOf(code)] || '🌤️';
+    const labelOf = (code: number): string => cfg!.labels?.[kindOf(code)] || '';
+    const tags: Record<string, string> = { es: 'es-AR', en: 'en-US', zh: 'zh-CN', it: 'it-IT' };
+    const tag = tags[cfg.locale] || 'es-AR';
+    const dayName = (iso: string): string => {
+      try {
+        return new Intl.DateTimeFormat(tag, { weekday: 'short' }).format(new Date(`${iso}T12:00:00`));
+      } catch {
+        return iso;
+      }
+    };
+    const escapes: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+    const esc = (s: unknown): string => String(s).replace(/[&<>"]/g, (c) => escapes[c] || c);
+
+    const render = (data: any) => {
+      const cur = data.current || {};
+      const daily = data.daily || {};
+      const times: string[] = daily.time || [];
+      const days = times.map((d: string, i: number) => ({
+        date: d,
+        code: Number(daily.weather_code?.[i] ?? 0),
+        tmax: Math.round(Number(daily.temperature_2m_max?.[i] ?? 0)),
+        tmin: Math.round(Number(daily.temperature_2m_min?.[i] ?? 0)),
+        pop: Math.round(Number(daily.precipitation_probability_max?.[i] ?? 0)),
+        precipSum: Number(daily.precipitation_sum?.[i] ?? 0),
+      }));
+      const updated = String(cur.time || '').replace('T', ' ');
+
+      const adviceLabels: AdviceLabels = {
+        title: cfg!.ui.adviceTitle,
+        risk: cfg!.ui.adviceRisk,
+        outfit: cfg!.ui.adviceOutfit,
+        activity: cfg!.ui.adviceActivity,
+        gear: cfg!.ui.adviceGear,
+        noRisk: cfg!.ui.adviceNoRisk,
+      };
+      const advice = buildAdvice(
+        {
+          temp: Math.round(Number(cur.temperature_2m)),
+          feels: Math.round(Number(cur.apparent_temperature)),
+          humidity: Math.round(Number(cur.relative_humidity_2m)),
+          wind: Math.round(Number(cur.wind_speed_10m)),
+          gust: Math.round(Number(cur.wind_gusts_10m)),
+          uv: Math.round(Number(cur.uv_index)),
+          code: Number(cur.weather_code),
+          tmax: days[0]?.tmax ?? Math.round(Number(cur.temperature_2m)),
+          tmin: days[0]?.tmin ?? Math.round(Number(cur.temperature_2m)),
+          pop: days[0]?.pop ?? 0,
+          precipSum: days[0]?.precipSum ?? 0,
+        },
+        cfg!.locale
+      );
       weatherEl.innerHTML = `
-        <h3 style="font-size:1.2rem;font-weight:700;color:var(--color-deep);display:flex;align-items:center;gap:0.5rem;margin:0;">${titles[locale]}</h3>
-        <div style="display:flex;flex-wrap:wrap;gap:1rem;margin:0.5rem 0;">
-          <div style="background:#f8f9fa;padding:0.5rem 1rem;border-radius:8px;font-weight:600;">${temp}°C</div>
-          <div style="background:#f8f9fa;padding:0.5rem 1rem;border-radius:8px;font-weight:600;">${precip}mm</div>
-          <div style="background:#f8f9fa;padding:0.5rem 1rem;border-radius:8px;font-weight:600;color:${uvColor};">UV: ${uvText}</div>
+        <div class="weather-now">
+          <div class="weather-now-icon" aria-hidden="true">${iconOf(Number(cur.weather_code))}</div>
+          <div class="weather-now-main">
+            <div class="weather-temp">${Math.round(Number(cur.temperature_2m))}<span class="weather-unit">°C</span></div>
+            <div class="weather-desc">${esc(labelOf(Number(cur.weather_code)))}</div>
+          </div>
+          <div class="weather-meta">
+            <span>${esc(cfg!.ui.feels)}: <b>${Math.round(Number(cur.apparent_temperature))}°C</b></span>
+            <span>${esc(cfg!.ui.humidity)}: <b>${Math.round(Number(cur.relative_humidity_2m))}%</b></span>
+            <span>${esc(cfg!.ui.wind)}: <b>${Math.round(Number(cur.wind_speed_10m))} km/h</b></span>
+            <span>${esc(cfg!.ui.uv)}: <b>${Math.round(Number(cur.uv_index))}</b></span>
+          </div>
         </div>
-        <p style="margin:0;font-size:0.95rem;color:var(--color-earth);line-height:1.5;">${msgs[locale](uvText)}</p>
-      `;
-    })
-    .catch(() => {
-      /* ignore */
+        <div class="weather-updated">${esc(cfg!.ui.updated)}: ${esc(updated)}</div>
+        <div class="weather-forecast">
+          <div class="weather-forecast-title">${esc(cfg!.ui.forecast)}</div>
+          <div class="weather-days">
+            ${days
+              .map(
+                (d, i) => `
+              <div class="weather-day">
+                <div class="weather-day-name">${esc(i === 0 ? cfg!.ui.today : i === 1 ? cfg!.ui.tomorrow : dayName(d.date))}</div>
+                <div class="weather-day-icon" aria-hidden="true">${iconOf(d.code)}</div>
+                <div class="weather-day-temps"><span class="wx-max">${d.tmax}°</span><span class="wx-min">${d.tmin}°</span></div>
+                <div class="weather-day-pop" title="${esc(cfg!.ui.precip)}">💧 ${d.pop}%</div>
+              </div>`
+              )
+              .join('')}
+          </div>
+        </div>
+        ${renderAdviceHtml(advice, adviceLabels)}`;
+    };
+
+    const params = new URLSearchParams({
+      latitude: String(cfg.lat),
+      longitude: String(cfg.lon),
+      current:
+        'temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,uv_index',
+      daily:
+        'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,uv_index_max,wind_gusts_10m_max,sunrise,sunset',
+      timezone: cfg.tz,
+      forecast_days: '7',
+      wind_speed_unit: 'kmh',
     });
+    fetch(`https://api.open-meteo.com/v1/forecast?${params.toString()}`)
+      .then((r) => r.json())
+      .then((data) => {
+        if (data && data.current && data.daily) render(data);
+      })
+      .catch(() => {
+        /* 保留服务端渲染的数据 */
+      });
+  }
 }

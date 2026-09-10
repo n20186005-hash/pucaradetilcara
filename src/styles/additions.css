@@ -415,8 +415,743 @@
   pointer-events: none;
 }
 
+/* ─── Entity semantic breadcrumb ─── */
+.entity-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.5rem;
+}
+
+.entity-breadcrumb-item {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-mountain);
+  background: rgba(0, 0, 0, 0.04);
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+}
+
+.entity-breadcrumb-sep {
+  color: var(--color-stone);
+  font-size: 0.9rem;
+}
+
+/* ─── Sources list (E-E-A-T) ─── */
+.sources-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sources-list li {
+  padding-left: 1.25rem;
+  position: relative;
+}
+
+.sources-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--color-gold);
+  font-weight: 700;
+}
+
+.sources-list a {
+  color: var(--color-mountain);
+  text-decoration: none;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.sources-list a:hover {
+  text-decoration: underline;
+}
+
+.image-copyright {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--color-stone);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 1rem;
+  margin: 0;
+}
+
+/* ─── Footer NAP block ─── */
+.footer-nap {
+  max-width: 1100px;
+  margin: 0 auto 2rem;
+  padding: 0 2rem 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+
+.footer-nap-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.6rem;
+}
+
+.footer-nap-line {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+  margin: 0 0 0.25rem;
+}
+
+/* ─── Historical timeline ─── */
+.hist-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding-left: 1.5rem;
+  border-left: 2px solid rgba(196, 122, 58, 0.35);
+}
+
+.hist-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.hist-item::before {
+  content: '';
+  position: absolute;
+  left: -1.9rem;
+  top: 0.45rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  box-shadow: 0 0 0 4px rgba(196, 122, 58, 0.15);
+}
+
+.hist-era {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-mountain);
+  padding-top: 0.15rem;
+}
+
+.hist-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-deep);
+  margin: 0 0 0.4rem;
+}
+
+.hist-text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-earth-soft);
+  margin: 0;
+}
+
+/* ─── Key figures ─── */
+.figures-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.75rem;
+}
+
+.figure-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.75rem;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.figure-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-gold), var(--color-mountain));
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.figure-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-deep);
+  margin: 0 0 0.25rem;
+}
+
+.figure-role {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 0.75rem;
+}
+
+.figure-text {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--color-earth-soft);
+  margin: 0;
+}
+
+/* ─── Weather ─── */
+.section-kicker {
+  font-size: 1rem;
+  color: var(--color-earth-soft);
+  margin: 0.5rem 0 0;
+}
+
+.weather-widget {
+  background: linear-gradient(135deg, rgba(196, 122, 58, 0.08), rgba(59, 36, 23, 0.05));
+  border: 1px solid rgba(196, 122, 58, 0.2);
+  border-radius: 14px;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.weather-now {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.weather-now-icon {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.weather-now-main {
+  flex: 1;
+  min-width: 140px;
+}
+
+.weather-temp {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: var(--color-deep);
+  line-height: 1;
+}
+
+.weather-unit {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-left: 0.15rem;
+}
+
+.weather-desc {
+  font-size: 1rem;
+  color: var(--color-earth-soft);
+  margin-top: 0.35rem;
+}
+
+.weather-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  font-size: 0.9rem;
+  color: var(--color-earth-soft);
+}
+
+.weather-meta b {
+  color: var(--color-deep);
+}
+
+.weather-updated {
+  font-size: 0.78rem;
+  color: var(--color-stone);
+  margin-top: 1rem;
+}
+
+.weather-forecast {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.weather-forecast-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-deep);
+  margin-bottom: 1rem;
+}
+
+.weather-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.75rem;
+}
+
+.weather-day {
+  text-align: center;
+  padding: 0.85rem 0.35rem;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+}
+
+.weather-day-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-mountain);
+  margin-bottom: 0.5rem;
+}
+
+.weather-day-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.weather-day-temps {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.wx-max {
+  font-weight: 700;
+  color: var(--color-deep);
+}
+
+.wx-min {
+  color: var(--color-stone);
+}
+
+.weather-day-pop {
+  font-size: 0.72rem;
+  color: var(--color-mountain);
+  margin-top: 0.35rem;
+}
+
+.weather-pending {
+  font-size: 0.95rem;
+  color: var(--color-earth-soft);
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.weather-tip {
+  background: rgba(255, 255, 255, 0.7);
+  border-left: 3px solid var(--color-gold);
+  border-radius: 0 8px 8px 0;
+  padding: 1.25rem 1.5rem;
+}
+
+.weather-tip-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-deep);
+  margin-bottom: 0.4rem;
+}
+
+.weather-tip-text {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--color-earth-soft);
+  margin: 0;
+}
+
+/* ─── Visitor services ─── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.service-card {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 10px;
+  padding: 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.service-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+.service-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-deep);
+  margin: 0 0 0.5rem;
+}
+
+.service-text {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--color-earth-soft);
+  margin: 0;
+}
+
+.services-note {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--color-stone);
+  margin: 1.75rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* ─── Weather: smart advice ─── */
+.wx-advice {
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.wx-advice-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-deep);
+  margin-bottom: 1rem;
+}
+
+.wx-risk {
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid rgba(196, 122, 58, 0.3);
+  background: rgba(196, 122, 58, 0.08);
+}
+
+.wx-risk.is-high {
+  border-color: rgba(190, 45, 45, 0.38);
+  background: rgba(190, 45, 45, 0.09);
+}
+
+.wx-risk.is-ok {
+  border-color: rgba(40, 140, 80, 0.3);
+  background: rgba(40, 140, 80, 0.08);
+}
+
+.wx-risk-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-deep);
+}
+
+.wx-risk.is-high .wx-risk-title {
+  color: #b3271f;
+}
+
+.wx-risk.is-ok .wx-risk-title {
+  color: #1f6b40;
+}
+
+.wx-risk-list {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.wx-risk-list li {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--color-earth-soft);
+}
+
+.wx-risk-icon {
+  flex: none;
+}
+
+.wx-advice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.wx-advice-card {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 10px;
+  padding: 1.15rem 1.25rem;
+}
+
+.wx-advice-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-deep);
+  margin-bottom: 0.7rem;
+}
+
+.wx-advice-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.wx-advice-list li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--color-earth-soft);
+}
+
+.wx-advice-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+
+.wx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.wx-chip {
+  display: inline-block;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(196, 122, 58, 0.12);
+  color: var(--color-deep);
+  border: 1px solid rgba(196, 122, 58, 0.22);
+}
+
+/* ─── Dark theme support for the new cards ─── */
+[data-theme='dark'] .figure-card,
+[data-theme='dark'] .service-card,
+[data-theme='dark'] .wx-advice-card,
+[data-theme='dark'] .weather-day,
+[data-theme='dark'] .weather-tip {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+[data-theme='dark'] .weather-widget {
+  background: linear-gradient(135deg, rgba(196, 122, 58, 0.14), rgba(255, 255, 255, 0.03));
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='dark'] .wx-chip {
+  background: rgba(196, 122, 58, 0.2);
+  border-color: rgba(196, 122, 58, 0.35);
+}
+
+[data-theme='dark'] .wx-risk.is-high .wx-risk-title {
+  color: #ff9a8f;
+}
+
+[data-theme='dark'] .wx-risk.is-ok .wx-risk-title {
+  color: #7fd6a1;
+}
+
+/* ─── Quick info band（首屏快速信息栏：开放时间 / 门票 / 位置 / 海拔） ─── */
+.quick-info {
+  background: var(--color-cream);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 2.25rem 1.5rem 1.75rem;
+}
+
+.quick-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.quick-info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  margin: 0;
+}
+
+.quick-info-icon {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  flex: none;
+}
+
+.quick-info-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-mountain);
+  margin-bottom: 0.3rem;
+}
+
+.quick-info-value {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--color-deep);
+}
+
+/* ─── 页内锚文本导航（内链） ─── */
+.jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  max-width: 1120px;
+  margin: 1.25rem auto 0;
+}
+
+.jump-links-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-earth-soft);
+}
+
+.jump-links-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.jump-links-list a {
+  display: inline-block;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(196, 122, 58, 0.1);
+  border: 1px solid rgba(196, 122, 58, 0.22);
+  color: var(--color-deep);
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.jump-links-list a:hover {
+  background: rgba(196, 122, 58, 0.2);
+  border-color: rgba(196, 122, 58, 0.4);
+}
+
+/* ─── 海拔事实表 ─── */
+.altitude-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 10px;
+}
+
+.altitude-fact {
+  margin: 0;
+}
+
+.altitude-fact dt {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-mountain);
+  margin-bottom: 0.3rem;
+}
+
+.altitude-fact dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-deep);
+}
+
+[data-theme='dark'] .quick-info {
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .quick-info-card,
+[data-theme='dark'] .altitude-facts {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='dark'] .jump-links-list a {
+  background: rgba(196, 122, 58, 0.2);
+  border-color: rgba(196, 122, 58, 0.35);
+}
+
 /* ─── Responsive additions ─── */
 @media (max-width: 768px) {
+  .quick-info {
+    padding: 1.75rem 1rem 1.5rem;
+  }
   .sitemap-wrap {
     grid-template-columns: 1fr;
   }
@@ -433,5 +1168,26 @@
   .hero-cta-group {
     flex-direction: column;
     align-items: center;
+  }
+  .hist-item {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+  .hist-era {
+    padding-top: 0;
+  }
+  .weather-days {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .weather-now {
+    gap: 1rem;
+  }
+  .weather-temp {
+    font-size: 2.25rem;
+  }
+  .figures-grid,
+  .services-grid,
+  .wx-advice-grid {
+    grid-template-columns: 1fr;
   }
 }
