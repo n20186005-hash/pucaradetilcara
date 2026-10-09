@@ -6,8 +6,8 @@ export type TransportOption = { name: string; time: string; price: string; steps
 export type Translations = {
   nav: { history: string; timeline: string; architecture: string; monuments: string; eco: string; visiting: string; weather: string; services: string; transportation: string; gallery: string; reviews: string; faq: string; location: string };
   hero: { tags: string[]; tagline: string; title: string; subtitle: string; cta: string; description: { address: string; phone: string; category: string } };
-  rating: { reviews: string; source: string };
-  history: { title: string; intro: string };
+  rating: { reviews: string; source: string; disclaimer: string };
+  history: { title: string; intro: string; nuance: string };
   myths: { title: string; intro: string; items: { title: string; content: string }[] };
   curiosities: { title: string; content: string };
   eco: { title: string; intro: string; items: string[] };
@@ -36,6 +36,7 @@ export type Translations = {
     tipTitle: string; tip: string; unavailable: string;
     adviceTitle: string; adviceRisk: string; adviceOutfit: string; adviceActivity: string;
     adviceGear: string; adviceNoRisk: string;
+    seasonalTitle: string; seasonalText: string; staleNote: string;
   };
   services: { title: string; intro: string; note: string; items: { icon: string; title: string; text: string }[] };
   timeline: { title: string; intro: string; periods: { era: string; title: string; text: string }[] };
@@ -113,9 +114,10 @@ export const translations: Record<Locale, Translations> = {
         category: "历史古迹 · 考古遗址"
       }
     },
-    rating: { reviews: "条评价", source: "Google 评论" },
+    rating: { reviews: "条评价", source: "Google · 2026年10月核实", disclaimer: "独立指南 · 非遗址管理方" },
     history: {
       title: "印加堡垒的历史：奥马瓜卡人与印加帝国",
+      nuance: `数十年来，Pucará 一直被描述为一座奥马瓜卡人的**防御堡垒**。然而，较新的考古研究对这种纯军事属性提出了质疑：房舍的布局、圈养骆驼科动物的畜栏以及墓地，都表明它同时也是一处集居住、仪式与畜牧于一体的聚落。本指南沿用大众熟悉的「Pucará（堡垒）」之名，但需说明，遗址的确切功能在学术界仍有争议。`,
       intro: `Pucará de Tilcara（蒂尔卡拉古堡）矗立于乌马瓦卡峡谷（Quebrada de Humahuaca）的心脏地带，海拔约 **2,465 米**，是阿根廷西北部最重要、规模最大的前印加时期考古遗址之一。\n\n**奥马瓜卡人的战略要塞**\n"Pucará"在克丘亚语中意为"堡垒"或"要塞"。这座石砌城堡由奥马瓜卡（Omaguaca）原住民于公元 **12 至 13 世纪**建造，坐落于格兰德河（Río Grande）与瓦萨马约河（Huasamayo）交汇处上方约 80 米的天然高地上，控制着峡谷南北交通的咽喉要道。\n\n**安布罗塞蒂的考古发现**\n1908 年，阿根廷考古学先驱**胡安·包蒂斯塔·安布罗塞蒂（Juan Bautista Ambrosetti）**率领布宜诺斯艾利斯大学民族学博物馆团队对该遗址进行了首次系统性发掘。在 1910 年代，安布罗塞蒂对部分石墙和住宅进行了修复重建——这在当时的南美考古界具有开创性意义。如今，遗址由布宜诺斯艾利斯大学蒂尔卡拉跨学科中心（Centro Universitario Tilcara - UBA）管理。\n\n**世界遗产的一部分**\n2003 年，Pucará de Tilcara 所在的乌马瓦卡峡谷被联合国教科文组织列为**世界文化遗产**。这条绵延 155 公里的峡谷见证了从史前狩猎采集者到印加帝国、再到西班牙殖民时代长达一万年的文化演变。
 
 **印加帝国的短暂统治**
@@ -162,7 +164,7 @@ export const translations: Record<Locale, Translations> = {
       title: "遗址结构与考古发现",
       intro: "Pucará de Tilcara 是前印加时期最完整的山地城堡之一。尽管经过了 20 世纪初的部分修复，其基本布局仍准确地反映了奥马瓜卡人精湛的巨石建筑技艺。",
       specs: {
-        structure: { title: "堡址布局", content: "遗址占地约 15 公顷，沿山脊层层分布。根据考古遗址现场的石刻导览示意图（Croquis del Pucará），目前已修复并对公众开放的五处核心区域为：① 入口区（Barrio de la Entrada）——古堡的主入口防御体系；② 教堂（Iglesia）——经考古复原的仪式建筑；③ 纪念碑区（Barrio del Monumento）——1935 年所建金字塔纪念碑所在地；④ 畜栏（Corrales）——原住民圈养羊驼与原驼的畜栏遗迹；⑤ 大墓穴（Necrópolis）——古代奥马瓜卡人的墓葬区。\n\n石砌住宅（约 100 余座）墙体由当地花岗岩与石灰岩干砌而成，厚度从 0.5 米到 1.5 米不等。多个入口设有复杂的防御工事，体现了高超的军事建筑理念。" },
+        structure: { title: "堡址布局", content: "遗址占地约 18 公顷，沿山脊层层分布。根据考古遗址现场的石刻导览示意图（Croquis del Pucará），目前已修复并对公众开放的五处核心区域为：① 入口区（Barrio de la Entrada）——古堡的主入口防御体系；② 教堂（Iglesia）——经考古复原的仪式建筑；③ 纪念碑区（Barrio del Monumento）——1935 年所建金字塔纪念碑所在地；④ 畜栏（Corrales）——原住民圈养羊驼与原驼的畜栏遗迹；⑤ 大墓穴（Necrópolis）——古代奥马瓜卡人的墓葬区。\n\n石砌住宅（约 100 余座）墙体由当地花岗岩与石灰岩干砌而成，厚度从 0.5 米到 1.5 米不等。多个入口设有复杂的防御工事，体现了高超的军事建筑理念。" },
         design: { title: "建造技艺", content: "奥马瓜卡人采用「干砌石」（pirca）技术——不使用砂浆，将大小石块精确嵌合。这种技术在安第斯山区具有极强的抗震性能。墙壁通常略微内倾以增强稳定性，建筑群充分利用天然地形，形成阶梯式布局，既节省了工程量，又最大化了居住空间。" },
         optics: { title: "博物馆与植物园", content: "遗址范围内的爱德华多·卡萨诺瓦博士考古博物馆（Museo Arqueológico Dr. Eduardo Casanova）展出了大量出土文物，包括陶器、石器、骨器和金属饰品，生动还原了奥马瓜卡人的日常生活。高海拔仙人掌园则展示了安第斯地区独特的旱地植物群。" }
       },
@@ -173,7 +175,7 @@ export const translations: Record<Locale, Translations> = {
           { label: "位置", value: "蒂尔卡拉镇，胡胡伊省，阿根廷" },
           { label: "建造年代", value: "公元 12–13 世纪（前印加时期）" },
           { label: "海拔高度", value: "约 2,465 米" },
-          { label: "占地面积", value: "约 15 公顷" },
+          { label: "占地面积", value: "约 18 公顷" },
           { label: "管理机构", value: "布宜诺斯艾利斯大学（UBA）" },
           { label: "世界遗产", value: "乌马瓦卡峡谷（UNESCO 2003）" }
         ]
@@ -244,7 +246,7 @@ export const translations: Record<Locale, Translations> = {
       ]
     },
     faq: { title: "常见问题", subtitle: "深入了解 Pucará de Tilcara", items: [
-      { question: "Pucará de Tilcara 是什么意思？", answer: "「Pucará」源自克丘亚语（Quechua），意为「堡垒」或「防御要塞」。「Tilcara」是遗址所在小镇的名称。因此，Pucará de Tilcara 可译为「蒂尔卡拉的堡垒」或「蒂尔卡拉古堡」。这是一座由奥马瓜卡（Omaguaca）原住民于公元 12–13 世纪建造的山地防御城堡。" },
+      { question: "Pucará de Tilcara 是什么意思？", answer: "「Pucará」源自克丘亚语（Quechua），意为「堡垒」或「防御要塞」。「Tilcara」是遗址所在小镇的名称。因此，Pucará de Tilcara 可译为「蒂尔卡拉的堡垒」或「蒂尔卡拉古堡」。传统上它被认为是由奥马瓜卡（Omaguaca）原住民于公元 12–13 世纪建造的山地防御城堡；不过，较新的考古研究对这种纯军事属性提出质疑，认为它同时也是一处居住、仪式与畜牧聚落。" },
       { question: "遗址的开放时间和门票价格是怎样的？", answer: "开放时间为**周二至周日 09:00–18:30**，**最后入场 17:15**；周一闭馆（公共假日除外），遇雨天参观路线暂停。2026 年票价：普通票 **12,000 比索**，阿根廷本国居民 **6,000 比索**；退休人员、12 岁以下儿童、胡胡伊省居民、教师及 UBA 在校学生免费；学校团体 10 人以上私立 4,000 比索、公立 2,000 比索。遗址由布宜诺斯艾利斯大学（UBA）管理，最新信息请查看 tilcara.filo.uba.ar。" },
       { question: "参观 Pucará de Tilcara 需要注意什么？", answer: "海拔约 2,465 米，请注意高海拔适应。日照极强，需做好防晒。请勿攀爬或触摸石墙，沿指定步道行走，带走所有垃圾，尊重这处世界文化遗产。建议穿着防滑平底鞋。" },
       { question: "如何从布宜诺斯艾利斯到达蒂尔卡拉？", answer: "建议先乘飞机从布宜诺斯艾利斯飞往胡胡伊国际机场（JUJ，约 2 小时），再驾车或乘巴士沿 9 号国道向北行驶约 113 公里（1.5 小时）到达蒂尔卡拉。也可选择飞往萨尔塔（SLA），再乘车约 210 公里（3.5–4 小时）。" },
@@ -365,6 +367,9 @@ export const translations: Record<Locale, Translations> = {
       today: "今天",
       tomorrow: "明天",
       updated: "更新时间",
+      seasonalTitle: "高原气候与雨季",
+      seasonalText: "蒂尔卡拉海拔约 2,465 米，属典型高原山地气候：全年昼夜温差大、日照强烈。雨季集中在夏季（12 月至次年 3 月），其余月份大多干燥。建议穿着分层衣物、做好防晒并携带充足饮水。",
+      staleNote: "实时天气暂不可用，以下为参考性高原季节气候。",
       tipTitle: "高原提示",
       tip: "海拔超过 2,400 米，日照强烈、空气干燥：请使用防晒霜、佩戴帽子并携带饮用水。即使在夏季，清晨与傍晚也较为寒冷；降雨多集中在 12 月至次年 3 月。",
       unavailable: "当前暂无法获取天气信息。",
@@ -395,9 +400,10 @@ export const translations: Record<Locale, Translations> = {
         category: "Historical Site · Archaeological Ruins"
       }
     },
-    rating: { reviews: "reviews", source: "Google Reviews" },
+    rating: { reviews: "reviews", source: "Google · checked Oct 2026", disclaimer: "Independent guide · not the site administration" },
     history: {
       title: "History of the Inca Fort in Tilcara",
+      nuance: `For decades the Pucará was described as a defensive Omaguaca fortress. More recent archaeological research, however, questions that purely military character: the layout of the enclosures, the corrals for camelids and the necropolis also point to an urban, ceremonial and pastoral settlement. We keep the popular name "Pucará" (fortress) for familiarity, but note that the site's exact function is still debated by scholars.`,
       intro: `Pucará de Tilcara stands at the heart of the Quebrada de Humahuaca at an altitude of about **2,465 metres**, and is one of the most important and largest pre-Inca archaeological sites in north-western Argentina.\n\n**The Strategic Stronghold of the Omaguacas**\n"Pucará" means "fortress" or "stronghold" in Quechua. This stone citadel was built by the Omaguaca people between the **12th and 13th centuries** AD, on a natural promontory rising about 80 metres above the confluence of the Río Grande and Río Huasamayo, commanding the strategic north–south corridor through the gorge.\n\n**Ambrosetti's Pioneering Excavation**\nIn **1908**, Argentine archaeology pioneer **Juan Bautista Ambrosetti** led the first systematic excavation of the site with the Ethnographic Museum of the University of Buenos Aires. During the 1910s Ambrosetti carried out the partial restoration of some stone walls and dwellings — a groundbreaking approach in South American archaeology at the time. Today the site is managed by the Centro Universitario Tilcara of the University of Buenos Aires.\n\n**Part of a UNESCO World Heritage Site**\nIn **2003** the Quebrada de Humahuaca, where Pucará de Tilcara is located, was inscribed as a **UNESCO World Heritage Site**. This 155 km-long valley bears witness to 10,000 years of cultural evolution: from prehistoric hunter-gatherers through the Inca Empire to the Spanish colonial era.
 
 **The Brief Rule of the Inca Empire**
@@ -444,7 +450,7 @@ It is worth noting that this pyramid monument (Pirámide trunca, the truncated p
       title: "Site Layout & Archaeological Discoveries",
       intro: "Pucará de Tilcara is one of the best-preserved pre-Inca mountain citadels in existence. Although it underwent partial restoration in the early 20th century, its basic layout faithfully reflects the Omaguacas' mastery of megalithic construction.",
       specs: {
-        structure: { title: "Settlement Layout", content: "The site covers about 15 hectares, arranged in tiers along the ridge. According to the on-site stone sketch map (Croquis del Pucará), five core areas have been restored and are open to visitors: ① Barrio de la Entrada (Entrance Area) — the main defensive gateway; ② Iglesia (Church) — a restored ceremonial building; ③ Barrio del Monumento (Monument Area) — where the 1935 Pyramid Monument stands; ④ Corrales (Corrals) — remnants of enclosures for llamas and guanacos; ⑤ Necrópolis (Necropolis) — the ancient Omaguaca burial ground.\n\nStone dwellings (over 100 units) have walls dry-built from local granite and limestone, ranging from 0.5 to 1.5 metres in thickness. Several entrances feature complex defensive works, demonstrating sophisticated military architecture." },
+        structure: { title: "Settlement Layout", content: "The site covers about 18 hectares, arranged in tiers along the ridge. According to the on-site stone sketch map (Croquis del Pucará), five core areas have been restored and are open to visitors: ① Barrio de la Entrada (Entrance Area) — the main defensive gateway; ② Iglesia (Church) — a restored ceremonial building; ③ Barrio del Monumento (Monument Area) — where the 1935 Pyramid Monument stands; ④ Corrales (Corrals) — remnants of enclosures for llamas and guanacos; ⑤ Necrópolis (Necropolis) — the ancient Omaguaca burial ground.\n\nStone dwellings (over 100 units) have walls dry-built from local granite and limestone, ranging from 0.5 to 1.5 metres in thickness. Several entrances feature complex defensive works, demonstrating sophisticated military architecture." },
         design: { title: "Construction Technique", content: "The Omaguacas employed the 'dry-stone' (pirca) technique — fitting stones precisely without mortar. This building method offers remarkable seismic resistance in the Andean region. Walls typically lean slightly inward for stability, and the architectural ensemble makes full use of the natural terrain in a terraced layout that minimises earthworks while maximising living space." },
         optics: { title: "Museum & Botanical Garden", content: "The Museo Arqueológico Dr. Eduardo Casanova, located within the site, displays a wealth of excavated artefacts — pottery, stone tools, bone implements and metal ornaments — vividly reconstructing the daily life of the Omaguaca people. The high-altitude cactus garden showcases the unique xerophytic flora of the Andean region." }
       },
@@ -455,7 +461,7 @@ It is worth noting that this pyramid monument (Pirámide trunca, the truncated p
           { label: "Location", value: "Tilcara, Jujuy Province, Argentina" },
           { label: "Built", value: "12th–13th century AD (pre-Inca)" },
           { label: "Altitude", value: "approx. 2,465 m" },
-          { label: "Area", value: "approx. 15 hectares" },
+          { label: "Area", value: "approx. 18 hectares" },
           { label: "Managed by", value: "University of Buenos Aires (UBA)" },
           { label: "World Heritage", value: "Quebrada de Humahuaca (UNESCO 2003)" }
         ]
@@ -526,7 +532,7 @@ It is worth noting that this pyramid monument (Pirámide trunca, the truncated p
       ]
     },
     faq: { title: "Frequently Asked Questions", subtitle: "Learn More About Pucará de Tilcara", items: [
-      { question: "What does 'Pucará de Tilcara' mean?", answer: "'Pucará' comes from Quechua and means 'fortress' or 'stronghold'. 'Tilcara' is the name of the town where the site is located. Pucará de Tilcara can therefore be translated as 'the fortress of Tilcara'. It is a mountain defensive stronghold built by the Omaguaca indigenous people in the 12th–13th centuries AD." },
+      { question: "What does 'Pucará de Tilcara' mean?", answer: "'Pucará' comes from Quechua and means 'fortress' or 'stronghold'. 'Tilcara' is the name of the town where the site is located. Pucará de Tilcara can therefore be translated as 'the fortress of Tilcara'. It is traditionally described as a mountain defensive stronghold built by the Omaguaca people in the 12th–13th centuries AD; more recent archaeological research, however, questions that purely military reading and also points to an urban, ceremonial and pastoral settlement." },
       { question: "What are the opening hours and ticket prices?", answer: "The site is open **Tuesday to Sunday, 09:00–18:30**, with **last entry at 17:15**; it is closed on Mondays (except public holidays) and the route is suspended when it rains. 2026 tickets cost **ARS 12,000** for general admission and **ARS 6,000** for Argentine residents; retirees, under-12s, Jujuy residents, teachers and UBA students enter free. School groups of 10+ pay ARS 4,000 (private) or ARS 2,000 (state). The site is managed by the University of Buenos Aires — see tilcara.filo.uba.ar for the latest information." },
       { question: "What should I keep in mind when visiting?", answer: "The site is at ~2,465m; take time to acclimatise. Sun exposure is extreme — use sun protection. Do not climb on or touch stone walls, stay on marked trails, take all rubbish with you, and respect this UNESCO World Heritage property. Wear sturdy, non-slip shoes." },
       { question: "How do I get to Tilcara from Buenos Aires?", answer: "Fly from Buenos Aires to Jujuy International Airport (JUJ, ≈2 hrs), then drive or take a bus north along National Route 9 for about 113 km (1.5 hrs) to Tilcara. Alternatively, fly to Salta (SLA) and drive or bus about 210 km (3.5–4 hrs)." },
@@ -647,6 +653,9 @@ It is worth noting that this pyramid monument (Pirámide trunca, the truncated p
       today: "Today",
       tomorrow: "Tomorrow",
       updated: "Updated",
+      seasonalTitle: "High-Altitude Climate & Rainy Season",
+      seasonalText: "Tilcara sits at about 2,465 m. Expect a high-mountain climate: warm days, cold nights and intense year-round sun. The rainy season is summer (December–March); the rest of the year is mostly dry. Pack layers, sun protection and plenty of water.",
+      staleNote: "Live weather is temporarily unavailable; showing the reference high-altitude seasonal climate.",
       tipTitle: "High-altitude tip",
       tip: "Above 2,400 metres the sun is intense and the air dry: use sunscreen, wear a hat and carry water. Mornings and evenings are cold even in summer; rainfall is concentrated between December and March.",
       unavailable: "Weather information is currently unavailable.",
@@ -677,9 +686,10 @@ It is worth noting that this pyramid monument (Pirámide trunca, the truncated p
         category: "Sitio Histórico · Ruinas Arqueológicas"
       }
     },
-    rating: { reviews: "reseñas", source: "Google Reseñas" },
+    rating: { reviews: "reseñas", source: "Google · verificado oct. 2026", disclaimer: "Guía independiente · no somos la administración del sitio" },
     history: {
       title: "Historia del Fuerte Inca en Tilcara",
+      nuance: `Durante décadas el Pucará se describió como una **fortaleza defensiva** omaguaca. Sin embargo, investigaciones arqueológicas más recientes cuestionan ese carácter puramente militar: la disposición de los recintos, los corrales para camélidos y la necrópolis apuntan también a un asentamiento urbano, ceremonial y de pastoreo. En esta guía mantenemos el nombre popular de «Pucará» (fortaleza) por familiaridad, pero señalamos que la función exacta del sitio sigue en debate académico.`,
       intro: `El Pucará de Tilcara se alza en el corazón de la Quebrada de Humahuaca a unos **2.465 metros** de altitud, y es uno de los sitios arqueológicos preincaicos más importantes y extensos del noroeste argentino.\n\n**El Bastión Estratégico de los Omaguacas**\n"Pucará" significa "fortaleza" o "bastión" en quechua. Esta ciudadela de piedra fue construida por el pueblo omaguaca entre los siglos **XII y XIII** d.C., sobre un promontorio natural que se eleva unos 80 metros sobre la confluencia del Río Grande y el Río Huasamayo, dominando el corredor estratégico norte–sur de la quebrada.\n\n**La Excavación Pionera de Ambrosetti**\nEn **1908**, el pionero de la arqueología argentina **Juan Bautista Ambrosetti** lideró la primera excavación sistemática del sitio junto al Museo Etnográfico de la Universidad de Buenos Aires. Durante la década de 1910, Ambrosetti realizó la restauración parcial de algunos muros y viviendas — un enfoque revolucionario para la arqueología sudamericana de la época. Hoy el sitio es administrado por el Centro Universitario Tilcara de la UBA.\n\n**Parte de un Patrimonio Mundial UNESCO**\nEn **2003**, la Quebrada de Humahuaca, donde se encuentra el Pucará de Tilcara, fue declarada **Patrimonio de la Humanidad por la UNESCO**. Este valle de 155 km de largo da testimonio de 10.000 años de evolución cultural: desde los cazadores-recolectores prehistóricos, pasando por el Imperio Inca, hasta la época colonial española.
 
 **El Breve Dominio del Imperio Inca**
@@ -726,7 +736,7 @@ Cabe señalar que esta pirámide (Pirámide trunca, la pirámide truncada) muest
       title: "Estructura del Sitio y Descubrimientos Arqueológicos",
       intro: "El Pucará de Tilcara es una de las ciudadelas preincaicas de montaña mejor conservadas. Aunque fue parcialmente restaurado a principios del siglo XX, su trazado básico refleja fielmente la maestría de los omaguacas en la construcción megalítica.",
       specs: {
-        structure: { title: "Distribución del Asentamiento", content: "El sitio abarca unas 15 hectáreas, dispuesto en terrazas a lo largo del cerro. Según el croquis grabado en piedra del propio sitio (Croquis del Pucará), cinco sectores han sido restaurados y están abiertos al público: ① Barrio de la Entrada — el acceso defensivo principal a la fortaleza; ② Iglesia — edificio ceremonial arqueológicamente restaurado; ③ Barrio del Monumento — donde se erige la Pirámide de 1935; ④ Corrales — vestigios de los recintos para llamas y guanacos; ⑤ Necrópolis — el antiguo cementerio omaguaca.\n\nLas viviendas de piedra (más de 100 unidades) tienen muros de piedra seca de granito y caliza local, de 0,5 a 1,5 metros de espesor. Varios accesos presentan complejas obras defensivas, muestra de una arquitectura militar sofisticada." },
+        structure: { title: "Distribución del Asentamiento", content: "El sitio abarca unas 18 hectáreas, dispuesto en terrazas a lo largo del cerro. Según el croquis grabado en piedra del propio sitio (Croquis del Pucará), cinco sectores han sido restaurados y están abiertos al público: ① Barrio de la Entrada — el acceso defensivo principal a la fortaleza; ② Iglesia — edificio ceremonial arqueológicamente restaurado; ③ Barrio del Monumento — donde se erige la Pirámide de 1935; ④ Corrales — vestigios de los recintos para llamas y guanacos; ⑤ Necrópolis — el antiguo cementerio omaguaca.\n\nLas viviendas de piedra (más de 100 unidades) tienen muros de piedra seca de granito y caliza local, de 0,5 a 1,5 metros de espesor. Varios accesos presentan complejas obras defensivas, muestra de una arquitectura militar sofisticada." },
         design: { title: "Técnica Constructiva", content: "Los omaguacas empleaban la técnica de 'piedra seca' (pirca) — encajando las piedras con precisión sin mortero. Este método ofrece notable resistencia sísmica en la región andina. Los muros suelen inclinarse ligeramente hacia adentro para mayor estabilidad, y el conjunto aprovecha al máximo el terreno natural en un diseño aterrazado." },
         optics: { title: "Museo y Jardín Botánico", content: "El Museo Arqueológico Dr. Eduardo Casanova, ubicado dentro del predio, exhibe una rica colección de artefactos excavados — cerámica, herramientas líticas, instrumentos de hueso y ornamentos metálicos — reconstruyendo vívidamente la vida cotidiana del pueblo omaguaca. El jardín botánico de altura exhibe la flora xerófila única de la región andina." }
       },
@@ -737,7 +747,7 @@ Cabe señalar que esta pirámide (Pirámide trunca, la pirámide truncada) muest
           { label: "Ubicación", value: "Tilcara, Provincia de Jujuy, Argentina" },
           { label: "Construido", value: "Siglos XII–XIII d.C. (preincaico)" },
           { label: "Altitud", value: "aprox. 2.465 m" },
-          { label: "Superficie", value: "aprox. 15 hectáreas" },
+          { label: "Superficie", value: "aprox. 18 hectáreas" },
           { label: "Administrado por", value: "Universidad de Buenos Aires (UBA)" },
           { label: "Patrimonio Mundial", value: "Quebrada de Humahuaca (UNESCO 2003)" }
         ]
@@ -808,7 +818,7 @@ Cabe señalar que esta pirámide (Pirámide trunca, la pirámide truncada) muest
       ]
     },
     faq: { title: "Preguntas Frecuentes", subtitle: "Conocé Más Sobre el Pucará de Tilcara", items: [
-      { question: "¿Qué significa 'Pucará de Tilcara'?", answer: "'Pucará' proviene del quechua y significa 'fortaleza' o 'bastión'. 'Tilcara' es el nombre del pueblo donde se encuentra el sitio. Por lo tanto, Pucará de Tilcara puede traducirse como 'la fortaleza de Tilcara'. Es una fortaleza defensiva de montaña construida por el pueblo omaguaca en los siglos XII–XIII d.C." },
+      { question: "¿Qué significa 'Pucará de Tilcara'?", answer: "'Pucará' proviene del quechua y significa 'fortaleza' o 'bastión'. 'Tilcara' es el nombre del pueblo donde se encuentra el sitio. Por lo tanto, Pucará de Tilcara puede traducirse como 'la fortaleza de Tilcara'. Tradicionalmente se lo describe como una fortaleza defensiva de montaña construida por el pueblo omaguaca en los siglos XII–XIII d.C.; sin embargo, investigaciones arqueológicas más recientes cuestionan ese carácter puramente militar y sugieren también un asentamiento urbano, ceremonial y de pastoreo." },
       { question: "¿Cuáles son los horarios y el precio de la entrada?", answer: "Abre de **martes a domingo, 09:00–18:30**, con **último ingreso a las 17:15**; los lunes permanece cerrado (excepto feriados) y el recorrido se suspende si llueve. Las tarifas 2026 son **$12.000** de entrada general y **$6.000** para residentes argentinos; jubilados/as, menores de 12 años, residentes de Jujuy, docentes y estudiantes UBA ingresan sin cargo. Los grupos escolares de 10 o más abonan $4.000 (privados) o $2.000 (públicos). El sitio es administrado por la Universidad de Buenos Aires — consultá tilcara.filo.uba.ar para información actualizada." },
       { question: "¿Qué debo tener en cuenta al visitar?", answer: "El sitio está a ~2.465m; tomate tiempo para aclimatarte. El sol es extremo — usá protección solar. No trepes ni toques los muros, andá por senderos señalizados, llevate toda la basura y respetá este Patrimonio Mundial. Usá calzado firme y antideslizante." },
       { question: "¿Cómo llego a Tilcara desde Buenos Aires?", answer: "Volá de Buenos Aires al Aeropuerto Internacional de Jujuy (JUJ, ≈2 hs), luego manejá o tomá un micro por la Ruta Nacional 9 hacia el norte unos 113 km (1,5 hs) hasta Tilcara. Alternativamente, volá a Salta (SLA) y viajá unos 210 km (3,5–4 hs)." },
@@ -929,6 +939,9 @@ Cabe señalar que esta pirámide (Pirámide trunca, la pirámide truncada) muest
       today: "Hoy",
       tomorrow: "Mañana",
       updated: "Actualizado",
+      seasonalTitle: "Clima de Altura y Época de Lluvias",
+      seasonalText: "Tilcara se encuentra a ~2.465 m. El clima es de alta montaña: días cálidos, noches frías y fuerte radiación solar todo el año. La época de lluvias es en verano (diciembre–marzo); el resto del año es mayormente seco. Llevá ropa por capas, protección solar y agua.",
+      staleNote: "Datos en vivo no disponibles en este momento; mostramos el clima estacional de referencia.",
       tipTitle: "Consejo de altura",
       tip: "A más de 2.400 metros el sol es intenso y el aire seco: usá protector solar, gorro y llevá agua. Las mañanas y los atardeceres son fríos incluso en verano; las lluvias se concentran entre diciembre y marzo.",
       unavailable: "La información meteorológica no está disponible en este momento.",
@@ -959,9 +972,10 @@ Cabe señalar que esta pirámide (Pirámide trunca, la pirámide truncada) muest
         category: "Sito Storico · Rovine Archeologiche"
       }
     },
-    rating: { reviews: "recensioni", source: "Recensioni Google" },
+    rating: { reviews: "recensioni", source: "Google · verificato ott. 2026", disclaimer: "Guida indipendente · non la gestione del sito" },
     history: {
       title: "Storia del Forte Inca a Tilcara",
+      nuance: `Per decenni il Pucará è stato descritto come una fortezza difensiva omaguaca. Ricerche archeologiche più recenti mettono però in discussione questo carattere puramente militare: la disposizione degli ambienti, i recinti per i camelidi e la necropoli suggeriscono anche un insediamento urbano, cerimoniale e di allevamento. In questa guida manteniamo il nome popolare di «Pucará» (fortezza) per familiarità, ma segnaliamo che la funzione esatta del sito è ancora oggetto di dibattito accademico.`,
       intro: `Il Pucará de Tilcara sorge nel cuore della Quebrada de Humahuaca a circa **2.465 metri** di altitudine, ed è uno dei siti archeologici preincaici più importanti ed estesi del nord-ovest argentino.\n\n**Il Bastione Strategico degli Omaguacas**\n"Pucará" significa "fortezza" o "bastione" in quechua. Questa cittadella di pietra fu costruita dal popolo omaguaca tra il **XII e il XIII secolo** d.C., su un promontorio naturale che si eleva circa 80 metri sopra la confluenza del Río Grande e del Río Huasamayo, dominando il corridoio strategico nord–sud della gola.\n\n**Lo Scavo Pionieristico di Ambrosetti**\nNel **1908**, il pioniere dell'archeologia argentina **Juan Bautista Ambrosetti** guidò il primo scavo sistematico del sito con il Museo Etnografico dell'Università di Buenos Aires. Negli anni '10 del Novecento, Ambrosetti realizzò il restauro parziale di alcuni muri e abitazioni — un approccio rivoluzionario per l'archeologia sudamericana dell'epoca. Oggi il sito è gestito dal Centro Universitario Tilcara dell'UBA.\n\n**Parte di un Patrimonio Mondiale UNESCO**\nNel **2003**, la Quebrada de Humahuaca, dove si trova il Pucará de Tilcara, è stata dichiarata **Patrimonio dell'Umanità dall'UNESCO**. Questa valle lunga 155 km testimonia 10.000 anni di evoluzione culturale: dai cacciatori-raccoglitori preistorici, attraverso l'Impero Inca, fino all'epoca coloniale spagnola.
 
 **Il Breve Dominio dell'Impero Inca**
@@ -1008,7 +1022,7 @@ Va notato che questa piramide (Piramide trunca, la piramide troncata) presenta u
       title: "Struttura del Sito e Scoperte Archeologiche",
       intro: "Il Pucará de Tilcara è una delle cittadelle preincaiche di montagna meglio conservate. Sebbene sia stato parzialmente restaurato all'inizio del XX secolo, il suo impianto di base riflette fedelmente la maestria degli omaguacas nella costruzione megalitica.",
       specs: {
-        structure: { title: "Distribuzione dell'Insediamento", content: "Il sito copre circa 15 ettari, disposto a terrazze lungo il crinale. Secondo la mappa incisa su pietra nel sito stesso (Croquis del Pucará), cinque settori sono stati restaurati e sono aperti al pubblico: ① Barrio de la Entrada (Area d'Ingresso) — l'accesso difensivo principale alla fortezza; ② Iglesia (Chiesa) — edificio cerimoniale restaurato archeologicamente; ③ Barrio del Monumento (Area del Monumento) — dove sorge la Piramide del 1935; ④ Corrales (Recinti) — vestigia dei recinti per lama e guanachi; ⑤ Necrópolis (Necropoli) — l'antico cimitero omaguaca.\n\nLe abitazioni in pietra (oltre 100 unità) hanno muri a secco in granito e calcare locale, da 0,5 a 1,5 metri di spessore. Diversi accessi presentano complesse opere difensive, dimostrando una sofisticata architettura militare." },
+        structure: { title: "Distribuzione dell'Insediamento", content: "Il sito copre circa 18 ettari, disposto a terrazze lungo il crinale. Secondo la mappa incisa su pietra nel sito stesso (Croquis del Pucará), cinque settori sono stati restaurati e sono aperti al pubblico: ① Barrio de la Entrada (Area d'Ingresso) — l'accesso difensivo principale alla fortezza; ② Iglesia (Chiesa) — edificio cerimoniale restaurato archeologicamente; ③ Barrio del Monumento (Area del Monumento) — dove sorge la Piramide del 1935; ④ Corrales (Recinti) — vestigia dei recinti per lama e guanachi; ⑤ Necrópolis (Necropoli) — l'antico cimitero omaguaca.\n\nLe abitazioni in pietra (oltre 100 unità) hanno muri a secco in granito e calcare locale, da 0,5 a 1,5 metri di spessore. Diversi accessi presentano complesse opere difensive, dimostrando una sofisticata architettura militare." },
         design: { title: "Tecnica Costruttiva", content: "Gli omaguacas impiegavano la tecnica della 'pietra a secco' (pirca) — incastrando le pietre con precisione senza malta. Questo metodo offre una notevole resistenza sismica nella regione andina. I muri di solito si inclinano leggermente verso l'interno per maggiore stabilità, e l'insieme sfrutta al massimo il terreno naturale in un disegno terrazzato." },
         optics: { title: "Museo e Giardino Botanico", content: "Il Museo Arqueológico Dr. Eduardo Casanova, situato all'interno del sito, espone una ricca collezione di reperti — ceramiche, utensili litici, strumenti in osso e ornamenti metallici — ricostruendo vividamente la vita quotidiana del popolo omaguaca. Il giardino botanico d'alta quota mostra la flora xerofila unica della regione andina." }
       },
@@ -1019,7 +1033,7 @@ Va notato che questa piramide (Piramide trunca, la piramide troncata) presenta u
           { label: "Posizione", value: "Tilcara, Provincia di Jujuy, Argentina" },
           { label: "Costruito", value: "Secoli XII–XIII d.C. (preincaico)" },
           { label: "Altitudine", value: "ca. 2.465 m" },
-          { label: "Superficie", value: "ca. 15 ettari" },
+          { label: "Superficie", value: "ca. 18 ettari" },
           { label: "Gestito da", value: "Università di Buenos Aires (UBA)" },
           { label: "Patrimonio Mondiale", value: "Quebrada de Humahuaca (UNESCO 2003)" }
         ]
@@ -1090,7 +1104,7 @@ Va notato che questa piramide (Piramide trunca, la piramide troncata) presenta u
       ]
     },
     faq: { title: "Domande Frequenti", subtitle: "Scopri di Più sul Pucará de Tilcara", items: [
-      { question: "Cosa significa 'Pucará de Tilcara'?", answer: "'Pucará' deriva dal quechua e significa 'fortezza' o 'bastione'. 'Tilcara' è il nome del paese dove si trova il sito. Quindi Pucará de Tilcara può essere tradotto come 'la fortezza di Tilcara'. È una fortezza difensiva di montagna costruita dal popolo omaguaca nei secoli XII–XIII d.C." },
+      { question: "Cosa significa 'Pucará de Tilcara'?", answer: "'Pucará' deriva dal quechua e significa 'fortezza' o 'bastione'. 'Tilcara' è il nome del paese dove si trova il sito. Quindi Pucará de Tilcara può essere tradotto come 'la fortezza di Tilcara'. È tradizionalmente descritto come una fortezza difensiva di montagna costruita dal popolo omaguaca nei secoli XII–XIII d.C.; ricerche archeologiche più recenti mettono però in discussione questo ruolo puramente militare e suggeriscono anche un insediamento urbano, cerimoniale e di allevamento." },
       { question: "Quali sono gli orari e il prezzo del biglietto?", answer: "È aperto **da martedì a domenica, 09:00–18:30**, con **ultimo ingresso alle 17:15**; il lunedì è chiuso (eccetto festivi) e il percorso viene sospeso in caso di pioggia. Le tariffe 2026 sono **12.000 ARS** per il biglietto intero e **6.000 ARS** per i residenti argentini; pensionati, under 12, residenti di Jujuy, docenti e studenti UBA entrano gratuitamente. I gruppi scolastici di 10 o più pagano 4.000 ARS (privati) o 2.000 ARS (pubblici). Il sito è gestito dall'Università di Buenos Aires — consulta tilcara.filo.uba.ar per informazioni aggiornate." },
       { question: "Cosa devo tenere presente durante la visita?", answer: "Il sito è a ~2.465m; prenditi tempo per acclimatarti. Il sole è estremo — usa protezione solare. Non arrampicarti né toccare i muri, cammina sui sentieri segnalati, porta via tutti i rifiuti e rispetta questo Patrimonio Mondiale. Usa scarpe robuste e antiscivolo." },
       { question: "Come arrivo a Tilcara da Buenos Aires?", answer: "Vola da Buenos Aires all'Aeroporto Internazionale di Jujuy (JUJ, ≈2 ore), poi guida o prendi un autobus sulla Ruta Nacional 9 verso nord per circa 113 km (1,5 ore) fino a Tilcara. In alternativa, vola a Salta (SLA) e viaggia per circa 210 km (3,5–4 ore)." },
@@ -1211,6 +1225,9 @@ Va notato che questa piramide (Piramide trunca, la piramide troncata) presenta u
       today: "Oggi",
       tomorrow: "Domani",
       updated: "Aggiornato",
+      seasonalTitle: "Clima d'Altitudine e Stagione delle Piogge",
+      seasonalText: "Tilcara si trova a ~2.465 m. Il clima è di alta montagna: giornate calde, notti fredde e forte irraggiamento solare tutto l'anno. La stagione delle piogge è l'estate (dicembre–marzo); il resto dell'anno è per lo più secco. Porta abiti a strati, protezione solare e acqua.",
+      staleNote: "Dati in tempo reale non disponibili al momento; mostriamo il clima stagionale di riferimento.",
       tipTitle: "Consiglio per l'altura",
       tip: "Oltre i 2.400 metri il sole è intenso e l'aria secca: usa la protezione solare, indossa un cappello e porta con te dell'acqua. Mattine e sere sono fredde anche d'estate; le piogge si concentrano tra dicembre e marzo.",
       unavailable: "Le informazioni meteo non sono al momento disponibili.",

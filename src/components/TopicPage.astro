@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Locale } from '../i18n/translations';
+import { TOPIC_SLUGS, type TopicContent, type TopicSlug } from '../lib/topics';
+
+interface Props {
+  locale: Locale;
+  slug: TopicSlug;
+  topic: TopicContent;
+}
+
+const { locale, slug, topic } = Astro.props;
+
+const site = Astro.site ? Astro.site.href.replace(/\/$/, '') : 'https://pucaradetilcara.com';
+const homeUrl = `${site}/${locale}/`;
+const selfUrl = `${site}/${locale}/${slug}/`;
+
+function renderText(text: string): string {
+  if (!text) return '';
+  return text
+    .split(/(\*\*.*?\*\*)/g)
+    .map((part) => {
+      if (part.startsWith('**') && part.endsWith('**')) return `<strong>${part.slice(2, -2)}</strong>`;
+      return part;
+    })
+    .join('');
+}
+
+const otherTopics = TOPIC_SLUGS.filter((s) => s !== slug);
+
+const breadcrumbJson = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Pucará de Tilcara', item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: topic.h1, item: selfUrl },
+  ],
+};
+
+const faqJson = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: topic.faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const langName: Record<Locale, string> = { es: 'Español', en: 'English', zh: '中文', it: 'Italiano' };
+const guidesLabel: Record<Locale, string> = {
+  es: 'Guías prácticas',
+  en: 'Practical guides',
+  zh: '实用指南',
+  it: 'Guide pratiche',
+};
+const homeLabel: Record<Locale, string> = {
+  es: 'Inicio',
+  en: 'Home',
+  zh: '首页',
+  it: 'Home',
+};
+const moreLabel: Record<Locale, string> = {
+  es: 'Más guías',
+  en: 'More guides',
+  zh: '更多指南',
+  it: 'Altre guide',
+};
+const topicLabels: Record<TopicSlug, Record<Locale, string>> = {
+  'horarios-y-precios': { es: 'Horarios y precios', en: 'Hours & prices', zh: '开放时间与门票', it: 'Orari e prezzi' },
+  'como-llegar': { es: 'Cómo llegar', en: 'How to get there', zh: '如何前往', it: 'Come arrivare' },
+  historia: { es: 'Historia', en: 'History', zh: '历史', it: 'Storia' },
+  'que-ver': { es: 'Qué ver', en: 'What to see', zh: '看点', it: 'Cosa vedere' },
+};
+---
+
+<BaseLayout locale={locale} title={topic.h1} description={topic.intro} topicPath={`/${slug}/`} includeSchema={false}>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJson)}></script>
+  <script type="application/ld+json" set:html={JSON.stringify(faqJson)}></script>
+
+  <article class="section" style="padding-top:7rem;">
+    <div class="reveal">
+      <nav class="topic-breadcrumb" aria-label="Breadcrumb">
+        <a href={homeUrl}>{homeLabel[locale]}</a>
+        <span aria-hidden="true"> › </span>
+        <span>{topic.h1}</span>
+      </nav>
+      <h1 class="topic-h1">{topic.h1}</h1>
+      <p class="about-text" style="white-space:pre-line;margin-bottom:2.5rem;">{topic.intro}</p>
+    </div>
+
+    {
+      topic.sections.map((s) => (
+        <div class="reveal" style="margin-bottom:2.5rem;">
+          <h2 class="topic-h2">{s.title}</h2>
+          <p class="about-text" style="white-space:pre-line;">{renderText(s.body)}</p>
+        </div>
+      ))
+    }
+
+    <div class="reveal">
+      <h2 class="topic-h2">{langName[locale] === 'Español' ? 'Preguntas frecuentes' : langName[locale] === 'English' ? 'Frequently asked questions' : langName[locale] === '中文' ? '常见问题' : 'Domande frequenti'}</h2>
+      <div class="faq-list">
+        {
+          topic.faq.map((f) => (
+            <div class="faq-item">
+              <button class="faq-question" data-faq type="button" aria-expanded="false">
+                <span>{f.q}</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" set:html={renderText(f.a)}></div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="reveal topic-links">
+      <h2 class="topic-h2">{moreLabel[locale]}</h2>
+      <div class="topic-cards">
+        {
+          otherTopics.map((s) => (
+            <a class="topic-card" href={`/${locale}/${s}/`}>
+              <span class="topic-card-title">{topicLabels[s][locale]}</span>
+              <span class="topic-card-sub">{guidesLabel[locale]}</span>
+            </a>
+          ))
+        }
+        <a class="topic-card" href={homeUrl}>
+          <span class="topic-card-title">{homeLabel[locale]}</span>
+          <span class="topic-card-sub">Pucará de Tilcara</span>
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .topic-breadcrumb {
+    font-size: 0.95rem;
+    color: var(--muted, #6b7280);
+    margin-bottom: 1.5rem;
+  }
+  .topic-breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .topic-breadcrumb a:hover {
+    text-decoration: underline;
+  }
+  .topic-h1 {
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    margin: 0 0 1rem;
+    line-height: 1.15;
+  }
+  .topic-h2 {
+    font-size: 1.4rem;
+    margin: 0 0 0.8rem;
+  }
+  .topic-links {
+    margin-top: 3rem;
+  }
+  .topic-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .topic-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card, #fff);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .topic-card:hover {
+    border-color: var(--accent, #b91c1c);
+    transform: translateY(-2px);
+  }
+  .topic-card-title {
+    font-weight: 700;
+  }
+  .topic-card-sub {
+    font-size: 0.85rem;
+    color: var(--muted, #6b7280);
+  }
+  .faq-list {
+    margin-top: 1rem;
+  }
+  .faq-item {
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 10px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+  }
+  .faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: none;
+    border: none;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    color: inherit;
+  }
+  .faq-icon {
+    font-size: 1.3rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
+  }
+  .faq-item.expanded .faq-icon {
+    transform: rotate(45deg);
+  }
+  .faq-answer {
+    display: none;
+    padding: 0 1.2rem 1rem;
+    color: var(--muted, #374151);
+    white-space: pre-line;
+  }
+  .faq-item.expanded .faq-answer {
+    display: block;
+  }
+</style>

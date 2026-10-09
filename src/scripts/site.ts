@@ -211,6 +211,7 @@ interface WxConfig {
   lon: number;
   tz: string;
   locale: string;
+  updated: string;
   icons: Record<string, string>;
   labels: Record<string, string>;
   ui: WxUi;
@@ -225,6 +226,19 @@ if (weatherEl && wxConfigEl) {
   }
 
   if (cfg) {
+    // 失效保护：若服务端快照已过期，隐藏「当前天气/7天预报」，改显气候季节参考
+    const seasonalEl = document.getElementById('weather-seasonal');
+    const isStale = (() => {
+      if (!cfg!.updated) return false;
+      const then = new Date(cfg!.updated).getTime();
+      if (isNaN(then)) return false;
+      return Date.now() - then > 7 * 24 * 3600 * 1000;
+    })();
+    if (isStale) {
+      weatherEl.style.display = 'none';
+      if (seasonalEl) seasonalEl.style.display = '';
+    }
+
     const kindOf = (code: number): string => {
       if (code === 0) return 'clear';
       if (code === 1) return 'mostlyClear';
@@ -337,10 +351,14 @@ if (weatherEl && wxConfigEl) {
     fetch(`https://api.open-meteo.com/v1/forecast?${params.toString()}`)
       .then((r) => r.json())
       .then((data) => {
-        if (data && data.current && data.daily) render(data);
+        if (data && data.current && data.daily) {
+          weatherEl.style.display = '';
+          if (seasonalEl) seasonalEl.style.display = 'none';
+          render(data);
+        }
       })
       .catch(() => {
-        /* 保留服务端渲染的数据 */
+        /* 保留服务端渲染的数据（或失效保护下的气候参考） */
       });
   }
 }

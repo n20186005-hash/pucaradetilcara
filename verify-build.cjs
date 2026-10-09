@@ -1,0 +1,14 @@
+const fs = require('fs');
+const home = fs.readFileSync('dist/es/index.html', 'utf8');
+console.log('home has TouristAttraction (case-insensitive):', /touristattraction/i.test(home));
+console.log('home has Place type:', /"@type":"Place"/i.test(home));
+const esSitemap = fs.readFileSync('dist/sitemap-es.xml', 'utf8');
+console.log('es sitemap has horarios-y-precios:', esSitemap.includes('horarios-y-precios'));
+console.log('es sitemap has como-llegar:', esSitemap.includes('como-llegar'));
+console.log('es sitemap has historia:', esSitemap.includes('/historia/'));
+console.log('es sitemap home trailing slash:', esSitemap.includes('https://pucaradetilcara.com/es/'));
+const hist = fs.readFileSync('dist/es/historia/index.html', 'utf8');
+console.log('es historia nuance present (debate):', hist.includes('debate') || hist.includes('debatida'));
+console.log('es historia defensive wording:', hist.includes('fortaleza defensiva'));
+const enHome = fs.readFileSync('dist/en/index.html', 'utf8');
+console.log('en home nuance present:', enHome.includes('military character') || enHome.includes('defensive Omaguaca'));

@@ -19,10 +19,10 @@ export function getSeo(locale: string): Seo {
 
   const map: Record<string, Seo> = {
     es: {
-      title: `Pucará de Tilcara: Horarios, Precios y Cómo Llegar (${YEAR})`,
+      title: `Pucará de Tilcara: Horarios, Entradas y Precios (${YEAR})`,
       description:
-        'Horarios, precio de la entrada, mapa y altitud (2.465 m) del sitio arqueológico Pucará de Tilcara, en Tilcara, Jujuy, Argentina. Planificá tu visita.',
-      ogTitle: 'Pucará de Tilcara: horarios, precios y cómo llegar',
+        'Visitá el Pucará de Tilcara en Jujuy. Consultá horarios, precios de entradas 2026, visitas guiadas, cómo llegar y consejos para recorrer el sitio arqueológico.',
+      ogTitle: 'Pucará de Tilcara: horarios, entradas y cómo llegar',
       ogDescription:
         'Guía del visitante al Pucará de Tilcara en Tilcara, Jujuy: horarios, precios de entrada, altitud, mapa y consejos. Fortaleza preincaica, Patrimonio de la Humanidad UNESCO.',
       ogImageAlt: 'Pucará de Tilcara en Tilcara, Argentina',

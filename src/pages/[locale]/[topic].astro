@@ -1,0 +1,30 @@
+---
+import type { GetStaticPaths } from 'astro';
+import TopicPage from '../../components/TopicPage.astro';
+import { TOPICS, TOPIC_SLUGS } from '../../lib/topics';
+import type { Locale } from '../../i18n/translations';
+
+export const getStaticPaths = (() => {
+  const locales: Locale[] = ['es', 'en', 'zh', 'it'];
+  const paths = [];
+  for (const locale of locales) {
+    for (const slug of TOPIC_SLUGS) {
+      paths.push({
+        params: { locale, topic: slug },
+        props: { locale, slug, topic: TOPICS[locale][slug] },
+      });
+    }
+  }
+  return paths;
+}) satisfies GetStaticPaths;
+
+interface Props {
+  locale: Locale;
+  slug: (typeof TOPIC_SLUGS)[number];
+  topic: (typeof TOPICS)[Locale][(typeof TOPIC_SLUGS)[number]];
+}
+
+const { locale, slug, topic } = Astro.props;
+---
+
+<TopicPage locale={locale} slug={slug} topic={topic} />

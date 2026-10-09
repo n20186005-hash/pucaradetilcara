@@ -39,7 +39,9 @@ export const ENTITY = {
   ],
   logo: 'https://pucaradetilcara.com/favicon.ico',
   ratingValue: '4.7',
-  reviewCount: '17015',
+  reviewCount: '17464',
+  /** Fecha de la snapshot de Google Maps usada en el sitio (visible en la portada) */
+  ratingChecked: 'octubre 2026',
 } as const;
 
 export type EntityContent = {
@@ -78,7 +80,7 @@ export const ENTITY_CONTENT: Record<Locale, EntityContent> = {
     h1: 'Pucará de Tilcara: Sitio Arqueológico en Tilcara, Jujuy',
     aboutTitle: 'Sobre el Pucará de Tilcara',
     aboutIntro:
-      'Bienvenido al **Pucará de Tilcara**, ampliamente reconocido como el **Pucará** central de la Quebrada de Humahuaca. Ubicado en el corazón de **Tilcara**, **Jujuy**, **Argentina**, este destino es un punto de referencia para los viajeros que visitan la región: una fortaleza preincaica construida por el pueblo omaguaca y declarada Patrimonio de la Humanidad por la UNESCO.',
+      'Bienvenido al **Pucará de Tilcara**, ampliamente reconocido como el **Pucará** central de la Quebrada de Humahuaca. Ubicado en el corazón de **Tilcara**, **Jujuy**, **Argentina**, este destino es un punto de referencia para los viajeros que visitan la región: una fortaleza preincaica construida por el pueblo omaguaca, en el corazón de la **Quebrada de Humahuaca**, declarada Patrimonio de la Humanidad por la UNESCO en 2003.',
     breadcrumb: ['Pucará de Tilcara', 'Tilcara', 'Jujuy', 'Argentina'],
     nearbySentence:
       'Al visitar el **Pucará de Tilcara**, los viajeros pueden explorar fácilmente otros hitos históricos y puntos de interés cercanos, como el **Cerro de los Siete Colores** y la **Quebrada de Humahuaca**.',
@@ -120,7 +122,7 @@ export const ENTITY_CONTENT: Record<Locale, EntityContent> = {
     h1: 'Pucará de Tilcara: Archaeological Site in Tilcara, Jujuy',
     aboutTitle: 'About Pucará de Tilcara',
     aboutIntro:
-      'Welcome to **Pucará de Tilcara**, widely recognized as the central **Pucará** of the Quebrada de Humahuaca. Located in the heart of **Tilcara**, **Jujuy**, **Argentina**, this destination serves as a primary hub for travelers visiting the region — a pre-Inca fortress built by the Omaguaca people and a UNESCO World Heritage landmark.',
+      'Welcome to **Pucará de Tilcara**, widely recognized as the central **Pucará** of the Quebrada de Humahuaca. Located in the heart of **Tilcara**, **Jujuy**, **Argentina**, this destination serves as a primary hub for travelers visiting the region — a pre-Inca fortress built by the Omaguaca people, set within the Quebrada de Humahuaca, a UNESCO World Heritage area since 2003.',
     breadcrumb: ['Pucará de Tilcara', 'Tilcara', 'Jujuy', 'Argentina'],
     nearbySentence:
       'When visiting **Pucará de Tilcara**, travelers can easily explore surrounding historical landmarks and points of interest, including the **Hill of Seven Colours (Cerro de los Siete Colores)** and the **Quebrada de Humahuaca**.',
@@ -162,7 +164,7 @@ export const ENTITY_CONTENT: Record<Locale, EntityContent> = {
     h1: 'Pucará de Tilcara（蒂尔卡拉古堡）：阿根廷胡胡伊省考古遗址',
     aboutTitle: '关于 Pucará de Tilcara（蒂尔卡拉古堡）',
     aboutIntro:
-      '欢迎来到 **Pucará de Tilcara**，它被广泛认可为乌马瓦卡峡谷的核心 **Pucará（古堡）**。它坐落于**阿根廷胡胡伊省蒂尔卡拉**的中心地带，是造访该地区旅行者的重要枢纽——这座由奥马瓜卡人建造的前印加堡垒，现为联合国教科文组织世界文化遗产。',
+      '欢迎来到 **Pucará de Tilcara**，它被广泛认可为乌马瓦卡峡谷的核心 **Pucará（古堡）**。它坐落于**阿根廷胡胡伊省蒂尔卡拉**的中心地带，是造访该地区旅行者的重要枢纽——这座由奥马瓜卡人建造的前印加堡垒，位于联合国教科文组织世界文化遗产乌马瓦卡峡谷（Quebrada de Humahuaca，2003 年列入）的核心地带。',
     breadcrumb: ['Pucará de Tilcara', '蒂尔卡拉', '胡胡伊省', '阿根廷'],
     nearbySentence:
       '在参观 **Pucará de Tilcara** 时，游客可以轻松探索周边的历史地标与景点，包括**七色山（Cerro de los Siete Colores）**和**乌马瓦卡峡谷（Quebrada de Humahuaca）**。',
@@ -198,7 +200,7 @@ export const ENTITY_CONTENT: Record<Locale, EntityContent> = {
     h1: 'Pucará de Tilcara: Sito Archeologico a Tilcara, Jujuy',
     aboutTitle: 'Informazioni sul Pucará de Tilcara',
     aboutIntro:
-      'Benvenuti al **Pucará de Tilcara**, ampiamente riconosciuto come il **Pucará** centrale della Quebrada de Humahuaca. Situato nel cuore di **Tilcara**, **Jujuy**, **Argentina**, è un punto di riferimento per i viaggiatori della regione: una fortezza preincaica costruita dal popolo omaguaca e Patrimonio dell\'Umanità UNESCO.',
+      'Benvenuti al **Pucará de Tilcara**, ampiamente riconosciuto come il **Pucará** centrale della Quebrada de Humahuaca. Situato nel cuore di **Tilcara**, **Jujuy**, **Argentina**, è un punto di riferimento per i viaggiatori della regione: una fortezza preincaica costruita dal popolo omaguaca, nel cuore della Quebrada de Humahuaca, Patrimonio dell\'Umanità UNESCO dal 2003.',
     breadcrumb: ['Pucará de Tilcara', 'Tilcara', 'Jujuy', 'Argentina'],
     nearbySentence:
       'Visitando il **Pucará de Tilcara**, i viaggiatori possono esplorare facilmente i monumenti storici e i punti d\'interesse vicini, tra cui il **Cerro de los Siete Colores** e la **Quebrada de Humahuaca**.',

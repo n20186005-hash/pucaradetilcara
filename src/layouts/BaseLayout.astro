@@ -10,19 +10,20 @@ interface Props {
   locale: Locale;
   title: string;
   description: string;
-  pathOverride?: string;
+  /** Ruta del tema dentro del locale, p.ej. '/' para la portada o '/horarios-y-precios/' para una guía. Debe llevar barra inicial y final. */
+  topicPath?: string;
   includeSchema?: boolean;
 }
 
-const { locale, title, description, pathOverride, includeSchema = true } = Astro.props as Props;
+const { locale, title, description, topicPath = '/', includeSchema = true } = Astro.props as Props;
 const cfg = localeConfig[locale] || localeConfig.es;
 const site = Astro.site ? Astro.site.href.replace(/\/$/, '') : 'https://pucaradetilcara.com';
-const canonical = pathOverride ? `${site}${pathOverride}` : `${site}/${locale}`;
+const canonical = topicPath === '/' ? `${site}/${locale}/` : `${site}/${locale}${topicPath}`;
 const alternates: Record<string, string> = {
-  es: `${site}/es`,
-  en: `${site}/en`,
-  zh: `${site}/zh`,
-  it: `${site}/it`,
+  es: `${site}/es${topicPath}`,
+  en: `${site}/en${topicPath}`,
+  zh: `${site}/zh${topicPath}`,
+  it: `${site}/it${topicPath}`,
 };
 const ogImage = ENTITY.images[0];
 const seo = getSeo(locale);

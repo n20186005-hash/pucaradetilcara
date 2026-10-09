@@ -16,14 +16,14 @@ export function generateSchema(locale: string, baseUrl: string) {
           ? 'Pucará de Tilcara'
           : 'Pucará de Tilcara';
 
-  const description =
+  const       description =
     locale === 'es'
-      ? 'Pucará de Tilcara en Jujuy, Argentina. Fortaleza preincaica en la Quebrada de Humahuaca, Patrimonio de la Humanidad UNESCO.'
+      ? 'Pucará de Tilcara en Jujuy, Argentina. Fortaleza preincaica en la Quebrada de Humahuaca, dentro del área del Patrimonio de la Humanidad UNESCO (2003).'
       : locale === 'zh'
-        ? '阿根廷胡胡伊省的蒂尔卡拉古堡（Pucará de Tilcara），乌马瓦卡峡谷中的前印加时期堡垒，联合国教科文组织世界遗产。'
+        ? '阿根廷胡胡伊省的蒂尔卡拉古堡（Pucará de Tilcara），坐落于联合国教科文组织世界文化遗产乌马瓦卡峡谷（2003 年列入）的前印加时期堡垒。'
         : locale === 'it'
-          ? 'Pucará de Tilcara a Jujuy, Argentina. Fortezza preincaica nella Quebrada de Humahuaca, Patrimonio UNESCO.'
-          : 'Pucará de Tilcara in Jujuy, Argentina. A pre-Inca fortress in the Quebrada de Humahuaca, UNESCO World Heritage Site.';
+          ? 'Pucará de Tilcara a Jujuy, Argentina. Fortezza preincaica nella Quebrada de Humahuaca, area del Patrimonio UNESCO dal 2003.'
+          : 'Pucará de Tilcara in Jujuy, Argentina. A pre-Inca fortress in the Quebrada de Humahuaca, a UNESCO World Heritage area since 2003.';
 
   const inLanguage =
     locale === 'es' ? 'es-AR' : locale === 'zh' ? 'zh-CN' : locale === 'it' ? 'it-IT' : 'en-US';
@@ -116,12 +116,6 @@ export function generateSchema(locale: string, baseUrl: string) {
           ENTITY.govtNationalUrl,
           ENTITY.unescoUrl,
         ],
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: ENTITY.ratingValue,
-          reviewCount: ENTITY.reviewCount,
-          bestRating: '5',
-        },
       },
       {
         '@type': 'WebSite',

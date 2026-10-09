@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://pucaradetilcara.com',
+  trailingSlash: 'always',
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'en', 'zh', 'it'],
@@ -13,7 +14,7 @@ export default defineConfig({
     },
   },
   redirects: {
-    '/': '/es',
+    '/': '/es/',
   },
   integrations: [
     sitemap({
