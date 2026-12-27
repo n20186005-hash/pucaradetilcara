@@ -4,8 +4,6 @@ import { translations, type Locale } from '../../i18n/translations';
 import { getLangConfig } from '../../i18n/config';
 import { getSeo } from '../../lib/seo';
 import { ENTITY, getEntityContent, attractionAlt } from '../../lib/entity';
-import { getWeather, wxIcon, wxLabel, wxLabelsFor, WX_ICONS, WX_LOCALE_TAG } from '../../lib/weather';
-import { buildAdvice, renderAdviceHtml, type AdviceLabels } from '../../lib/weather-advice';
 import galleryImagesData from '../../gallery-data.json';
 import { TOPIC_SLUGS, type TopicSlug } from '../../lib/topics';
 
@@ -107,73 +105,26 @@ const transportSections = [
   },
 ];
 
-// 天气：服务器端获取并缓存（构建期渲染进 HTML，客户端再做一次实时刷新）
-const weather = await getWeather();
-const WX_TAG = WX_LOCALE_TAG[locale] || 'es-AR';
-function dayName(dateISO: string): string {
-  try {
-    return new Intl.DateTimeFormat(WX_TAG, { weekday: 'short' }).format(new Date(`${dateISO}T12:00:00`));
-  } catch {
-    return dateISO;
-  }
-}
-const wxConfig = {
-  lat: ENTITY.latitude,
-  lon: ENTITY.longitude,
-  tz: ENTITY.timezone,
-  locale,
-  updated: weather?.updated ?? '',
-  icons: WX_ICONS,
-  labels: wxLabelsFor(locale),
-  ui: {
-    feels: t.weather.feels,
-    humidity: t.weather.humidity,
-    wind: t.weather.wind,
-    uv: t.weather.uv,
-    precip: t.weather.precip,
-    forecast: t.weather.forecast,
-    today: t.weather.today,
-    tomorrow: t.weather.tomorrow,
-    updated: t.weather.updated,
-    unavailable: t.weather.unavailable,
-    adviceTitle: t.weather.adviceTitle,
-    adviceRisk: t.weather.adviceRisk,
-    adviceOutfit: t.weather.adviceOutfit,
-    adviceActivity: t.weather.adviceActivity,
-    adviceGear: t.weather.adviceGear,
-    adviceNoRisk: t.weather.adviceNoRisk,
+const forecastCopy = {
+  "es": {
+    "label": "Consultar el pronóstico oficial del SMN",
+    "area": "Busca Tilcara, Jujuy"
   },
+  "en": {
+    "label": "Check the official SMN forecast",
+    "area": "Search for Tilcara, Jujuy"
+  },
+  "zh": {
+    "label": "查看阿根廷国家气象局官方预报",
+    "area": "请搜索 Tilcara, Jujuy"
+  },
+  "it": {
+    "label": "Consulta le previsioni ufficiali del SMN",
+    "area": "Cerca Tilcara, Jujuy"
+  }
 };
+const forecast = forecastCopy[locale];
 
-const adviceLabels: AdviceLabels = {
-  title: t.weather.adviceTitle,
-  risk: t.weather.adviceRisk,
-  outfit: t.weather.adviceOutfit,
-  activity: t.weather.adviceActivity,
-  gear: t.weather.adviceGear,
-  noRisk: t.weather.adviceNoRisk,
-};
-
-// 智能建议：把天气数据翻译成「穿什么 / 去哪玩 / 带什么」的可执行动作
-const wxToday = weather?.daily?.[0];
-const advice = weather
-  ? buildAdvice(
-      {
-        temp: weather.current.temp,
-        feels: weather.current.feels,
-        humidity: weather.current.humidity,
-        wind: weather.current.wind,
-        gust: weather.current.gust,
-        uv: weather.current.uv,
-        code: weather.current.code,
-        tmax: wxToday?.tmax ?? weather.current.temp,
-        tmin: wxToday?.tmin ?? weather.current.temp,
-        pop: wxToday?.pop ?? 0,
-        precipSum: wxToday?.precipSum ?? 0,
-      },
-      locale
-    )
-  : null;
 ---
 
 <BaseLayout locale={locale} title={seo.title} description={seo.description}>
@@ -643,82 +594,17 @@ const advice = weather
     <div class="reveal">
       <p class="section-label">09</p>
       <h2 class="section-title">{t.weather.title}</h2>
-      <p class="section-kicker">{t.weather.subtitle}</p>
+      <p class="section-kicker">{forecast.area}</p>
       <div class="section-divider"></div>
     </div>
     <div class="reveal">
       <p class="about-text" style="white-space:pre-line;margin-bottom:2rem;">{t.weather.intro}</p>
 
-      <div class="weather-widget" id="weather-widget">
-        {
-          weather ? (
-            <>
-              <div class="weather-now">
-                <div class="weather-now-icon" aria-hidden="true">{wxIcon(weather.current.code)}</div>
-                <div class="weather-now-main">
-                  <div class="weather-temp">
-                    {weather.current.temp}
-                    <span class="weather-unit">°C</span>
-                  </div>
-                  <div class="weather-desc">{wxLabel(weather.current.code, locale)}</div>
-                </div>
-                <div class="weather-meta">
-                  <span>
-                    {t.weather.feels}: <b>{weather.current.feels}°C</b>
-                  </span>
-                  <span>
-                    {t.weather.humidity}: <b>{weather.current.humidity}%</b>
-                  </span>
-                  <span>
-                    {t.weather.wind}: <b>{weather.current.wind} km/h</b>
-                  </span>
-                  <span>
-                    {t.weather.uv}: <b>{weather.current.uv}</b>
-                  </span>
-                </div>
-              </div>
-              <div class="weather-updated">
-                {t.weather.updated}: {weather.updated.replace('T', ' ')}
-              </div>
-              <div class="weather-forecast">
-                <div class="weather-forecast-title">{t.weather.forecast}</div>
-                <div class="weather-days">
-                  {weather.daily.map((d, i) => (
-                    <div class="weather-day">
-                      <div class="weather-day-name">
-                        {i === 0 ? t.weather.today : i === 1 ? t.weather.tomorrow : dayName(d.date)}
-                      </div>
-                      <div class="weather-day-icon" aria-hidden="true">{wxIcon(d.code)}</div>
-                      <div class="weather-day-temps">
-                        <span class="wx-max">{d.tmax}°</span>
-                        <span class="wx-min">{d.tmin}°</span>
-                      </div>
-                      <div class="weather-day-pop" title={t.weather.precip}>💧 {d.pop}%</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {advice && <Fragment set:html={renderAdviceHtml(advice, adviceLabels)} />}
-            </>
-          ) : (
-            <div class="weather-pending">{t.weather.unavailable}</div>
-          )
-        }
-      </div>
-
-      <div class="weather-tip">
-        <div class="weather-tip-title">💡 {t.weather.tipTitle}</div>
-        <p class="weather-tip-text">{t.weather.tip}</p>
-      </div>
-
-      <div class="weather-seasonal" id="weather-seasonal" style="display:none;">
+      <div class="weather-widget" id="weather-widget"><p><a href="https://www.argentina.gob.ar/smn">{forecast.label}</a></p></div>
+      <div class="weather-seasonal" id="weather-seasonal">
         <h3 class="weather-seasonal-title">{t.weather.seasonalTitle}</h3>
         <p class="weather-seasonal-text">{t.weather.seasonalText}</p>
-        <p class="weather-tip-text">{t.weather.staleNote}</p>
       </div>
-
-      <script type="application/json" id="wx-config" set:html={JSON.stringify(wxConfig)}></script>
     </div>
   </section>
 

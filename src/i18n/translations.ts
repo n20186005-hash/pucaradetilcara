@@ -150,7 +150,7 @@ export const translations: Record<Locale, Translations> = {
     },
     eco: {
       title: "遗产保护（Heritage Conservation）",
-      intro: "Pucará de Tilcara 不仅是一处考古遗址，更是联合国教科文组织世界遗产的组成部分。作为独立的非盈利科普指南，我们倡导以最尊重的方式探访这片千年古迹。",
+      intro: "Pucará de Tilcara 不仅是一处考古遗址，更是联合国教科文组织世界遗产的组成部分。作为独立的科普指南，我们倡导以最尊重的方式探访这片千年古迹。",
       items: [
         "**不触摸石墙**：请勿攀爬或踩踏遗址内的石墙，这些原始结构历经数百年已十分脆弱",
         "**指定路径行走**：请沿着设立的步道和指示牌行走，勿擅自进入未开放区域",
@@ -253,7 +253,7 @@ export const translations: Record<Locale, Translations> = {
       { question: "蒂尔卡拉古堡和乌马瓦卡峡谷是什么关系？", answer: "Pucará de Tilcara 位于乌马瓦卡峡谷（Quebrada de Humahuaca）中段。该峡谷于 2003 年被联合国教科文组织列为世界文化遗产，而 Pucará de Tilcara 是峡谷内规模最大、保存最完好的前印加考古遗址。" },
       { question: "遗址内有洗手间和停车位吗？", answer: "入口区域与博物馆一带设有公共卫生间，遗址内部步道沿途没有厕所。入口附近及镇内街道有少量停车位，旺季建议提早到达。蒂尔卡拉镇中心更适合步行游览。" },
       { question: "一年中什么时候最适合参观？", answer: "旱季（4 月至 11 月）天气晴朗、道路状况较好，是较舒适的参观季节。12 月至次年 3 月为雨季，午后可能出现阵雨。无论何时前往，都需注意高原强日照与昼夜温差。" },
-      { question: "蒂尔卡拉镇有哪些服务设施？", answer: "镇中心提供餐饮、住宿、杂货店、药店、手工艺品市场与自动取款机等服务，沿 9 号国道设有加油站。作为非盈利科普指南，我们不推荐具体商户，仅提示服务类型，建议根据自身需求选择。" },
+      { question: "蒂尔卡拉镇有哪些服务设施？", answer: "镇中心提供餐饮、住宿、杂货店、药店、手工艺品市场与自动取款机等服务，沿 9 号国道设有加油站。作为独立科普指南，我们不推荐具体商户，仅提示服务类型，建议根据自身需求选择。" },
       { question: "如何预防高原反应？", answer: "抵达后先放慢节奏、充分休息并多喝水，避免剧烈运动与饮酒。可适量咀嚼古柯叶或饮用古柯茶缓解不适。若出现明显头痛、恶心或呼吸困难，应及时下撤至低海拔并就医。" },
       { question: "Pucará de Tilcara 的海拔是多少？", answer: "遗址海拔约 **2,465 米**（m s. n. m.），坐落在格兰德河上方约 80 米的山丘上，位于乌马瓦卡峡谷中段。蒂尔卡拉镇海拔与遗址相近，建议抵达后先适应半天、缓步游览，并多补充水分。" },
       { question: "Pucará de Tilcara 是印加堡垒吗？", answer: "部分正确。这座堡垒由**奥马瓜卡人**于公元 12–13 世纪建造，远早于印加人到来。15 世纪末印加帝国向南扩张后接管此地，将其作为印加路网（Qhapaq Ñan）上的行政与军事节点——因此常被称为「蒂尔卡拉的印加堡垒」。准确地说，它是一座前印加堡垒，后来被印加帝国占据。" }
@@ -288,7 +288,7 @@ export const translations: Record<Locale, Translations> = {
         { label: "距蒂尔卡拉镇中心", value: "约 1.5 公里（步行 10–15 分钟）" },
       ],
     },
-    footer: { callToAction: "Pucará de Tilcara 是乌马瓦卡峡谷世界遗产的重要组成部分，也是前印加文明的杰出见证。请与我们一同守护这座千年古堡，让历史在石墙间永恒回响。", text: "© 2026 蒂尔卡拉古堡指南 · 保留所有权利。\n本网站是一个独立的第三方非盈利科普指南项目，致力于准确传播 Pucará de Tilcara 的信息。我们与阿根廷政府、布宜诺斯艾利斯大学或任何官方机构均无隶属关系。", made: "本网站是一个独立的非盈利科普项目，为探索者、学习者和文化爱好者而建。", linksTitle: "友情链接", links: LINKS_BY_LOCALE.zh },
+    footer: { callToAction: "Pucará de Tilcara 是乌马瓦卡峡谷世界遗产的重要组成部分，也是前印加文明的杰出见证。请与我们一同守护这座千年古堡，让历史在石墙间永恒回响。", text: "© 2026 蒂尔卡拉古堡指南 · 保留所有权利。\n本网站是一个独立的第三方科普指南项目，致力于准确传播 Pucará de Tilcara 的信息。我们与阿根廷政府、布宜诺斯艾利斯大学或任何官方机构均无隶属关系。", made: "本网站是一个独立的科普项目，为探索者、学习者和文化爱好者而建。", linksTitle: "友情链接", links: LINKS_BY_LOCALE.zh },
     siteMap: {
       title: "互动遗址地图",
       intro: "将鼠标悬停（或点按）下方地图中的标记，即可探索 Pucará de Tilcara 的五大核心区域。",
@@ -339,7 +339,7 @@ export const translations: Record<Locale, Translations> = {
     },
     services: {
       title: "游客服务与基础设施",
-      intro: "作为独立的非盈利科普指南，我们不推荐任何具体商户。以下仅以中立、客观的方式介绍蒂尔卡拉镇及周边可提供的服务类型，方便您从容规划行程。",
+      intro: "作为独立的科普指南，我们不推荐任何具体商户。以下仅以中立、客观的方式介绍蒂尔卡拉镇及周边可提供的服务类型，方便您从容规划行程。",
       note: "各项服务的开放情况、价格与时间可能随季节变化。本信息仅供参考，不构成对任何具体商家的推荐。",
       items: [
         { icon: "🚻", title: "洗手间（WC）", text: "入口区域与博物馆一带设有公共卫生间。建议在进入石径步道前先使用，遗址内部沿途没有厕所。" },
@@ -436,7 +436,7 @@ It is worth noting that this pyramid monument (Pirámide trunca, the truncated p
     },
     eco: {
       title: "Heritage Conservation",
-      intro: "Pucará de Tilcara is not merely an archaeological site — it is part of a UNESCO World Heritage area. As an independent non-profit educational guide, we encourage the most respectful possible visit to this millenary monument.",
+      intro: "Pucará de Tilcara is not merely an archaeological site — it is part of a UNESCO World Heritage area. As an independent educational guide, we encourage the most respectful possible visit to this millenary monument.",
       items: [
         "**Do not touch the walls**: do not climb or lean on the stone structures — they are centuries old and fragile",
         "**Stay on designated paths**: follow established walkways and signs; do not enter restricted areas",
@@ -539,7 +539,7 @@ It is worth noting that this pyramid monument (Pirámide trunca, the truncated p
       { question: "What is the relationship between Pucará de Tilcara and the Quebrada de Humahuaca?", answer: "Pucará de Tilcara lies in the middle section of the Quebrada de Humahuaca. The gorge was declared a UNESCO World Heritage Site in 2003, and Pucará de Tilcara is the largest and best-preserved pre-Inca archaeological site within the gorge." },
       { question: "Are there restrooms and parking at the site?", answer: "Public restrooms are available in the entrance area and near the museum, but there are no facilities along the trails inside the site. Limited parking is available near the entrance and on nearby streets; arrive early in high season. Tilcara's town centre is best explored on foot." },
       { question: "What is the best time of year to visit?", answer: "The dry season (April to November) offers clear skies and better road conditions and is generally the most comfortable time to visit. December to March is the rainy season, with possible afternoon showers. Whenever you go, allow for intense high-altitude sun and a wide day-night temperature swing." },
-      { question: "What services are available in Tilcara?", answer: "The town centre offers dining, accommodation, grocery stores, pharmacies, artisan markets and ATMs, with service stations along National Route 9. As a non-profit educational guide, we do not recommend specific businesses — we simply outline the types of services available so you can choose what suits you." },
+      { question: "What services are available in Tilcara?", answer: "The town centre offers dining, accommodation, grocery stores, pharmacies, artisan markets and ATMs, with service stations along National Route 9. As an independent educational guide, we do not recommend specific businesses — we simply outline the types of services available so you can choose what suits you." },
       { question: "How can I prevent altitude sickness?", answer: "On arrival, take it slowly, rest and drink plenty of water, and avoid strenuous exercise or alcohol. Chewing coca leaves or drinking coca tea may help relieve symptoms. If you develop a severe headache, nausea or breathing difficulty, descend to a lower altitude and seek medical help." },
       { question: "What is the altitude of Pucará de Tilcara?", answer: "Pucará de Tilcara sits at about **2,465 m above sea level**, on a hill rising roughly 80 m above the Río Grande in the middle section of the Quebrada de Humahuaca. Tilcara town is at almost the same altitude, so allow time to acclimatise and walk without rushing." },
       { question: "Is Pucará de Tilcara an Inca fort?", answer: "Partly. The fortress was built by the **Omaguaca** people in the 12th–13th centuries, long before the Incas arrived. When the Inca Empire expanded south in the late 15th century it took control of the site and used it as an administrative and military node on the Qhapaq Ñan (Inca road network) — which is why it is often called the **Inca fort in Tilcara**. Strictly speaking it is a pre-Inca stronghold that was later occupied by the Incas." }
@@ -574,7 +574,7 @@ It is worth noting that this pyramid monument (Pirámide trunca, the truncated p
         { label: "Distance from Tilcara town centre", value: "about 1.5 km (10–15 min on foot)" },
       ],
     },
-    footer: { callToAction: "Pucará de Tilcara is a jewel of the Quebrada de Humahuaca World Heritage Site and an extraordinary testimony to pre-Inca civilisation. Please join us in protecting this millenary fortress so that history may echo through its stone walls for ever.", text: "© 2026 Pucará de Tilcara Guide · All rights reserved.\nThis website is an independent third-party non-profit educational guide dedicated to sharing accurate information about Pucará de Tilcara. We are not affiliated with the Argentine government, the University of Buenos Aires, or any official authority.", made: "This is an independent non-profit educational project, made for explorers, learners and culture enthusiasts.", linksTitle: "Friendly Links", links: LINKS_BY_LOCALE.en },
+    footer: { callToAction: "Pucará de Tilcara is a jewel of the Quebrada de Humahuaca World Heritage Site and an extraordinary testimony to pre-Inca civilisation. Please join us in protecting this millenary fortress so that history may echo through its stone walls for ever.", text: "© 2026 Pucará de Tilcara Guide · All rights reserved.\nThis website is an independent third-party educational guide dedicated to sharing accurate information about Pucará de Tilcara. We are not affiliated with the Argentine government, the University of Buenos Aires, or any official authority.", made: "This is an independent educational project, made for explorers, learners and culture enthusiasts.", linksTitle: "Friendly Links", links: LINKS_BY_LOCALE.en },
     siteMap: {
       title: "Interactive Site Map",
       intro: "Hover over (or tap) the markers on the map below to explore the five core areas of Pucará de Tilcara.",
@@ -625,7 +625,7 @@ It is worth noting that this pyramid monument (Pirámide trunca, the truncated p
     },
     services: {
       title: "Visitor Services & Infrastructure",
-      intro: "As an independent non-profit educational guide, we do not promote specific businesses. Instead, we offer neutral, objective guidance on the types of services available in Tilcara and its surroundings, so you can plan with confidence.",
+      intro: "As an independent educational guide, we do not promote specific businesses. Instead, we offer neutral, objective guidance on the types of services available in Tilcara and its surroundings, so you can plan with confidence.",
       note: "Availability, prices and opening times of these services may vary by season. This information is indicative only and does not constitute a recommendation of any specific provider.",
       items: [
         { icon: "🚻", title: "Restrooms (WC)", text: "Public restrooms are available in the entrance area and near the museum. It is best to use them before heading onto the stone trails, where there are no facilities." },
@@ -722,7 +722,7 @@ Cabe señalar que esta pirámide (Pirámide trunca, la pirámide truncada) muest
     },
     eco: {
       title: "Conservación del Patrimonio",
-      intro: "El Pucará de Tilcara no es solo un sitio arqueológico — es parte de un área declarada Patrimonio de la Humanidad por la UNESCO. Como guía educativa independiente sin fines de lucro, promovemos la visita más respetuosa posible a este monumento milenario.",
+      intro: "El Pucará de Tilcara no es solo un sitio arqueológico — es parte de un área declarada Patrimonio de la Humanidad por la UNESCO. Como guía educativa independiente, promovemos la visita más respetuosa posible a este monumento milenario.",
       items: [
         "**No tocar los muros**: no trepar ni apoyarse sobre las estructuras de piedra — tienen siglos de antigüedad y son frágiles",
         "**Circular por senderos habilitados**: seguir los caminos y la cartelería establecida; no ingresar a zonas restringidas",
@@ -825,7 +825,7 @@ Cabe señalar que esta pirámide (Pirámide trunca, la pirámide truncada) muest
       { question: "¿Cuál es la relación entre el Pucará y la Quebrada de Humahuaca?", answer: "El Pucará de Tilcara está ubicado en el tramo medio de la Quebrada de Humahuaca. La quebrada fue declarada Patrimonio de la Humanidad por la UNESCO en 2003, y el Pucará es el sitio arqueológico preincaico más grande y mejor conservado dentro de la quebrada." },
       { question: "¿Hay baños y estacionamiento en el sitio?", answer: "Hay sanitarios públicos en el sector de acceso y cerca del museo, pero no hay instalaciones a lo largo de los senderos internos. Existen espacios de estacionamiento limitados cerca del ingreso y en calles cercanas; en temporada alta conviene llegar temprano. El centro de Tilcara se recorre mejor a pie." },
       { question: "¿Cuál es la mejor época del año para visitar?", answer: "La estación seca (abril a noviembre) ofrece cielos despejados y mejores condiciones de ruta, y suele ser la época más cómoda para visitar. De diciembre a marzo es la temporada de lluvias, con posibles chaparrones por la tarde. En cualquier época, tené en cuenta el sol intenso de altura y la gran amplitud térmica entre el día y la noche." },
-      { question: "¿Qué servicios hay en Tilcara?", answer: "El centro del pueblo ofrece gastronomía, alojamiento, almacenes, farmacias, ferias de artesanías y cajeros automáticos, con estaciones de servicio sobre la Ruta Nacional 9. Como guía educativa sin fines de lucro, no recomendamos comercios concretos: solo describimos los tipos de servicios disponibles para que elijas lo que mejor se adapte a vos." },
+      { question: "¿Qué servicios hay en Tilcara?", answer: "El centro del pueblo ofrece gastronomía, alojamiento, almacenes, farmacias, ferias de artesanías y cajeros automáticos, con estaciones de servicio sobre la Ruta Nacional 9. Como guía educativa independiente, no recomendamos comercios concretos: solo describimos los tipos de servicios disponibles para que elijas lo que mejor se adapte a vos." },
       { question: "¿Cómo prevenir el mal de altura?", answer: "Al llegar, andá con calma, descansá y tomá mucha agua, y evitá el esfuerzo intenso y el alcohol. Masticar hojas de coca o tomar mate de coca puede aliviar los síntomas. Si aparecen dolor de cabeza intenso, náuseas o dificultad para respirar, descendé a menor altitud y buscá atención médica." },
       { question: "¿A qué altitud está el Pucará de Tilcara?", answer: "El Pucará de Tilcara se encuentra a unos **2.465 m s. n. m.**, sobre un cerro que se eleva unos 80 m por encima del río Grande, en el tramo medio de la Quebrada de Humahuaca. El pueblo de Tilcara está prácticamente a la misma altura, por lo que conviene aclimatarse y caminar sin apuro." },
       { question: "¿El Pucará de Tilcara es un fuerte inca?", answer: "En parte. La fortaleza fue construida por el pueblo **omaguaca** entre los siglos XII y XIII, mucho antes de la llegada de los incas. Cuando el Imperio Inca se expandió hacia el sur a fines del siglo XV, tomó el control del sitio y lo usó como nodo administrativo y militar del Qhapaq Ñan (red vial inca) — de ahí que se lo conozca como el **fuerte inca de Tilcara**. En rigor, es un bastión preincaico ocupado luego por los incas." }
@@ -860,7 +860,7 @@ Cabe señalar que esta pirámide (Pirámide trunca, la pirámide truncada) muest
         { label: "Distancia desde el centro de Tilcara", value: "unos 1,5 km (10–15 min a pie)" },
       ],
     },
-    footer: { callToAction: "El Pucará de Tilcara es una joya de la Quebrada de Humahuaca, Patrimonio de la Humanidad, y un testimonio extraordinario de la civilización preincaica. Sumate a nosotros para proteger esta fortaleza milenaria y que la historia siga resonando entre sus muros de piedra.", text: "© 2026 Guía de Pucará de Tilcara · Todos los derechos reservados.\nEste sitio web es una guía educativa independiente sin fines de lucro dedicada a difundir información precisa sobre el Pucará de Tilcara. No estamos afiliados con el gobierno argentino, la Universidad de Buenos Aires ni ninguna autoridad oficial.", made: "Este es un proyecto educativo independiente sin fines de lucro, creado para exploradores, aprendices y amantes de la cultura.", linksTitle: "Enlaces Amigos", links: LINKS_BY_LOCALE.es },
+    footer: { callToAction: "El Pucará de Tilcara es una joya de la Quebrada de Humahuaca, Patrimonio de la Humanidad, y un testimonio extraordinario de la civilización preincaica. Sumate a nosotros para proteger esta fortaleza milenaria y que la historia siga resonando entre sus muros de piedra.", text: "© 2026 Guía de Pucará de Tilcara · Todos los derechos reservados.\nEste sitio web es una guía educativa independiente dedicada a difundir información precisa sobre el Pucará de Tilcara. No estamos afiliados con el gobierno argentino, la Universidad de Buenos Aires ni ninguna autoridad oficial.", made: "Este es un proyecto educativo independiente, creado para exploradores, aprendices y amantes de la cultura.", linksTitle: "Enlaces Amigos", links: LINKS_BY_LOCALE.es },
     siteMap: {
       title: "Mapa Interactivo del Sitio",
       intro: "Pasá el cursor (o tocá) sobre los marcadores del mapa para explorar las cinco áreas centrales del Pucará de Tilcara.",
@@ -911,7 +911,7 @@ Cabe señalar que esta pirámide (Pirámide trunca, la pirámide truncada) muest
     },
     services: {
       title: "Servicios e Infraestructura para el Visitante",
-      intro: "Como guía educativa independiente y sin fines de lucro, no promocionamos comercios concretos. Ofrecemos una orientación neutral y objetiva sobre los tipos de servicios disponibles en Tilcara y sus alrededores, para que puedas planificar con tranquilidad.",
+      intro: "Como guía educativa independiente, no promocionamos comercios concretos. Ofrecemos una orientación neutral y objetiva sobre los tipos de servicios disponibles en Tilcara y sus alrededores, para que puedas planificar con tranquilidad.",
       note: "La disponibilidad, los precios y los horarios de estos servicios pueden variar según la temporada. Esta información es orientativa y no constituye una recomendación de proveedores específicos.",
       items: [
         { icon: "🚻", title: "Baños (WC)", text: "Hay sanitarios públicos en el sector de acceso y cerca del museo. Conviene usarlos antes de internarse en los senderos de piedra, donde no hay instalaciones." },
@@ -1008,7 +1008,7 @@ Va notato che questa piramide (Piramide trunca, la piramide troncata) presenta u
     },
     eco: {
       title: "Tutela del Patrimonio",
-      intro: "Il Pucará de Tilcara non è solo un sito archeologico — è parte di un'area dichiarata Patrimonio dell'Umanità dall'UNESCO. Come guida educativa indipendente non profit, promuoviamo la visita più rispettosa possibile a questo monumento millenario.",
+      intro: "Il Pucará de Tilcara non è solo un sito archeologico — è parte di un'area dichiarata Patrimonio dell'Umanità dall'UNESCO. Come guida educativa indipendente, promuoviamo la visita più rispettosa possibile a questo monumento millenario.",
       items: [
         "**Non toccare i muri**: non arrampicarsi né appoggiarsi sulle strutture di pietra — sono secolari e fragili",
         "**Percorrere i sentieri segnalati**: seguire i camminamenti e la segnaletica; non entrare in aree riservate",
@@ -1111,7 +1111,7 @@ Va notato che questa piramide (Piramide trunca, la piramide troncata) presenta u
       { question: "Qual è la relazione tra il Pucará e la Quebrada de Humahuaca?", answer: "Il Pucará de Tilcara si trova nel tratto medio della Quebrada de Humahuaca. La quebrada è stata dichiarata Patrimonio dell'Umanità dall'UNESCO nel 2003, e il Pucará è il sito archeologico preincaico più grande e meglio conservato all'interno della quebrada." },
       { question: "Ci sono servizi igienici e parcheggio nel sito?", answer: "Ci sono servizi igienici pubblici nella zona d'ingresso e vicino al museo, ma non ci sono strutture lungo i sentieri interni. I posti auto sono limitati vicino all'ingresso e nelle strade vicine; in alta stagione conviene arrivare presto. Il centro di Tilcara si visita meglio a piedi." },
       { question: "Qual è il periodo migliore dell'anno per visitare?", answer: "La stagione secca (da aprile a novembre) offre cieli sereni e condizioni stradali migliori ed è generalmente il periodo più confortevole per la visita. Da dicembre a marzo è la stagione delle piogge, con possibili rovesci pomeridiani. In qualsiasi periodo, tieni conto del sole intenso d'altura e della forte escursione termica tra giorno e notte." },
-      { question: "Quali servizi ci sono a Tilcara?", answer: "Il centro del paese offre ristorazione, alloggio, alimentari, farmacie, mercati di artigianato e bancomat, con stazioni di servizio lungo la Ruta Nacional 9. Come guida educativa senza scopo di lucro, non raccomandiamo attività specifiche: descriviamo solo i tipi di servizi disponibili, così potrai scegliere ciò che fa per te." },
+      { question: "Quali servizi ci sono a Tilcara?", answer: "Il centro del paese offre ristorazione, alloggio, alimentari, farmacie, mercati di artigianato e bancomat, con stazioni di servizio lungo la Ruta Nacional 9. Come guida educativa indipendente, non raccomandiamo attività specifiche: descriviamo solo i tipi di servizi disponibili, così potrai scegliere ciò che fa per te." },
       { question: "Come prevenire il mal di montagna?", answer: "All'arrivo, procedi con calma, riposa e bevi molta acqua, ed evita sforzi intensi e alcol. Masticare foglie di coca o bere tè di coca può alleviare i sintomi. In caso di forte mal di testa, nausea o difficoltà respiratorie, scendi a un'altitudine inferiore e cerca assistenza medica." },
       { question: "Qual è l'altitudine del Pucará de Tilcara?", answer: "Il Pucará de Tilcara si trova a circa **2.465 m s.l.m.**, su una collina che si eleva circa 80 m sopra il Río Grande, nel tratto medio della Quebrada de Humahuaca. Il paese di Tilcara è quasi alla stessa quota: prenditi tempo per acclimatarti e cammina senza fretta." },
       { question: "Il Pucará de Tilcara è un forte inca?", answer: "In parte. La fortezza fu costruita dal popolo **omaguaca** tra il XII e il XIII secolo, molto prima dell'arrivo degli Inca. Quando l'Impero Inca si espanse verso sud alla fine del XV secolo, prese il controllo del sito e lo usò come nodo amministrativo e militare del Qhapaq Ñan (rete stradale inca) — per questo è noto come il **forte inca di Tilcara**. In senso stretto è un bastione preincaico occupato poi dagli Inca." }
@@ -1146,7 +1146,7 @@ Va notato che questa piramide (Piramide trunca, la piramide troncata) presenta u
         { label: "Distanza dal centro di Tilcara", value: "circa 1,5 km (10–15 min a piedi)" },
       ],
     },
-    footer: { callToAction: "Il Pucará de Tilcara è un gioiello della Quebrada de Humahuaca, Patrimonio dell'Umanità, e una straordinaria testimonianza della civiltà preincaica. Unisciti a noi per proteggere questa fortezza millenaria affinché la storia continui a risuonare tra le sue mura di pietra.", text: "© 2026 Guida di Pucará de Tilcara · Tutti i diritti riservati.\nQuesto sito è una guida educativa indipendente senza scopo di lucro dedicata a diffondere informazioni accurate sul Pucará de Tilcara. Non siamo affiliati con il governo argentino, l'Università di Buenos Aires né alcuna autorità ufficiale.", made: "Questo è un progetto educativo indipendente non profit, creato per esploratori, apprendisti e amanti della cultura.", linksTitle: "Link Amici", links: LINKS_BY_LOCALE.it },
+    footer: { callToAction: "Il Pucará de Tilcara è un gioiello della Quebrada de Humahuaca, Patrimonio dell'Umanità, e una straordinaria testimonianza della civiltà preincaica. Unisciti a noi per proteggere questa fortezza millenaria affinché la storia continui a risuonare tra le sue mura di pietra.", text: "© 2026 Guida di Pucará de Tilcara · Tutti i diritti riservati.\nQuesto sito è una guida educativa indipendente dedicata a diffondere informazioni accurate sul Pucará de Tilcara. Non siamo affiliati con il governo argentino, l'Università di Buenos Aires né alcuna autorità ufficiale.", made: "Questo è un progetto educativo indipendente, creato per esploratori, apprendisti e amanti della cultura.", linksTitle: "Link Amici", links: LINKS_BY_LOCALE.it },
     siteMap: {
       title: "Mappa Interattiva del Sito",
       intro: "Passa il cursore (o tocca) sui marcatori della mappa per esplorare le cinque aree centrali del Pucará de Tilcara.",
@@ -1197,7 +1197,7 @@ Va notato che questa piramide (Piramide trunca, la piramide troncata) presenta u
     },
     services: {
       title: "Servizi e Infrastrutture per il Visitatore",
-      intro: "Come guida educativa indipendente e senza scopo di lucro, non promuoviamo attività specifiche. Offriamo invece un orientamento neutrale e obiettivo sui tipi di servizi disponibili a Tilcara e nei dintorni, così da poter pianificare con serenità.",
+      intro: "Come guida educativa indipendente, non promuoviamo attività specifiche. Offriamo invece un orientamento neutrale e obiettivo sui tipi di servizi disponibili a Tilcara e nei dintorni, così da poter pianificare con serenità.",
       note: "Disponibilità, prezzi e orari di questi servizi possono variare in base alla stagione. Queste informazioni sono indicative e non costituiscono una raccomandazione di fornitori specifici.",
       items: [
         { icon: "🚻", title: "Servizi igienici (WC)", text: "Ci sono servizi igienici pubblici nella zona d'ingresso e vicino al museo. È consigliabile usarli prima di addentrarsi nei sentieri in pietra, dove non ci sono strutture." },
